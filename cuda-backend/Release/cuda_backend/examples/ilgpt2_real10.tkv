@@ -40,6 +40,8 @@ __tkv_extern_pinvoke__ = [
      "convention": "cdecl", "params": ["i64", "i64", "i64", "i64"], "returns": "i64"},
     {"name": "c_fclose", "dll": "libc.dll", "symbol": "fclose",
      "convention": "cdecl", "params": ["i64"], "returns": "i32"},
+    {"name": "c_fwrite", "dll": "libc.dll", "symbol": "fwrite",
+     "convention": "cdecl", "params": ["i64", "i64", "i64", "i64"], "returns": "i64"},
 ]
 
 
@@ -1857,4 +1859,38 @@ def run() -> "i32":
     print("MS_TOTAL", dtm * 1000.0)
     print("MS_STEP", (dtm * 1000.0) / 10.0)
     print("BATCH DONE")
+    # ---- luu trong so DA TRAIN: copy device -> blob host goc, roi ghi ra file ----
+    # blob goc da co wte/wpe/ln_f/head/nhan (khong train) => chi can ghi de cac
+    # tensor duoc cap nhat, layout giong hoan toan file export.
+    ll = 0
+    while ll < NL:
+        so: "i64" = qb + 2 * hb + ll * lsz
+        wh = cuda_h2d(hg + so, read_i64(AWq, ll * 8), whb, 2)
+        wh = cuda_h2d(hg + so + whb, read_i64(AWk, ll * 8), whb, 2)
+        wh = cuda_h2d(hg + so + 2 * whb, read_i64(AWv, ll * 8), whb, 2)
+        wh = cuda_h2d(hg + so + 3 * whb, read_i64(AWo, ll * 8), whb, 2)
+        wh = cuda_h2d(hg + so + 4 * whb, read_i64(AW1, ll * 8), w1b, 2)
+        wh = cuda_h2d(hg + so + 4 * whb + w1b, read_i64(AW2, ll * 8), w2b, 2)
+        bo: "i64" = so + 4 * whb + w1b + w2b
+        wh = cuda_h2d(hg + bo + 4 * hb, read_i64(ABQ, ll * 8), 3 * hb, 2)
+        wh = cuda_h2d(hg + bo + 7 * hb, read_i64(ABO, ll * 8), hb, 2)
+        wh = cuda_h2d(hg + bo + 8 * hb, read_i64(AB1, ll * 8), 4 * hb, 2)
+        wh = cuda_h2d(hg + bo + 12 * hb, read_i64(AB2, ll * 8), hb, 2)
+        ll = ll + 1
+    ii = 0
+    svp = b"/kaggle/working/tkv_trained_weights.bin"
+    while ii < len(svp):
+        wh = write_u8(fpath, ii, svp[ii])
+        ii = ii + 1
+    wh = write_u8(fpath, ii, 0)
+    wh = write_u8(mode, 0, 119)
+    wh = write_u8(mode, 1, 98)
+    wh = write_u8(mode, 2, 0)
+    fh2: "i64" = c_fopen(fpath, mode)
+    if fh2 == 0:
+        print("TKV SAVE OPEN FAIL")
+        return 1
+    nw: "i64" = c_fwrite(hg, 1, qb + 2 * hb + NL * lsz + wh2 + T * 4, fh2)
+    print("TKV SAVED BYTES", nw)
+    wh = c_fclose(fh2)
     return 0
