@@ -1001,7 +1001,7 @@ shQKV/shadow), gate da verify. Khong	ri ve cac ban shadow WIP vao san pham.
   `Release/dist/tkv-tv.exe` + `il_features/` giu de bien dich lai. Da xoa 377 file
   examples cu (WIP/probe/diag) va toan bo `Release/packaging/` trung lap.
 - Notebook Kaggle `demo/KAGGLE_ILGPT2_TRAIN_N_CLEAN_2026-11-26.ipynb` da doi sang clone
-  `TokenVector.Inference.git` nhanh `main` va duong dan `cuda-backend/Release/...`.
+  `TokenVector.Inference.git` nhanh `main` va duong dan `cuda-backend/...` (da don phang).
 - `packaging/TokenVector.Inference.nuspec`: version **1.0.3** (tu 1.0.2), them 3 file
   cua trainer vao package; `pack.ps1` cap nhat assembly ver `1:0:3:0`.
 - Ket qua cuoi giu nguyen: `~176 ms/step`, gate OK, loss 11.18 -> 1.25 / 10 buoc.
