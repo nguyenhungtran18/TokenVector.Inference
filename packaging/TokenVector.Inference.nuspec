@@ -43,9 +43,11 @@
     <file src="..\benchmark\export_gpt2m_weights.py" target="src\tools\export_gpt2m_weights.py" />
     <file src="..\demo\colab_train_gpt2medium.ipynb" target="src\demo\colab_train_gpt2medium.ipynb" />
     <!-- Pure-TokenVector CUDA/GPT2-medium trainer merged from the prototype branch. -->
-    <file src="..\cuda-backend\Release\cuda_backend\examples\ilgpt2_trainN_clean.tkv" target="src\cuda-backend\ilgpt2_trainN_clean.tkv" />
-    <file src="..\cuda-backend\Release\cuda_backend\examples\ilgpt2_long.tkv" target="src\cuda-backend\ilgpt2_long.tkv" />
-    <file src="..\cuda-backend\Release\cuda_backend\examples\ILGPT2_TRAINN_CLEAN_VERIFIED.md" target="src\docs\ILGPT2_TRAINN_CLEAN_VERIFIED.md" />
+    <file src="..\cuda-backend\ilgpt2_trainN_clean.tkv" target="src\cuda-backend\ilgpt2_trainN_clean.tkv" />
+    <file src="..\cuda-backend\ilgpt2_long.tkv" target="src\cuda-backend\ilgpt2_long.tkv" />
+    <file src="..\cuda-backend\ILGPT2_TRAINN_CLEAN_VERIFIED.md" target="src\docs\ILGPT2_TRAINN_CLEAN_VERIFIED.md" />
+    <file src="..\cuda-backend\ilgpt2_real10.tkv" target="src\cuda-backend\ilgpt2_real10.tkv" />
+    <file src="..\cuda-backend\tkvc-tv.exe" target="src\cuda-backend\tkvc-tv.exe" />
     <!-- Managed assembly built from source by packaging/pack.ps1 (lib/ is gitignored) -->
     <file src="lib\net10.0\TokenVector.Inference.dll" target="lib/net10.0/TokenVector.Inference.dll" />
   </files>

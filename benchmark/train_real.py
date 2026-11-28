@@ -21,7 +21,7 @@ import torch.nn.functional as tnf
 from transformers import AutoModelForCausalLM, GPT2Config
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "/kaggle/working/TokenVectorInfer"
-EXE = BASE + "/cuda-backend/Release/cuda_backend/examples/ilgpt2_real10.exe"
+EXE = BASE + "/cuda-backend/ilgpt2_real10.exe"
 DOTNET = "/kaggle/working/dotnet/dotnet"
 BLOB = "/kaggle/working/gpt2m_weights.bin"
 NL, H, NH, V, T, F = 24, 1024, 16, 50257, 512, 4096

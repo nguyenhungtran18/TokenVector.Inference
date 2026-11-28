@@ -19,7 +19,7 @@ và giảm loss đơn điệu, nhưng vẫn thua loss. Xem `BENCHMARKS.md` / `BE
 | :--- | :--- |
 | `BENCHMARKS.md`, `BENCHMARKS_VI.md` | kết quả cuối (EN/VI) |
 | `export_gpt2m_weights.py` | xuất trọng số gpt2-medium + split train/held-out ra blob 1.4 GB |
-| `ilgpt2_real10.tkv` | bản snapshot trainer TKV dùng cho số liệu cuối (giống hệt bản trong `cuda-backend/.../examples/`) |
+| `ilgpt2_real10.tkv` | bản snapshot trainer TKV dùng cho số liệu cuối (giống hệt `cuda-backend/ilgpt2_real10.tkv`) |
 | `train_real.py` | so sánh PyTorch eager vs TKV, 12 update, in `GRADCHK` + bảng |
 | `train_tkv_only.py` | **chỉ** chạy TKV, tự lưu weight ra `tkv_trained_weights.bin` |
 | `test_trained.py` | đo CE + sinh text từ model PyTorch (`trained_gpt2m.pt`) |

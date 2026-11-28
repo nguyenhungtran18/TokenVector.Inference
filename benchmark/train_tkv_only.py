@@ -1,4 +1,4 @@
-"""Train DOC LAP bang TokenVector .tkv (khong goi PyTorch).
+﻿"""Train DOC LAP bang TokenVector .tkv (khong goi PyTorch).
 
 Pen file lr, chay ilgpt2_real10.exe qua dotnet, in trace loss + thoi gian.
 TiKon tu luu trong so ra /kaggle/working/tkv_trained_weights.bin.
@@ -10,7 +10,7 @@ import subprocess
 import sys
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "/kaggle/working/TokenVectorInfer"
-EXE = BASE + "/cuda-backend/Release/cuda_backend/examples/ilgpt2_real10.exe"
+EXE = BASE + "/cuda-backend/ilgpt2_real10.exe"
 DOTNET = "/kaggle/working/dotnet/dotnet"
 LR = float(sys.argv[2]) if len(sys.argv) > 2 else 2e-4
 
