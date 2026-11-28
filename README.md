@@ -39,12 +39,12 @@ a GPT-2 124M training engine whose GPU full-step is now **faster than PyTorch**
 | GPT2-medium real-weight trainer (16-head, CUDA/cuBLAS + PTX, no C++/torch) | 2.09x vs eager torch @12 updates; self-saves weights; see `benchmark/README.md` |
 
 > **Latest verified (Kaggle T4, HEAD `f68a206`, 2026-11-28):**
-> - GPT2-medium, 12 updates mỗi bên: PyTorch eager `465.2 ms/step`, loss `0.1457`;
->   TokenVector `.tkv` `222.4 ms/step` (**2.09x**), loss `0.1693`, 0 bước tăng.
->   **Loss TKV vẫn cao hơn 0.0236 nat** — chưa đạt yêu cầu `TKV <= PyTorch`.
-> - TKV tự lưu trọng số (`fwrite` qua P/Invoke) rồi load lại để đo CE / sinh text:
->   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorize batch lặp,
->   không phải học ngôn ngữ thật.
+> - GPT2-medium, 12 updates per side: PyTorch eager `465.2 ms/step`, loss `0.1457`;
+>   TokenVector `.tkv` `222.4 ms/step` (**2.09x**), loss `0.1693`, 0 increasing steps.
+>   **TKV loss is still 0.0236 nats higher** — the `TKV <= PyTorch` target is NOT met.
+> - TKV self-saves weights via `fwrite` P/Invoke and reloads them for CE / generation:
+>   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorization of the
+>   repeated batch, not real language learning.
 
 ## Requirements
 
