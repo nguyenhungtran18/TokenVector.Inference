@@ -47,6 +47,8 @@ sd["transformer.wte.weight"] = torch.from_numpy(wte)
 sd["lm_head.weight"] = torch.from_numpy(wte.copy())
 
 model = AutoModelForCausalLM.from_pretrained("gpt2-medium", config=cfg).to("cuda").eval()
+# wpe khong nam trong blob (blob chua emb = wte[xb]+wpe) -> lay tu pretrained
+sd["transformer.wpe.weight"] = model.state_dict()["transformer.wpe.weight"]
 model.load_state_dict(sd)
 
 d = np.load("/kaggle/working/gpt2m_ids.npz")
