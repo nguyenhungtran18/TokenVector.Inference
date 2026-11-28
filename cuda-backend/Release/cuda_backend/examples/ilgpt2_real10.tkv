@@ -1404,7 +1404,8 @@ def run() -> "i32":
         return 1
     rc = cuda_malloc(cell, 3 * H * H * 2)
     fpQKV: "i64" = read_i64(cell, 0)
-    hg = loss_init()
+    # QUAN TRONG: khong duoc ghi de hg (pointer blob can luu o cuoi)
+    l1h: "i64" = loss_init()
     if hg == 0:
         print("LOSS INIT FAIL")
         return 1
