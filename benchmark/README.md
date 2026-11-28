@@ -30,16 +30,35 @@ và giảm loss đơn điệu, nhưng vẫn thua loss. Xem `BENCHMARKS.md` / `BE
 Không có torch trong đường chạy của TKV; torch chỉ làm chuẩn đối chiếu và
 dùng để **đọc** trọng số ở bước test.
 
-## Chạy lại trên Kaggle
+## Chạy lại trên Kaggle — dùng TÀI KHOẢN CỦA BẠN
 
-1. Vào `https://www.kaggle.com/code/nguyenhungtran18/notebook7bb7db9ab7/edit`.
-2. `File → Import Notebook`, upload một trong hai notebook ở bảng trên.
-3. **Run All**. Lần đầu cell 2 sẽ export trọng số (~1.4 GB, ~10 phút); các lần
-   sau file được cache nên chạy nhanh hơn.
-4. Khi nút `Run All` hiện lại → `Run → Stop session` (tiết kiệm quota) → đọc output.
-5. Kết quả mong đợi:
-   - notebook 1: `clone rc=0 <HEAD>`, `BENCH TABLE`, `test rc=0`;
-   - notebook 2: `TKV-only rc=0`, `TKV SAVED BYTES 1417197568`, `tkv-test rc=0`.
+Không cần truy cập vào notebook hay tài khoản Kaggle của tác giả. Các notebook
+tự clone **repo GitHub public** (`nguyenhungtran18/TokenVector.Inference`, nhánh
+`main`) và tự tạo lại trọng số, nên không phụ thuộc vào `/kaggle/working` của ai khác.
+
+1. Clone repo này về máy (bản chất là public):
+   ```powershell
+   git clone https://github.com/nguyenhungtran18/TokenVector.Inference.git
+   ```
+2. Đăng nhập Kaggle **bằng tài khoản của bạn** → `Create → New Notebook`
+   (chọn CPU/GPU tuỳ, cell 1 sẽ cài .NET 10; chọn T4 GPU nếu muốn tốc độ như bảng).
+3. Trong notebook của bạn: `File → Import Notebook` → upload một trong hai file:
+   - `benchmark/KAGGLE_ILGPT2_TRAIN_N_CLEAN_2026-11-26.ipynb` (so sánh PyTorch vs TKV), hoặc
+   - `benchmark/KAGGLE_TKV_INDEPENDENT_2026-11-28.ipynb` (chỉ TKV train + test AI).
+   Nếu nút Import bị mờ, bấm `Browse Files` trước, chọn file, rồi bấm `Import`.
+4. **Run All**. Lần đầu cell 2 export trọng số (~1.4 GB, ~10 phút); các lần sau
+   trong cùng session của bạn file được cache nên nhanh hơn.
+5. Khi nút `Run All` hiện lại → `Run → Stop session` (tiết kiệm quota GPU) → đọc output.
+6. Muốn giữ lại: `Save Version` hoặc `File → Save` trong notebook của bạn.
+
+Kết quả mong đợi (HEAD hiển thị là HEAD repo lúc bạn clone, không nhất thiết
+bằng `4036376` ở trên nếu repo đã có commit mới):
+- notebook 1: `clone rc=0`, `BENCH TABLE`, `test rc=0`;
+- notebook 2: `TKV-only rc=0`, `TKV SAVED BYTES 1417197568`, `tkv-test rc=0`.
+
+> Lưu ý: nếu Kaggle yêu cầu xác thực GitHub khi clone, hãy dùng tài khoản GitHub
+> của bạn hoặc tải file `.ipynb` + sửa dòng `git clone` trong cell 2 trỏ tới
+> bản fork của bạn. Không cần quyền gì với tài khoản Kaggle của tác giả.
 
 ### Cell của notebook 1
 
@@ -47,7 +66,7 @@ dùng để **đọc** trọng số ở bước test.
 | :--- | :--- |
 | 1/3 | cài .NET 10 vào `/kaggle/working/dotnet` |
 | 2/3 | clone repo `@main`, symlink `cudart/cublas/cuda/libc`, export blob nếu chưa có |
-| 3/3 | `python benchmark/train_real.py <repo>` — torch 14 lần tính loss (13 giá trị, cuối = sau 12 update), TKV 13 giá trị, quét lr |
+| 3/3 | `python benchmark/train_real.py <repo>` — torch 13 giá trị loss (cuối = sau 12 update), TKV 13 giá trị, quét lr |
 | 4/3 | `python benchmark/test_trained.py` — CE train/held-out + sinh text |
 
 ### Cell của notebook 2 (TKV độc lập)
