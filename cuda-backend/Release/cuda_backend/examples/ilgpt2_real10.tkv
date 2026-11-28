@@ -42,6 +42,8 @@ __tkv_extern_pinvoke__ = [
      "convention": "cdecl", "params": ["i64"], "returns": "i32"},
     {"name": "c_fwrite", "dll": "libc.dll", "symbol": "fwrite",
      "convention": "cdecl", "params": ["i64", "i64", "i64", "i64"], "returns": "i64"},
+    {"name": "c_memcpy", "dll": "libc.dll", "symbol": "memcpy",
+     "convention": "cdecl", "params": ["i64", "i64", "i64"], "returns": "i64"},
 ]
 
 
@@ -1879,7 +1881,8 @@ def run() -> "i32":
         print("TKV SAVE OPEN FAIL")
         return 1
     print("SAVE WRITE START")
-    nw: "i64" = c_fwrite(hg, 1, qb + 2 * hb, fh2)
+    wh = c_memcpy(stg, hg, qb + 2 * hb)
+    nw: "i64" = c_fwrite(stg, 1, qb + 2 * hb, fh2)
     totw = totw + nw
     ll = 0
     while ll < NL:
@@ -1904,7 +1907,8 @@ def run() -> "i32":
         # 4 tham so LN cua lop (khong train) lay tu blob goc
         so: "i64" = qb + 2 * hb + ll * lsz
         bo: "i64" = so + 4 * whb + w1b + w2b
-        nw = c_fwrite(hg + bo, 1, 4 * hb, fh2)
+        wh = c_memcpy(stg, hg + bo, 4 * hb)
+        nw = c_fwrite(stg, 1, 4 * hb, fh2)
         totw = totw + nw
         wh = cuda_h2d(stg, read_i64(ABQ, ll * 8), 3 * hb, 2)
         nw = c_fwrite(stg, 1, 3 * hb, fh2)
@@ -1921,8 +1925,18 @@ def run() -> "i32":
         if ll == 0 or ll == 23:
             print("SAVE LAYER", ll, totw)
         ll = ll + 1
-    nw = c_fwrite(hg + qb + 2 * hb + NL * lsz, 1, wh2 + T * 4, fh2)
-    totw = totw + nw
+    # head (206 MB) + nhan: ghi thanh 8MB mot lan qua stg
+    hleft: "i64" = wh2 + T * 4
+    hoff: "i64" = qb + 2 * hb + NL * lsz
+    while hleft > 0:
+        hn: "i64" = 8388608
+        if hleft < 8388608:
+            hn = hleft
+        wh = c_memcpy(stg, hg + hoff, hn)
+        nw = c_fwrite(stg, 1, hn, fh2)
+        totw = totw + nw
+        hoff = hoff + hn
+        hleft = hleft - hn
     print("TKV SAVED BYTES", totw)
     wh = c_fclose(fh2)
     return 0
