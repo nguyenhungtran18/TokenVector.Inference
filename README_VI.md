@@ -1,17 +1,5 @@
 ﻿# 🚀 TokenVector.Inference: Runtime Deep Learning & Engine huấn luyện viết thuần `.tkv`
 
-## Cap nhat 2026-11-20 - Hieu nang GPU full-step
-
-- GPU full-step GPT-2 124M (mot native call `TkvFullStep124m`): **40,0 ms/step @seq1024**
-  so voi PyTorch GPT-2 eager **289,1 ms** -> **nhanh hon ~7,2 lan**.
-  Cung phien: **212,6 ms @seq2048** so voi **599,5 ms** -> **~2,8 lan**.
-- Duong CPU native giay nguyen (loss EXACT 25,454); so lieu GPU la waiver da ghi nhan.
-- Ca hai ben deu do GPU time that: repo dung `CUDA_LAUNCH_BLOCKING=1`, torch dung
-  `torch.cuda.synchronize()`.
-- Huong dan chay lai va cac luu y: `docs/BENCHMARK_GUIDE.md` (va ban VI).
-- Lich su phat trien repo: `docs/DEVELOPMENT_HISTORY.md`.
-
-
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Language: TokenVector .tkv](https://img.shields.io/badge/Language-TokenVector%20.tkv-blue.svg)](https://github.com/nguyenhungtran18/TokenVector)
 [![Compiler: tkvc](https://img.shields.io/badge/Compiler-tkvc--tv-orange.svg)](https://github.com/nguyenhungtran18/TokenVector)
@@ -23,7 +11,7 @@
 engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đo
 2026-11-11, xem bên dưới). Xem bản tiếng Anh: `README.md`.
 
-> **Trạng thái hiện tại, kiểm chứng 2026-11-11:**
+> **Kết quả lịch sử, kiểm chứng 2026-11-11** (xem bản cập nhật cuối bên dưới):
 > - Full train step GPT-2 124M @seq1024: **4016 ms** so với PyTorch
 >   2.14.0+cpu (cùng phiên, 14 luồng) **4061.1 ms** → **0.989×**, loss
 >   **EXACT** (`10.760399`), `gate_f32.sh` **135/135**, `trainer_tests`
@@ -136,6 +124,7 @@ python benchmark/test_tkv_trained.py         # test weight do TKV luu
 ```
 ## Bản đồ tài liệu
 
+- `docs/DEVELOPMENT_HISTORY.md` — lịch sử phát triển repo (2026-09 → 2026-11)
 - `docs/internal/HANDOFF.md` — nhật ký kỹ thuật, mọi điều tra và ngõ cụt
 - `USER_GUIDE_VI.md` — hướng dẫn API
 - `docs/TOKENVECTOR_SYNTAX_SPEC_VI.md` — quy tắc cú pháp ngôn ngữ
