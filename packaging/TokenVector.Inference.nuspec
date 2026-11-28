@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>TokenVector.Inference</id>
@@ -34,12 +34,13 @@
     <file src="..\tv\**" target="src\tv\" exclude="..\tv\tests\fixtures-124m\**" />
     <file src="..\tools\**" target="src\tools\" />
     <file src="..\docs\**" target="src\docs\" exclude="..\docs\archive\**" />
-    <file src="..\benchmark\BENCHMARKING.md" target="src\docs\benchmarks\BENCHMARKING.md" />
-    <file src="..\benchmark\BENCHMARKING_VI.md" target="src\docs\benchmarks\BENCHMARKING_VI.md" />
     <file src="..\benchmark\BENCHMARKS.md" target="src\docs\benchmarks\BENCHMARKS.md" />
     <file src="..\benchmark\BENCHMARKS_VI.md" target="src\docs\benchmarks\BENCHMARKS_VI.md" />
-    <file src="..\benchmark\_bench_matrix.ps1" target="src\tools\_bench_matrix.ps1" />
-    <file src="..\benchmark\bench_torch.py" target="src\tools\bench_torch.py" />
+    <file src="..\benchmark\train_real.py" target="src\tools\train_real.py" />
+    <file src="..\benchmark\train_tkv_only.py" target="src\tools\train_tkv_only.py" />
+    <file src="..\benchmark\test_trained.py" target="src\tools\test_trained.py" />
+    <file src="..\benchmark\test_tkv_trained.py" target="src\tools\test_tkv_trained.py" />
+    <file src="..\benchmark\export_gpt2m_weights.py" target="src\tools\export_gpt2m_weights.py" />
     <file src="..\demo\colab_train_gpt2medium.ipynb" target="src\demo\colab_train_gpt2medium.ipynb" />
     <!-- Pure-TokenVector CUDA/GPT2-medium trainer merged from the prototype branch. -->
     <file src="..\cuda-backend\Release\cuda_backend\examples\ilgpt2_trainN_clean.tkv" target="src\cuda-backend\ilgpt2_trainN_clean.tkv" />
