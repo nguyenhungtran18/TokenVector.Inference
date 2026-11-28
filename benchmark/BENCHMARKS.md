@@ -69,10 +69,34 @@ Loss duoi 1 tren cungmot batch 512 token lap lai = **memorization**, khong
 phai chat luong ngon ngu that. Held-out CAO HON pretrained 2.72 nat -> model
 da overfit batch train; khong duoc xay dung claim "AI hoc tieng Anh".
 
+## TKV train DOC LAP + tu luu weight (HEAD 6c10cad)
+
+Nhan dinh cu "khong luu duoc weight vi thieu c_fwrite" la **SAI**. `fwrite` duoc
+khai bao truc tiep trong `__tkv_extern_pinvoke__` (libc.dll) va chay tot. Cac
+lan segfault truoc do do **bug `hg = loss_init()` ghi de pointer blob 1.4GB**
+(dong ~1407) va sau do do parser test sai offset ln_f (bo qua 2H float).
+
+Notebook `demo/KAGGLE_TKV_INDEPENDENT_2026-11-28.ipynb` (khong chay PyTorch
+o buoc train) cho:
+
+```
+TKV-only rc=0 lr=2e-04
+trace: 3.6676 ... 0.1693  (0 step tang, median 218.7 ms/step)
+TKV SAVED BYTES 1417197568   (khop exact kich thuoc blob)
+
+ORIG  (baseline): CE train 3.6676 | CE held-out 4.0695
+TKV   (da train): CE train 0.1275 | CE held-out 8.1774
+  ROMEO: -> "What authority surfeits on would relieve you if they..."
+```
+
+Trong so do TKV tu luu load lai duoc vao HF va sinh Shakespeare lien mach.
+CE held-out 8.1774 CAO HON baseline 4.0695 -> overfit batch 512 token,
+giong ket luan cua PyTorch (memorization, khong phai hoc ngon ngu that).
+
 ## Ghi chu
 
-- `c_fwrite` khong co trong runtime; khong the luu weight cua TKV ra file.
-  Step 3 hien test model PyTorch (file `trained_gpt2m.pt`).
+- Step 3 cua notebook chinh van test model PyTorch (`trained_gpt2m.pt`);
+  notebook doc lap test model do TKV tu luu (`tkv_trained_weights.bin`).
 - Khong co GPU/python local; moi so lieu tren deu tu Kaggle T4, Stop session
   truoc khi doc output theo yeu cau quota.
 - Cac lan chay cu (loss 8.72 -> 6.37, 1.45, 0.3427) dung exporter/gradient sai

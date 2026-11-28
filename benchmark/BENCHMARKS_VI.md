@@ -63,10 +63,34 @@ Loss dưới 1 trên cùng batch 512 token lặp lại = **memorization**, khôn
 chất lượng ngôn ngữ thật. Held-out cao hơn pretrained -> model đã overfit;
 không được xây dựng claim "AI học tiếng Anh".
 
+## TKV train độc lập + tự lưu weight (HEAD 6c10cad)
+
+Nhận định cũ "không lưu được weight vì thiếu c_fwrite" là **SAI**. `fwrite`
+được khai báo trực tiếp trong `__tkv_extern_pinvoke__` (libc.dll) và chạy tốt.
+Các lần segfault trước đó do bug `hg = loss_init()` ghi đè pointer blob 1.4GB,
+sau đó do parser test sai offset ln_f (bỏ qua 2H float).
+
+Notebook `demo/KAGGLE_TKV_INDEPENDENT_2026-11-28.ipynb` (không chạy PyTorch ở
+bước train):
+
+```
+TKV-only rc=0 lr=2e-04
+trace: 3.6676 ... 0.1693  (0 step tăng, median 218.7 ms/step)
+TKV SAVED BYTES 1417197568   (khớp đúng kích thước blob)
+
+ORIG  (baseline): CE train 3.6676 | CE held-out 4.0695
+TKV   (đã train): CE train 0.1275 | CE held-out 8.1774
+  ROMEO: -> "What authority surfeits on would relieve you if they..."
+```
+
+Weight do TKV tự lưu load lại được vào HF và sinh Shakespeare liên mạch.
+CE held-out 8.1774 CAO HON baseline 4.0695 → overfit batch 512 token, giống
+kết luận của PyTorch (memorization, không phải học ngôn ngữ thật).
+
 ## Ghi chú
 
-- `c_fwrite` không có trong runtime; không thể lưu weight của TKV ra file.
-  Bước 3 hiện test model PyTorch (`trained_gpt2m.pt`).
+- Bước 3 của notebook chính vẫn test model PyTorch (`trained_gpt2m.pt`);
+  notebook độc lập test model do TKV tự lưu (`tkv_trained_weights.bin`).
 - Không có GPU/python local; mọi số liệu đều từ Kaggle T4, Stop session trước
   khi đọc output theo yêu cầu quota.
 - Các lần chạy cũ (loss 8.72 -> 6.37, 1.45, 0.3427) dùng exporter/gradient sai
