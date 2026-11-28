@@ -1,4 +1,4 @@
-# 🚀 TokenVector.Inference: Pure-`.tkv` Deep Learning Runtime & Training Engine
+﻿# 🚀 TokenVector.Inference: Pure-`.tkv` Deep Learning Runtime & Training Engine
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Language: TokenVector .tkv](https://img.shields.io/badge/Language-TokenVector%20.tkv-blue.svg)](https://github.com/nguyenhungtran18/TokenVector)
@@ -61,15 +61,12 @@ tv/            TokenVector sources (engine)
   tools/       CLI, trainer demo
 tools/         host-side verification: gate_f32.sh (135/135), run_cases.ps1,
                verify_*.ps1 (parity), fixture generators (gen_*.py)
-benchmark/     benchmark tooling & scratch: bench_torch.py (PyTorch reference),
-               _bench_matrix.ps1 (matrix runner), probes, logs;
-               binaries & dumps gitignored, scripts & logs tracked
+benchmark/     final benchmark: scripts + notebooks + README.md guide
 docs/          engineering docs;  docs/archive/ = completed/superseded plans
 packaging/     NuGet packaging (TokenVector.Inference.nuspec, pack.ps1) — build via packaging/pack.ps1
 demo/          Colab demo: colab_train_ai.ipynb (train AI on Google Colab, CPU/AVX2)
 reports/       dated parity & benchmark reports
-benchmark/BENCHMARKING.md step-by-step benchmark guide (EN + VI)
-- `benchmark/BENCHMARKS.md` - benchmark journal
+benchmark/README.md  huong dan benchmark (EN/VI)
 docs/HANDOFF.md     engineering journal (append-only)
 ```
 
@@ -110,32 +107,14 @@ dotnet benchmark\trainer_tests.exe
 
 ## Benchmark vs PyTorch
 
+Xem `benchmark/README.md` de chay lai (Kaggle T4, GPT2-medium, 12 update):
+
 ```powershell
-# PyTorch side (needs python + torch 2.14+cpu + transformers)
-python benchmark/bench_torch.py d 1024   # fwd+bwd and full step
-python benchmark/bench_torch.py e 1024   # phase breakdown T=1 / T=14
-
-# TokenVector side (124M, _seq_cfg.txt picks seq/mode/steps/warmup)
-Set-Content tv/tests/_seq_cfg.txt "1024`n1`n1`n1"
-& $tkvc tv/tests/simd_bench_124m_seq.tkv benchmark/bseq.exe main
-dotnet benchmark/bseq.exe
+python benchmark/train_real.py <repo>        # PyTorch vs TokenVector
+python benchmark/train_tkv_only.py <repo> 2e-4  # chi TKV + tu luu weight
+python benchmark/test_trained.py             # test model PyTorch
+python benchmark/test_tkv_trained.py         # test weight do TKV luu
 ```
-
-Latest results (2026-11-20, Colab T4, real GPU time, `docs/BENCHMARK_GUIDE.md`):
-
-| metric | TokenVector | PyTorch eager | TKV / torch |
-|---|---:|---:|---:|
-| GPU full step @seq1024 (bseq.dll) | **40.0 ms** | 289.1 ms | **0.139x (~7.2x faster)** |
-| GPU full step @seq2048 (ctypes) | **212.6 ms** | 599.5 ms | **0.355x (~2.8x faster)** |
-
-Historical CPU path (2026-11-11, same session, `benchmark/BENCHMARKS.md` Â§9.22):
-
-| metric | TKV | PyTorch | TKV/torch |
-|---|---:|---:|---:|
-| full step @seq1024 | 4016 | 4061.1 | 0.989x |
-| fwd+bwd @seq1024 | 3375.0 | 3395.3 | 0.994x |
-
-
 ## Docs map
 
 - `docs/BENCHMARK_GUIDE.md` - how to reproduce GPU/CPU benchmarks (Colab T4)

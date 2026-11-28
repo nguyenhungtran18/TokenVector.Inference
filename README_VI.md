@@ -1,4 +1,4 @@
-# 🚀 TokenVector.Inference: Runtime Deep Learning & Engine huấn luyện viết thuần `.tkv`
+﻿# 🚀 TokenVector.Inference: Runtime Deep Learning & Engine huấn luyện viết thuần `.tkv`
 
 ## Cap nhat 2026-11-20 - Hieu nang GPU full-step
 
@@ -70,14 +70,12 @@ tv/            Nguồn .tkv (engine)
   tools/       CLI, trainer demo
 tools/         Công cụ kiểm chứng phía host: gate_f32.sh (135/135), run_cases.ps1,
                verify_*.ps1 (parity), sinh fixture (gen_*.py)
-benchmark/     Công cụ & scratch benchmark: bench_torch.py (đối chiếu PyTorch),
-               _bench_matrix.ps1 (matrix runner), probes, logs;
-               binary/dump gitignored, script & log được track
+benchmark/     final benchmark: scripts + notebooks + README.md guide
 docs/          Tài liệu kỹ thuật;  docs/archive/ = kế hoạch đã xong/hết hiệu lực
 packaging/     Đóng gói NuGet (TokenVector.Inference.nuspec, pack.ps1) — build bằng packaging/pack.ps1
 demo/          Demo Colab: colab_train_ai.ipynb (train AI trên Google Colab, CPU/AVX2)
 reports/       Báo cáo parity & benchmark theo ngày
-benchmark/BENCHMARKING_VI.md  Hướng dẫn benchmark (VI + EN)
+benchmark/README.md  huong dan benchmark (EN/VI)
 benchmark/BENCHMARKS.md  Nhật ký benchmark chính (hiện tại: §9.22)
 docs/HANDOFF.md     Nhật ký kỹ thuật (append-only)
 ```
@@ -119,30 +117,16 @@ dotnet benchmark\trainer_tests.exe
 
 ## Benchmark vs PyTorch
 
+Xem `benchmark/README.md` de chay lai (Kaggle T4, GPT2-medium, 12 update):
+
 ```powershell
-# Phía PyTorch (cần python + torch 2.14+cpu + transformers)
-python benchmark/bench_torch.py d 1024   # fwd+bwd và full step
-python benchmark/bench_torch.py e 1024   # phân rã pha, T=1 / T=14
-
-# Phía TokenVector (124M, _seq_cfg.txt chọn seq/mode/steps/warmup)
-Set-Content tv/tests/_seq_cfg.txt "1024`n1`n1`n1"
-& $tkvc tv/tests/simd_bench_124m_seq.tkv benchmark/bseq.exe main
-dotnet benchmark/bseq.exe
+python benchmark/train_real.py <repo>        # PyTorch vs TokenVector
+python benchmark/train_tkv_only.py <repo> 2e-4  # chi TKV + tu luu weight
+python benchmark/test_trained.py             # test model PyTorch
+python benchmark/test_tkv_trained.py         # test weight do TKV luu
 ```
-
-Kết quả cùng phiên mới nhất (2026-11-11, `benchmark/BENCHMARKS.md` §9.22):
-
-| phép đo | TKV | PyTorch | TKV/torch |
-|---|---:|---:|---:|
-| full step @seq1024 | **4016** | 4061.1 | **0.989×** |
-| full step @seq256 | 1594 | 1551.4 | 1.027× |
-| full step @seq8 | 1047 | 981.4 | 1.067× |
-| fwd+bwd @seq1024 | 3375.0 | 3395.3 | **0.994×** |
-| opt.step @seq1024 (pha) | **453** | 646.4 | **−193 ms** |
-
 ## Bản đồ tài liệu
 
-- `benchmark/BENCHMARKS.md` / `benchmark/BENCHMARKS_VI.md` — nhật ký benchmark
 - `docs/HANDOFF.md` — nhật ký kỹ thuật, mọi điều tra và ngõ cụt
 - `USER_GUIDE_VI.md` — hướng dẫn API
 - `docs/TOKENVECTOR_SYNTAX_SPEC_VI.md` — quy tắc cú pháp ngôn ngữ
