@@ -103218,8 +103218,8 @@
   }
   .method public static int32 'run'() cil managed
   {
-    .maxstack 917
-    .locals init (int32 'rc', int64 'hcell', int64 'ch', int32 'NL', int32 'T', int32 'H', int32 'F', int32 'V', int32 'hb', int32 'h4', int32 'qb', int32 'fb', int32 'sb', int32 'tvb', int32 'stb', int32 'whb', int32 'w1b', int32 'w2b', int32 'wh2', int32 'msz', int32 'sQH', int32 'sHH', int32 'sTT', int32 'sTF', int32 'sFH', int64 'cell', int64 'AWq', int64 'AWk', int64 'AWv', int64 'AWo', int64 'AW1', int64 'AW2', int64 'AGq', int64 'AGk', int64 'AGv', int64 'AGo', int64 'AG1', int64 'AG2', int64 'AQ', int64 'AK', int64 'AV', int64 'AA', int64 'ALG1', int64 'ALB1', int64 'ALG2', int64 'ABQ', int64 'ABO', int64 'AB1', int64 'AB2', int64 'ALB2', int64 'AX1', int64 'AY1', int64 'AS1', int64 'AY2', int64 'AX2', int64 'AS2', int64 'AP', int64 'AZ', int64 'AO', int64 'one', int64 'wh', int64 'zero', int64 'hal', int64 'hX', int64 'hIN', int64 'hIds', int32 'ii', int64 'dY1', int64 '__tern1', int64 'dS', int64 'dO', int64 'dX', int64 'dX2', int64 'dgam', int64 'dbet', int64 'dFG', int64 'dFB', int64 'dHH', int64 'dO2', int64 'dOUT', int64 'dLG', int64 'dDL', int64 'dPK', int64 'dLS', int64 'fpA', int64 'fpB', int64 'gHH', int64 'gZ', int64 'gY2', int64 'gDX2', int64 'gA', int64 'gP', int64 'gV', int64 'gS', int64 'gQ', int64 'gK', int64 'gY1', int64 'gOUT', int64 'g1h', int64 'b1h', int64 'g2h', int64 'b2h', int64 'hP', int64 'hPK', int64 'hLS', int64 'lsz', int64 'hg', class [mscorlib]System.Collections.Generic.List`1<unsigned int8> 'fpb', int64 'fpath', int32 'fp', int64 'mode', int64 'fh', int64 'wo', int32 'll', int64 'wqd', int64 'wkd', int64 'wvd', int64 'wod', int64 'w1d', int64 'w2d', int64 'dWh', int64 'afn', float32 'lr', float32 'wd', class [mscorlib]System.Collections.Generic.List`1<unsigned int8> 'lrp', int64 'lfh', int64 'lbuf', float32 'b1t', float32 'b2t', int64 'mq', int64 'vq', int64 'mk', int64 'vk', int64 'mv', int64 'vv', int64 'mo', int64 'vo', int64 'm1', int64 'v1', int64 'm2', int64 'v2', int64 'gfn', int64 'bfn', int64 'kh', int64 'lnf', int64 'lnb', int64 'gadd', int64 'th', int64 'tht', int64 'fpT', int64 'th3', int64 'fpQKV', int64 'l3h', int64 'dPM', int64 'dPS', int64 'dGM', int64 'dGI', int64 'a16h', int64 'sff16', int64 'sbk16', int64 'bh', int64 'BG', int64 'bhadd', int64 'bhgrad', int64 'h3', int64 'hal16', int64 'xin', float64 't0', float64 'tf', float64 'tb', float64 'thd', int32 'step', float32 'ac1', float32 'ac2', float32 'warm', float64 'tA', int64 'xh1d', int64 's1d', int64 'y2d', int64 'xh2d', int64 's2d', int64 'lg1', int64 'lb1', int64 'lg2', int64 'bq', int64 'bo', int64 'bf1', int64 'bf2', int64 'lb2', int64 'qd', int64 'qoff', int64 'kd', int64 'vd', int64 'ad', int64 'pd', int64 'zd', int64 'od', int64 'y1d', float64 'tH', float32 'lossv', float64 'tB', int64 'gqd', int64 'gkd', int64 'gvd', int64 'god', int64 'g1d', int64 'g2d', float64 'tC', int64 'uo', int64 'uo1', int64 'uo2', float64 't1', float64 'dtm', int64 'so', class [mscorlib]System.Collections.Generic.List`1<unsigned int8> 'svp', int64 'fh2', int64 'nleft', int64 'offw', int64 'chunk', int64 'nw', valuetype TkvInt '__tkvint_a', valuetype TkvInt '__tkvint_b', valuetype TkvInt '__tkvint_r', int64 '__tkvint_x', valuetype [System.Numerics]System.Numerics.Complex '__tkvcplx_str', object '__arr2d_src', object '__arr2d_dst', int32 '__arr2d_i', int32 '__arr2d_n', valuetype [System.Numerics]System.Numerics.Vector4 '__v4hsum', int32 '__licm230', int32 '__licm231', int32 '__licm232', int32 '__licm233', int32 '__licm234', int32 '__licm235', int32 '__licm236', int32 '__licm237', float32 '__licm238', float32 '__licm239')
+    .maxstack 903
+    .locals init (int32 'rc', int64 'hcell', int64 'ch', int32 'NL', int32 'T', int32 'H', int32 'F', int32 'V', int32 'hb', int32 'h4', int32 'qb', int32 'fb', int32 'sb', int32 'tvb', int32 'stb', int32 'whb', int32 'w1b', int32 'w2b', int32 'wh2', int32 'msz', int32 'sQH', int32 'sHH', int32 'sTT', int32 'sTF', int32 'sFH', int64 'cell', int64 'AWq', int64 'AWk', int64 'AWv', int64 'AWo', int64 'AW1', int64 'AW2', int64 'AGq', int64 'AGk', int64 'AGv', int64 'AGo', int64 'AG1', int64 'AG2', int64 'AQ', int64 'AK', int64 'AV', int64 'AA', int64 'ALG1', int64 'ALB1', int64 'ALG2', int64 'ABQ', int64 'ABO', int64 'AB1', int64 'AB2', int64 'ALB2', int64 'AX1', int64 'AY1', int64 'AS1', int64 'AY2', int64 'AX2', int64 'AS2', int64 'AP', int64 'AZ', int64 'AO', int64 'one', int64 'wh', int64 'zero', int64 'hal', int64 'hX', int64 'hIN', int64 'hIds', int32 'ii', int64 'dY1', int64 '__tern1', int64 'dS', int64 'dO', int64 'dX', int64 'dX2', int64 'dgam', int64 'dbet', int64 'dFG', int64 'dFB', int64 'dHH', int64 'dO2', int64 'dOUT', int64 'dLG', int64 'dDL', int64 'dPK', int64 'dLS', int64 'fpA', int64 'fpB', int64 'gHH', int64 'gZ', int64 'gY2', int64 'gDX2', int64 'gA', int64 'gP', int64 'gV', int64 'gS', int64 'gQ', int64 'gK', int64 'gY1', int64 'gOUT', int64 'g1h', int64 'b1h', int64 'g2h', int64 'b2h', int64 'hP', int64 'hPK', int64 'hLS', int64 'lsz', int64 'hg', class [mscorlib]System.Collections.Generic.List`1<unsigned int8> 'fpb', int64 'fpath', int32 'fp', int64 'mode', int64 'fh', int64 'wo', int32 'll', int64 'wqd', int64 'wkd', int64 'wvd', int64 'wod', int64 'w1d', int64 'w2d', int64 'dWh', int64 'afn', float32 'lr', float32 'wd', class [mscorlib]System.Collections.Generic.List`1<unsigned int8> 'lrp', int64 'lfh', int64 'lbuf', float32 'b1t', float32 'b2t', int64 'mq', int64 'vq', int64 'mk', int64 'vk', int64 'mv', int64 'vv', int64 'mo', int64 'vo', int64 'm1', int64 'v1', int64 'm2', int64 'v2', int64 'gfn', int64 'bfn', int64 'kh', int64 'lnf', int64 'lnb', int64 'gadd', int64 'th', int64 'tht', int64 'fpT', int64 'th3', int64 'fpQKV', int64 'l3h', int64 'dPM', int64 'dPS', int64 'dGM', int64 'dGI', int64 'a16h', int64 'sff16', int64 'sbk16', int64 'bh', int64 'BG', int64 'bhadd', int64 'bhgrad', int64 'h3', int64 'hal16', int64 'xin', float64 't0', float64 'tf', float64 'tb', float64 'thd', int32 'step', float32 'ac1', float32 'ac2', float32 'warm', float64 'tA', int64 'xh1d', int64 's1d', int64 'y2d', int64 'xh2d', int64 's2d', int64 'lg1', int64 'lb1', int64 'lg2', int64 'bq', int64 'bo', int64 'bf1', int64 'bf2', int64 'lb2', int64 'qd', int64 'qoff', int64 'kd', int64 'vd', int64 'ad', int64 'pd', int64 'zd', int64 'od', int64 'y1d', float64 'tH', float32 'lossv', float64 'tB', int64 'gqd', int64 'gkd', int64 'gvd', int64 'god', int64 'g1d', int64 'g2d', float64 'tC', int64 'uo', int64 'uo1', int64 'uo2', float64 't1', float64 'dtm', int64 'stg', int64 'totw', class [mscorlib]System.Collections.Generic.List`1<unsigned int8> 'svp', int64 'fh2', int64 'nw', int64 'so', valuetype TkvInt '__tkvint_a', valuetype TkvInt '__tkvint_b', valuetype TkvInt '__tkvint_r', int64 '__tkvint_x', valuetype [System.Numerics]System.Numerics.Complex '__tkvcplx_str', object '__arr2d_src', object '__arr2d_dst', int32 '__arr2d_i', int32 '__arr2d_n', valuetype [System.Numerics]System.Numerics.Vector4 '__v4hsum', int32 '__licm229', int32 '__licm230', int32 '__licm231', int32 '__licm232', int32 '__licm233', int32 '__licm234', int32 '__licm235', int32 '__licm236', float32 '__licm237', float32 '__licm238')
     ldc.i4 0
     call int32 TKVApp::__pinvoke_cu_init(int32)
     stloc.s 0
@@ -106359,35 +106359,35 @@
     ldloc.s 5
     ldloc.s 5
     mul
+    stloc.s 229
+    ldloc.s 4
+    ldloc.s 4
+    mul
     stloc.s 230
     ldloc.s 4
-    ldloc.s 4
+    ldloc.s 5
     mul
     stloc.s 231
-    ldloc.s 4
     ldloc.s 5
+    ldloc.s 6
     mul
     stloc.s 232
-    ldloc.s 5
+    ldloc.s 4
     ldloc.s 6
     mul
     stloc.s 233
-    ldloc.s 4
-    ldloc.s 6
+    ldloc.s 5
+    ldloc.s 7
     mul
     stloc.s 234
-    ldloc.s 5
+    ldloc.s 4
     ldloc.s 7
     mul
     stloc.s 235
-    ldloc.s 4
-    ldloc.s 7
-    mul
-    stloc.s 236
     ldloc.s 6
     ldloc.s 5
     mul
-    stloc.s 237
+    stloc.s 236
   run_W20_start:
     ldloc.s 171
     ldc.i4 13
@@ -106698,7 +106698,7 @@
     ldloc.s 115
     ldloc.s 116
     ldloc.s 151
-    ldloc.s 230
+    ldloc.s 229
     call int32 TKVApp::'toh3'(int64, int64, int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 2
@@ -106785,7 +106785,7 @@
     ldloc.s 61
     ldloc.s 69
     ldloc.s 4
-    ldloc.s 231
+    ldloc.s 230
     conv.i8
     ldc.i4 16
     call int32 TKVApp::'gemm16b'(int64, int32, int32, int32, int32, int32, int64, int64, int32, int64, int64, int32, int64, int64, int64, int32, int64, int32)
@@ -106857,7 +106857,7 @@
     ldloc.s 59
     ldloc.s 84
     ldloc.s 4
-    ldloc.s 231
+    ldloc.s 230
     conv.i8
     ldloc.s 85
     ldloc.s 4
@@ -106928,7 +106928,7 @@
     ldloc.s 70
     ldloc.s 185
     ldloc.s 4
-    ldloc.s 232
+    ldloc.s 231
     call int32 TKVApp::'bias_add'(int64, int64, int64, int32, int32)
     stloc.s 0
     ldloc.s 0
@@ -106956,7 +106956,7 @@
     ldloc.s 166
     ldloc.s 70
     ldloc.s 72
-    ldloc.s 232
+    ldloc.s 231
     call int32 TKVApp::'add_k'(int64, int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 0
@@ -107011,7 +107011,7 @@
     ldloc.s 147
     ldloc.s 118
     ldloc.s 85
-    ldloc.s 233
+    ldloc.s 232
     call int32 TKVApp::'toh'(int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 2
@@ -107034,13 +107034,13 @@
     ldloc.s 195
     ldloc.s 186
     ldloc.s 4
-    ldloc.s 234
+    ldloc.s 233
     call int32 TKVApp::'bias_add'(int64, int64, int64, int32, int32)
     stloc.s 0
     ldloc.s 141
     ldloc.s 195
     ldloc.s 77
-    ldloc.s 234
+    ldloc.s 233
     call int32 TKVApp::'gelu_fwd'(int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 147
@@ -107075,14 +107075,14 @@
     ldloc.s 78
     ldloc.s 187
     ldloc.s 4
-    ldloc.s 232
+    ldloc.s 231
     call int32 TKVApp::'bias_add'(int64, int64, int64, int32, int32)
     stloc.s 0
     ldloc.s 146
     ldloc.s 72
     ldloc.s 78
     ldloc.s 79
-    ldloc.s 232
+    ldloc.s 231
     call int32 TKVApp::'add_k'(int64, int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 0
@@ -107152,7 +107152,7 @@
     ldloc.s 147
     ldloc.s 120
     ldloc.s 85
-    ldloc.s 235
+    ldloc.s 234
     call int32 TKVApp::'toh'(int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 2
@@ -107353,7 +107353,7 @@
     ldloc.s 147
     ldloc.s 81
     ldloc.s 84
-    ldloc.s 236
+    ldloc.s 235
     call int32 TKVApp::'toh'(int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 2
@@ -107484,7 +107484,7 @@
     ldloc.s 122
     ldloc.s 174
     mul
-    stloc.s 238
+    stloc.s 237
   run_W38_start:
     ldloc.s 113
     ldc.i4 0
@@ -107776,7 +107776,7 @@
     ldloc.s 141
     ldloc.s 195
     ldloc.s 77
-    ldloc.s 234
+    ldloc.s 233
     call int32 TKVApp::'gelu_fwd'(int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 51
@@ -107837,7 +107837,7 @@
     ldloc.s 148
     ldloc.s 119
     ldloc.s 149
-    ldloc.s 233
+    ldloc.s 232
     ldloc.s 6
     call int32 TKVApp::'toht'(int64, int64, int64, int32, int32)
     stloc.s 0
@@ -107908,7 +107908,7 @@
     ldloc.s 195
     ldloc.s 86
     ldloc.s 87
-    ldloc.s 234
+    ldloc.s 233
     call int32 TKVApp::'gelu_bwd'(int64, int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 171
@@ -108007,7 +108007,7 @@
     ldloc.s 147
     ldloc.s 118
     ldloc.s 85
-    ldloc.s 233
+    ldloc.s 232
     call int32 TKVApp::'toh'(int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 2
@@ -108103,7 +108103,7 @@
     ldloc.s 89
     ldloc.s 97
     ldloc.s 89
-    ldloc.s 232
+    ldloc.s 231
     call int32 TKVApp::'add_k'(int64, int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 163
@@ -108271,7 +108271,7 @@
     ldloc.s 61
     ldloc.s 91
     ldloc.s 4
-    ldloc.s 231
+    ldloc.s 230
     conv.i8
     ldc.i4 16
     call int32 TKVApp::'gemm16b'(int64, int32, int32, int32, int32, int32, int64, int64, int32, int64, int64, int32, int64, int64, int64, int32, int64, int32)
@@ -108299,7 +108299,7 @@
     ldloc.s 59
     ldloc.s 84
     ldloc.s 4
-    ldloc.s 231
+    ldloc.s 230
     conv.i8
     ldloc.s 85
     ldloc.s 4
@@ -108364,7 +108364,7 @@
     ldloc.s 165
     ldloc.s 84
     ldloc.s 4
-    ldloc.s 231
+    ldloc.s 230
     conv.i8
     ldloc.s 85
     ldloc.s 4
@@ -108615,7 +108615,7 @@
     ldloc.s 165
     ldloc.s 84
     ldloc.s 4
-    ldloc.s 231
+    ldloc.s 230
     conv.i8
     ldloc.s 85
     ldloc.s 4
@@ -109033,7 +109033,7 @@
     ldloc.s 96
     ldloc.s 97
     ldloc.s 97
-    ldloc.s 232
+    ldloc.s 231
     call int32 TKVApp::'add_k'(int64, int64, int64, int64, int32)
     stloc.s 0
     ldloc.s 171
@@ -109148,7 +109148,7 @@
     ldc.i4 3
     ldloc.s 5
     mul
-    ldloc.s 238
+    ldloc.s 237
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109206,7 +109206,7 @@
     conv.i8
     add
     ldloc.s 5
-    ldloc.s 238
+    ldloc.s 237
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109266,7 +109266,7 @@
     ldc.i4 4
     ldloc.s 5
     mul
-    ldloc.s 238
+    ldloc.s 237
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109324,7 +109324,7 @@
     conv.i8
     add
     ldloc.s 5
-    ldloc.s 238
+    ldloc.s 237
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109356,7 +109356,7 @@
     ldloc.s 122
     ldloc.s 174
     mul
-    stloc.s 239
+    stloc.s 238
   run_W78_start:
     ldloc.s 113
     ldloc.s 3
@@ -109447,8 +109447,8 @@
     ldloc.s 130
     ldloc.s 208
     add
-    ldloc.s 230
-    ldloc.s 239
+    ldloc.s 229
+    ldloc.s 238
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109470,8 +109470,8 @@
     ldloc.s 132
     ldloc.s 208
     add
-    ldloc.s 230
-    ldloc.s 239
+    ldloc.s 229
+    ldloc.s 238
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109493,8 +109493,8 @@
     ldloc.s 134
     ldloc.s 208
     add
-    ldloc.s 230
-    ldloc.s 239
+    ldloc.s 229
+    ldloc.s 238
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109516,8 +109516,8 @@
     ldloc.s 136
     ldloc.s 208
     add
-    ldloc.s 230
-    ldloc.s 239
+    ldloc.s 229
+    ldloc.s 238
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109539,8 +109539,8 @@
     ldloc.s 138
     ldloc.s 209
     add
-    ldloc.s 233
-    ldloc.s 239
+    ldloc.s 232
+    ldloc.s 238
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109562,8 +109562,8 @@
     ldloc.s 140
     ldloc.s 210
     add
-    ldloc.s 237
-    ldloc.s 239
+    ldloc.s 236
+    ldloc.s 238
     ldloc.s 172
     ldloc.s 173
     ldloc.s 123
@@ -109654,268 +109654,12 @@
     call void [mscorlib]System.Console::WriteLine(string)
     ldstr "BATCH DONE"
     call void [mscorlib]System.Console::WriteLine(string)
-    ldstr "SAVE D2H START"
-    call void [mscorlib]System.Console::WriteLine(string)
-    ldc.i4 0
-    stloc.s 113
-  run_W79_start:
-    ldloc.s 113
-    ldloc.s 3
-    clt
-    brfalse run_W79_end
-    ldloc.s 10
-    ldc.i4 2
-    ldloc.s 8
-    mul
-    add
-    ldloc.s 113
-    ldloc.s 105
-    conv.ovf.i4
-    mul
-    add
+    ldloc.s 16
+    call native int [mscorlib]System.Runtime.InteropServices.Marshal::AllocHGlobal(int32)
     conv.i8
     stloc.s 213
-    ldloc.s 106
-    ldloc.s 213
-    add
-    ldloc.s 26
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 15
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 213
-    add
-    ldloc.s 15
-    conv.i8
-    add
-    ldloc.s 27
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 15
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 213
-    add
-    ldc.i4 2
-    ldloc.s 15
-    mul
-    conv.i8
-    add
-    ldloc.s 28
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 15
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 213
-    add
-    ldc.i4 3
-    ldloc.s 15
-    mul
-    conv.i8
-    add
-    ldloc.s 29
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 15
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 213
-    add
-    ldc.i4 4
-    ldloc.s 15
-    mul
-    conv.i8
-    add
-    ldloc.s 30
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 16
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 213
-    add
-    ldc.i4 4
-    ldloc.s 15
-    mul
-    conv.i8
-    add
-    ldloc.s 16
-    conv.i8
-    add
-    ldloc.s 31
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 17
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 213
-    ldc.i4 4
-    ldloc.s 15
-    mul
-    conv.i8
-    add
-    ldloc.s 16
-    conv.i8
-    add
-    ldloc.s 17
-    conv.i8
-    add
-    stloc.s 185
-    ldloc.s 106
-    ldloc.s 185
-    add
-    ldc.i4 4
-    ldloc.s 8
-    mul
-    conv.i8
-    add
-    ldloc.s 45
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldc.i4 3
-    ldloc.s 8
-    mul
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 185
-    add
-    ldc.i4 7
-    ldloc.s 8
-    mul
-    conv.i8
-    add
-    ldloc.s 46
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 8
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 185
-    add
-    ldc.i4 8
-    ldloc.s 8
-    mul
-    conv.i8
-    add
-    ldloc.s 47
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldc.i4 4
-    ldloc.s 8
-    mul
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 106
-    ldloc.s 185
-    add
-    ldc.i4 12
-    ldloc.s 8
-    mul
-    conv.i8
-    add
-    ldloc.s 48
-    ldloc.s 113
-    ldc.i4 8
-    mul
-    conv.i8
-    add
-    conv.i
-    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
-    ldloc.s 8
-    conv.i8
-    ldc.i4 2
-    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
-    conv.i8
-    stloc.s 60
-    ldloc.s 113
-    ldc.i4 1
-    add
-    stloc.s 113
-    br run_W79_start
-  run_W79_end:
-    ldstr "SAVE D2H DONE"
-    call void [mscorlib]System.Console::WriteLine(string)
+    ldc.i8 0
+    stloc.s 214
     ldc.i4 0
     stloc.s 66
     newobj instance void class [mscorlib]System.Collections.Generic.List`1<unsigned int8>::.ctor()
@@ -110075,17 +109819,17 @@
     ldc.i4 110
     conv.u1
     callvirt instance void class [mscorlib]System.Collections.Generic.List`1<unsigned int8>::Add(!0)
-    stloc.s 214
-  run_W80_start:
+    stloc.s 215
+  run_W79_start:
     ldloc.s 66
-    ldloc.s 214
+    ldloc.s 215
     callvirt instance int32 class [mscorlib]System.Collections.Generic.List`1<unsigned int8>::get_Count()
     clt
-    brfalse run_W80_end
+    brfalse run_W79_end
     ldloc.s 108
     conv.i
     ldloc.s 66
-    ldloc.s 214
+    ldloc.s 215
     ldloc.s 66
     callvirt instance !0 class [mscorlib]System.Collections.Generic.List`1<unsigned int8>::get_Item(int32)
     conv.ovf.u1
@@ -110096,8 +109840,8 @@
     ldc.i4 1
     add
     stloc.s 66
-    br run_W80_start
-  run_W80_end:
+    br run_W79_start
+  run_W79_end:
     ldloc.s 108
     conv.i
     ldloc.s 66
@@ -110133,98 +109877,415 @@
     ldloc.s 108
     ldloc.s 110
     call int64 TKVApp::__pinvoke_c_fopen(int64, int64)
-    stloc.s 215
-    ldloc.s 215
+    stloc.s 216
+    ldloc.s 216
     ldc.i8 0
     ceq
-    brfalse run_If81_else
+    brfalse run_If80_else
     ldstr "TKV SAVE OPEN FAIL"
     call void [mscorlib]System.Console::WriteLine(string)
     ldc.i4 1
     ret
-  run_If81_else:
-    ldstr "SAVE FWRITE START"
+  run_If80_else:
+    ldstr "SAVE WRITE START"
     call void [mscorlib]System.Console::WriteLine(string)
+    ldloc.s 106
+    ldc.i8 1
     ldloc.s 10
     ldc.i4 2
     ldloc.s 8
     mul
     add
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldc.i4 0
+    stloc.s 113
+  run_W81_start:
+    ldloc.s 113
     ldloc.s 3
+    clt
+    brfalse run_W81_end
+    ldloc.s 213
+    ldloc.s 26
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 15
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 15
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 27
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 15
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 15
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 28
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 15
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 15
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 29
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 15
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 15
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 30
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 16
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 16
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 31
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 17
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 17
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 10
+    ldc.i4 2
+    ldloc.s 8
+    mul
+    add
+    ldloc.s 113
     ldloc.s 105
     conv.ovf.i4
     mul
     add
-    ldloc.s 18
+    conv.i8
+    stloc.s 218
+    ldloc.s 218
+    ldc.i4 4
+    ldloc.s 15
+    mul
+    conv.i8
     add
+    ldloc.s 16
+    conv.i8
+    add
+    ldloc.s 17
+    conv.i8
+    add
+    stloc.s 185
+    ldloc.s 106
+    ldloc.s 185
+    add
+    ldc.i8 1
+    ldc.i4 4
+    ldloc.s 8
+    mul
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 45
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldc.i4 3
+    ldloc.s 8
+    mul
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldc.i4 3
+    ldloc.s 8
+    mul
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 46
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 8
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 8
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 47
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldc.i4 4
+    ldloc.s 8
+    mul
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldc.i4 4
+    ldloc.s 8
+    mul
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 213
+    ldloc.s 48
+    ldloc.s 113
+    ldc.i4 8
+    mul
+    conv.i8
+    add
+    conv.i
+    call int64 [mscorlib]System.Runtime.InteropServices.Marshal::ReadInt64(native int)
+    ldloc.s 8
+    conv.i8
+    ldc.i4 2
+    call int32 TKVApp::__pinvoke_cuda_h2d(int64, int64, int64, int32)
+    conv.i8
+    stloc.s 60
+    ldloc.s 213
+    ldc.i8 1
+    ldloc.s 8
+    conv.i8
+    ldloc.s 216
+    call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
+    stloc.s 217
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
+    ldloc.s 113
+    ldc.i4 0
+    ceq
+    dup
+    brtrue run_sc83_end
+    pop
+    ldloc.s 113
+    ldc.i4 23
+    ceq
+  run_sc83_end:
+    brfalse run_If82_else
+    ldstr "SAVE LAYER"
+    ldstr " "
+    ldloc.s 113
+    call string TkvStr::I32(int32)
+    call string [mscorlib]System.String::Concat(string, string)
+    call string [mscorlib]System.String::Concat(string, string)
+    ldstr " "
+    ldloc.s 214
+    call string TkvStr::I64(int64)
+    call string [mscorlib]System.String::Concat(string, string)
+    call string [mscorlib]System.String::Concat(string, string)
+    call void [mscorlib]System.Console::WriteLine(string)
+  run_If82_else:
+    ldloc.s 113
+    ldc.i4 1
+    add
+    stloc.s 113
+    br run_W81_start
+  run_W81_end:
+    ldloc.s 106
+    ldloc.s 10
+    conv.i8
+    add
+    ldc.i4 2
+    ldloc.s 8
+    mul
+    conv.i8
+    add
+    ldloc.s 3
+    ldloc.s 105
+    conv.ovf.i4
+    mul
+    conv.i8
+    add
+    ldc.i8 1
+    ldloc.s 18
     ldloc.s 4
     ldc.i4 4
     mul
     add
     conv.i8
-    stloc.s 216
-    ldc.i8 0
-    stloc.s 217
-    ldc.i8 8388608
-    stloc.s 218
-    ldc.i8 0
-    stloc.s 219
-  run_W82_start:
     ldloc.s 216
-    ldc.i8 0
-    cgt
-    brfalse run_W82_end
-    ldloc.s 218
-    stloc.s 219
-    ldloc.s 216
-    ldloc.s 218
-    clt
-    brfalse run_If83_else
-    ldloc.s 216
-    stloc.s 219
-  run_If83_else:
-    ldloc.s 106
-    ldloc.s 217
-    add
-    ldc.i8 1
-    ldloc.s 219
-    ldloc.s 215
     call int64 TKVApp::__pinvoke_c_fwrite(int64, int64, int64, int64)
-    stloc.s 219
-    ldloc.s 219
-    ldc.i8 0
-    cgt
-    ldc.i4.0
-    ceq
-    brfalse run_If84_else
-    ldstr "TKV SAVE WRITE FAIL"
-    ldstr " "
-    ldloc.s 219
-    call string TkvStr::I64(int64)
-    call string [mscorlib]System.String::Concat(string, string)
-    call string [mscorlib]System.String::Concat(string, string)
-    call void [mscorlib]System.Console::WriteLine(string)
-    ldc.i4 1
-    ret
-  run_If84_else:
-    ldloc.s 217
-    ldloc.s 219
-    add
     stloc.s 217
-    ldloc.s 216
-    ldloc.s 219
-    sub
-    stloc.s 216
-    br run_W82_start
-  run_W82_end:
+    ldloc.s 214
+    ldloc.s 217
+    add
+    stloc.s 214
     ldstr "TKV SAVED BYTES"
     ldstr " "
-    ldloc.s 217
+    ldloc.s 214
     call string TkvStr::I64(int64)
     call string [mscorlib]System.String::Concat(string, string)
     call string [mscorlib]System.String::Concat(string, string)
     call void [mscorlib]System.Console::WriteLine(string)
-    ldloc.s 215
+    ldloc.s 216
     call int32 TKVApp::__pinvoke_c_fclose(int64)
     conv.i8
     stloc.s 60

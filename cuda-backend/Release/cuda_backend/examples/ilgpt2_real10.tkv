@@ -1862,23 +1862,9 @@ def run() -> "i32":
     # ---- luu trong so DA TRAIN: copy device -> blob host goc, roi ghi ra file ----
     # blob goc da co wte/wpe/ln_f/head/nhan (khong train) => chi can ghi de cac
     # tensor duoc cap nhat, layout giong hoan toan file export.
-    print("SAVE D2H START")
-    ll = 0
-    while ll < NL:
-        so: "i64" = qb + 2 * hb + ll * lsz
-        wh = cuda_h2d(hg + so, read_i64(AWq, ll * 8), whb, 2)
-        wh = cuda_h2d(hg + so + whb, read_i64(AWk, ll * 8), whb, 2)
-        wh = cuda_h2d(hg + so + 2 * whb, read_i64(AWv, ll * 8), whb, 2)
-        wh = cuda_h2d(hg + so + 3 * whb, read_i64(AWo, ll * 8), whb, 2)
-        wh = cuda_h2d(hg + so + 4 * whb, read_i64(AW1, ll * 8), w1b, 2)
-        wh = cuda_h2d(hg + so + 4 * whb + w1b, read_i64(AW2, ll * 8), w2b, 2)
-        bo: "i64" = so + 4 * whb + w1b + w2b
-        wh = cuda_h2d(hg + bo + 4 * hb, read_i64(ABQ, ll * 8), 3 * hb, 2)
-        wh = cuda_h2d(hg + bo + 7 * hb, read_i64(ABO, ll * 8), hb, 2)
-        wh = cuda_h2d(hg + bo + 8 * hb, read_i64(AB1, ll * 8), 4 * hb, 2)
-        wh = cuda_h2d(hg + bo + 12 * hb, read_i64(AB2, ll * 8), hb, 2)
-        ll = ll + 1
-    print("SAVE D2H DONE")
+    # D2H vao buffer dem 16MB (khong ghi truc tiep vao blob 1.4GB)
+    stg: "i64" = alloc_bytes(w1b)
+    totw: "i64" = 0
     ii = 0
     svp = b"/kaggle/working/tkv_trained_weights.bin"
     while ii < len(svp):
@@ -1892,21 +1878,51 @@ def run() -> "i32":
     if fh2 == 0:
         print("TKV SAVE OPEN FAIL")
         return 1
-    print("SAVE FWRITE START")
-    nleft: "i64" = qb + 2 * hb + NL * lsz + wh2 + T * 4
-    offw: "i64" = 0
-    chunk: "i64" = 8388608
-    nw: "i64" = 0
-    while nleft > 0:
-        nw = chunk
-        if nleft < chunk:
-            nw = nleft
-        nw = c_fwrite(hg + offw, 1, nw, fh2)
-        if nw <= 0:
-            print("TKV SAVE WRITE FAIL", nw)
-            return 1
-        offw = offw + nw
-        nleft = nleft - nw
-    print("TKV SAVED BYTES", offw)
+    print("SAVE WRITE START")
+    nw: "i64" = c_fwrite(hg, 1, qb + 2 * hb, fh2)
+    totw = totw + nw
+    ll = 0
+    while ll < NL:
+        wh = cuda_h2d(stg, read_i64(AWq, ll * 8), whb, 2)
+        nw = c_fwrite(stg, 1, whb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(AWk, ll * 8), whb, 2)
+        nw = c_fwrite(stg, 1, whb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(AWv, ll * 8), whb, 2)
+        nw = c_fwrite(stg, 1, whb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(AWo, ll * 8), whb, 2)
+        nw = c_fwrite(stg, 1, whb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(AW1, ll * 8), w1b, 2)
+        nw = c_fwrite(stg, 1, w1b, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(AW2, ll * 8), w2b, 2)
+        nw = c_fwrite(stg, 1, w2b, fh2)
+        totw = totw + nw
+        # 4 tham so LN cua lop (khong train) lay tu blob goc
+        so: "i64" = qb + 2 * hb + ll * lsz
+        bo: "i64" = so + 4 * whb + w1b + w2b
+        nw = c_fwrite(hg + bo, 1, 4 * hb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(ABQ, ll * 8), 3 * hb, 2)
+        nw = c_fwrite(stg, 1, 3 * hb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(ABO, ll * 8), hb, 2)
+        nw = c_fwrite(stg, 1, hb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(AB1, ll * 8), 4 * hb, 2)
+        nw = c_fwrite(stg, 1, 4 * hb, fh2)
+        totw = totw + nw
+        wh = cuda_h2d(stg, read_i64(AB2, ll * 8), hb, 2)
+        nw = c_fwrite(stg, 1, hb, fh2)
+        totw = totw + nw
+        if ll == 0 or ll == 23:
+            print("SAVE LAYER", ll, totw)
+        ll = ll + 1
+    nw = c_fwrite(hg + qb + 2 * hb + NL * lsz, 1, wh2 + T * 4, fh2)
+    totw = totw + nw
+    print("TKV SAVED BYTES", totw)
     wh = c_fclose(fh2)
     return 0
