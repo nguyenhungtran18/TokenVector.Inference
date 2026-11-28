@@ -40,7 +40,7 @@ print("CHECK wq_old std %.3e  wq_new std %.3e  maxerr %.3e" %
 del orig
 
 sd = {}
-o = T * H + 2 * H
+o = T * H        # blob: emb[T*H] roi ln_f.weight, ln_f.bias
 sd["transformer.ln_f.weight"] = torch.from_numpy(raw[o:o + H].copy()); o += H
 sd["transformer.ln_f.bias"] = torch.from_numpy(raw[o:o + H].copy()); o += H
 for i in range(NL):
