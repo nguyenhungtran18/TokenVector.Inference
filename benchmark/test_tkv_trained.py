@@ -31,6 +31,11 @@ print("CHECK ln_1/2 maxerr %.3e" % np.abs(raw[ln0:ln0 + 4 * H] -
 hoff = T * H + 2 * H + NL * lsz
 print("CHECK head maxerr %.3e" % np.abs(raw[hoff:hoff + 100] -
                                       orig[hoff:hoff + 100]).max(), flush=True)
+o0 = T * H + 2 * H
+q_new = raw[o0:o0 + H * H].reshape(H, H, order="F")
+q_old = orig[o0:o0 + H * H].reshape(H, H, order="F")
+print("CHECK wq_old std %.3e  wq_new std %.3e  maxerr %.3e" %
+      (q_old.std(), q_new.std(), np.abs(q_new - q_old).max()), flush=True)
 del orig
 
 sd = {}
