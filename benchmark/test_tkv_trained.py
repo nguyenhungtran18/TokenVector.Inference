@@ -20,6 +20,19 @@ lsz = 4 * H * H + H * F + F * H + 13 * H
 print("TKV BLOB floats=%d (expect %d)" %
       (raw.size, T * H + 2 * H + NL * lsz + H * V + T), flush=True)
 
+# so sanh voi blob goc de tim doan bi ghi sai
+orig = np.fromfile("/kaggle/working/gpt2m_weights.bin", dtype=np.float32)
+print("CHECK emb  maxerr %.3e" % np.abs(raw[:T * H] - orig[:T * H]).max(), flush=True)
+print("CHECK ln_f maxerr %.3e" % np.abs(raw[T * H:T * H + 2 * H] -
+                                      orig[T * H:T * H + 2 * H]).max(), flush=True)
+ln0 = T * H + 2 * H + 4 * H * H + H * F + F * H
+print("CHECK ln_1/2 maxerr %.3e" % np.abs(raw[ln0:ln0 + 4 * H] -
+                                        orig[ln0:ln0 + 4 * H]).max(), flush=True)
+hoff = T * H + 2 * H + NL * lsz
+print("CHECK head maxerr %.3e" % np.abs(raw[hoff:hoff + 100] -
+                                      orig[hoff:hoff + 100]).max(), flush=True)
+del orig
+
 sd = {}
 o = T * H + 2 * H
 sd["transformer.ln_f.weight"] = torch.from_numpy(raw[o:o + H].copy()); o += H
