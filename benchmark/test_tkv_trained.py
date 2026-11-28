@@ -68,6 +68,14 @@ sd["lm_head.weight"] = torch.from_numpy(wte.copy())
 model = AutoModelForCausalLM.from_pretrained("gpt2-medium", config=cfg).to("cuda").eval()
 # wpe khong nam trong blob (blob chua emb = wte[xb]+wpe) -> lay tu pretrained
 sd["transformer.wpe.weight"] = model.state_dict()["transformer.wpe.weight"]
+ref = model.state_dict()
+diffs = []
+for k in sd:
+    if k in ref and sd[k].shape == ref[k].shape:
+        e = float((sd[k].float() - ref[k].float()).abs().max())
+        diffs.append((e, k))
+diffs.sort(reverse=True)
+print("TOP DIFF vs pretrained: " + ", ".join("%s=%.2e" % (k, e) for e, k in diffs[:12]), flush=True)
 model.load_state_dict(sd)
 
 d = np.load("/kaggle/working/gpt2m_ids.npz")
