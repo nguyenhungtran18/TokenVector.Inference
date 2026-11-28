@@ -1922,7 +1922,8 @@ def run() -> "i32":
         so: "i64" = qb + 2 * hb + ll * lsz
         bo: "i64" = so + 4 * whb + w1b + w2b
         if ll == 0:
-            print("S L0 H", bo, whb, w1b, w2b)
+            print("S L0 H", bo, whb, w1b, w2b, hb, qb, lsz, hg)
+            print("S L0 SAMPLE", read_f32(hg + bo, 0))
         wh = copy_buf(stg, hg + bo, hb)
         if ll == 0:
             print("S L0 I")
