@@ -8,21 +8,21 @@
 
 **TokenVector.Inference** is a deep learning runtime written in **TokenVector
 (`.tkv`)** — inference (graph optimization, quantization, micro-serving) **and**
-a GPT-2 124M training engine whose GPU full-step is now **faster than PyTorch**
-(measured 2026-11-20, see below).
+GPT2-medium / GPT-2 124M training engines benchmarked head-to-head against
+PyTorch (latest numbers verified **2026-11-28**, see below).
 
-> **Current status, verified 2026-11-20 (Colab T4, GPU full-step):**
-> - GPT-2 124M **GPU full-step** (one native `TkvFullStep124m` call, fp16 params +
->   fp32 master): **40.0 ms/step @seq1024** vs PyTorch GPT-2 eager (synchronized)
->   **289.1 ms** -> **~7.2x faster**; same session **212.6 ms @seq2048** vs
->   **599.5 ms** -> **~2.8x faster**. Details: `docs/BENCHMARK_GUIDE.md`.
-> - The **native CPU EXACT path is unchanged** (loss `25.454`, historically
->   `4016 ms/step @seq1024` vs torch `4061.1 ms`, 0.989x). GPU numerics are a
->   documented waiver; loss is not directly comparable across modes.
-> - Both timing sides were measured as real GPU time: repo uses
->   `CUDA_LAUNCH_BLOCKING=1`, torch uses `torch.cuda.synchronize()`.
-> - Sources are `.tkv`; hot kernels are dispatched through the companion native
->   SIMD/ATen libraries from the compiler repo.
+> **Current status, verified 2026-11-28 (Kaggle T4, HEAD `1da48ef`):**
+> - GPT2-medium real weights, 12 updates per side: PyTorch eager `465.2 ms/step`,
+>   loss `0.1457`; TokenVector `.tkv` `222.4 ms/step` (**2.09x**), loss `0.1693`,
+>   0 increasing steps. **TKV loss is still 0.0236 nats higher** — the
+>   `TKV <= PyTorch` target is NOT met.
+> - TKV self-saves weights via `fwrite` P/Invoke and reloads them for CE / generation:
+>   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorization of the
+>   repeated batch, not real language learning.
+> - Historical GPU full-step (2026-11-20): **40.0 ms/step @seq1024** vs torch
+>   **289.1 ms** (~7.2x), @seq2048 `212.6` vs `599.5` ms (~2.8x). Native CPU EXACT
+>   path unchanged. Details: `docs/BENCHMARK_GUIDE.md`.
+> - Sources are `.tkv`; no C++/torch in the TKV execution path.
 >
 
 > `docs/internal/HANDOFF.md` is the running engineering journal (append-only). Every known
@@ -37,14 +37,6 @@ a GPT-2 124M training engine whose GPU full-step is now **faster than PyTorch**
 | Native SIMD kernels (GEMM, fused bwd, AdamW) | Shipped via compiler repo (`tkv_simd_native.dll`) |
 | GPU full-step (T4) | **7.2x faster than eager torch @seq1024** (40.0 vs 289.1 ms); native CPU path unchanged |
 | GPT2-medium real-weight trainer (16-head, CUDA/cuBLAS + PTX, no C++/torch) | 2.09x vs eager torch @12 updates; self-saves weights; see `benchmark/README.md` |
-
-> **Latest verified (Kaggle T4, HEAD `f68a206`, 2026-11-28):**
-> - GPT2-medium, 12 updates per side: PyTorch eager `465.2 ms/step`, loss `0.1457`;
->   TokenVector `.tkv` `222.4 ms/step` (**2.09x**), loss `0.1693`, 0 increasing steps.
->   **TKV loss is still 0.0236 nats higher** — the `TKV <= PyTorch` target is NOT met.
-> - TKV self-saves weights via `fwrite` P/Invoke and reloads them for CE / generation:
->   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorization of the
->   repeated batch, not real language learning.
 
 ## Requirements
 

@@ -8,20 +8,20 @@
 
 **TokenVector.Inference** là runtime deep learning viết bằng **TokenVector
 (`.tkv`)** — inference (tối ưu graph, quantization, micro-serving) **và**
-engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đo
-2026-11-11, xem bên dưới). Xem bản tiếng Anh: `README.md`.
+engine huấn luyện GPT2-medium / GPT-2 124M được so sánh trực tiếp với PyTorch
+(số liệu mới nhất kiểm chứng **2026-11-28**, xem bên dưới). Xem bản tiếng Anh: `README.md`.
 
-> **Kết quả lịch sử, kiểm chứng 2026-11-11** (xem bản cập nhật cuối bên dưới):
-> - Full train step GPT-2 124M @seq1024: **4016 ms** so với PyTorch
->   2.14.0+cpu (cùng phiên, 14 luồng) **4061.1 ms** → **0.989×**, loss
->   **EXACT** (`10.760399`), `gate_f32.sh` **135/135**, `trainer_tests`
->   **15/15**, `gpt2_full_tests` **33/33**. Chi tiết: `benchmark/BENCHMARKS.md`.
-> - Nguồn là `.tkv`; pipeline tối ưu sinh IL P/Invoke thư viện native SIMD
->   (`tkv_simd_native.dll`, build bởi repo compiler) cho các kernel nóng.
->   Đường CPU là đường được hỗ trợ.
-> - Còn lại: seq8/seq256 vẫn chậm hơn torch một chút (1.067×/1.027×);
->   working set ~7.2 GB @seq1024; mode-1 đo dao động — dùng mode-2 (phân rã
->   5 pha) khi ra quyết định.
+> **Trạng thái hiện tại, kiểm chứng 2026-11-28 (Kaggle T4, HEAD `1da48ef`):**
+> - GPT2-medium trọng số thật, 12 update mỗi bên: PyTorch eager `465.2 ms/step`,
+>   loss `0.1457`; TokenVector `.tkv` `222.4 ms/step` (**2.09×**), loss `0.1693`,
+>   0 bước tăng. **Loss TKV vẫn cao hơn 0.0236 nat** — chưa đạt yêu cầu `TKV ≤ PyTorch`.
+> - TKV tự lưu trọng số (`fwrite` qua P/Invoke) rồi load lại để đo CE / sinh text:
+>   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorize batch lặp,
+>   không phải học ngôn ngữ thật.
+> - Lịch sử (2026-11-20): GPU full-step GPT-2 124M **40.0 ms/step @seq1024** so
+>   với torch **289.1 ms** (~7.2×), @seq2048 `212.6` vs `599.5` ms (~2.8×).
+>   Đường CPU EXACT giữ nguyên. Chi tiết: `docs/BENCHMARK_GUIDE.md`.
+> - Nguồn là `.tkv`; không C++/torch trong đường chạy TKV.
 >
 > `docs/internal/HANDOFF.md` là nhật ký kỹ thuật (append-only). Mọi lỗ hổng đã biết —
 > và mọi lần đo sai trên đường đi — đều được ghi ở đó.
@@ -35,14 +35,6 @@ engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đ
 | Kernel native SIMD (GEMM, fused bwd, AdamW) | Ship qua repo compiler (`tkv_simd_native.dll`) |
 | GPU full-step (T4) | **7.2× nhanh hơn eager torch @seq1024** (40.0 vs 289.1 ms); đường CPU giữ nguyên |
 | Trainer GPT2-medium trọng số thật (16-head, CUDA/cuBLAS + PTX, không C++/torch) | 2.09× so với eager torch sau 12 update; tự lưu trọng số; xem `benchmark/README.md` |
-
-> **Xác minh mới nhất (Kaggle T4, HEAD `f68a206`, 2026-11-28):**
-> - GPT2-medium, 12 update mỗi bên: PyTorch eager `465.2 ms/step`, loss `0.1457`;
->   TokenVector `.tkv` `222.4 ms/step` (**2.09×**), loss `0.1693`, 0 bước tăng.
->   **Loss TKV vẫn cao hơn 0.0236 nat** — chưa đạt yêu cầu `TKV ≤ PyTorch`.
-> - TKV tự lưu trọng số (`fwrite` qua P/Invoke) rồi load lại để đo CE / sinh text:
->   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorize batch lặp,
->   không phải học ngôn ngữ thật.
 
 ## Yêu cầu
 
