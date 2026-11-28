@@ -34,7 +34,7 @@ engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đ
 >   working set ~7.2 GB @seq1024; mode-1 đo dao động — dùng mode-2 (phân rã
 >   5 pha) khi ra quyết định.
 >
-> `docs/HANDOFF.md` là nhật ký kỹ thuật (append-only). Mọi lỗ hổng đã biết —
+> `docs/internal/HANDOFF.md` là nhật ký kỹ thuật (append-only). Mọi lỗ hổng đã biết —
 > và mọi lần đo sai trên đường đi — đều được ghi ở đó.
 
 ## Cái gì đã có
@@ -71,17 +71,17 @@ tv/            Nguồn .tkv (engine)
 tools/         Công cụ kiểm chứng phía host: gate_f32.sh (135/135), run_cases.ps1,
                verify_*.ps1 (parity), sinh fixture (gen_*.py)
 benchmark/     final benchmark: scripts + notebooks + README.md guide
-docs/          Tài liệu kỹ thuật;  docs/archive/ = kế hoạch đã xong/hết hiệu lực
+docs/          user-facing docs; docs/internal/ = dev logs; docs/archive/ = superseded plans
 packaging/     Đóng gói NuGet (TokenVector.Inference.nuspec, pack.ps1) — build bằng packaging/pack.ps1
 demo/          2 notebook Kaggle: benchmark + train/test TKV doc lap (xem benchmark/README.md)
 reports/       Báo cáo parity & benchmark theo ngày
 benchmark/README.md  huong dan benchmark (EN/VI)
 benchmark/BENCHMARKS.md  Nhật ký benchmark chính (hiện tại: §9.22)
-docs/HANDOFF.md     Nhật ký kỹ thuật (append-only)
+docs/internal/HANDOFF.md     Nhật ký kỹ thuật (append-only)
 ```
 
 Fixture parity GPT-2 124M (~2.3 GB) **không nằm trong git**; sinh lại bằng
-`python tools/gen_gpt2_fixture.py` (xem `docs/handoff-gpt2-124m-fixture-design.md`).
+`python tools/gen_gpt2_fixture.py` (xem `docs/internal/handoff-gpt2-124m-fixture-design.md`).
 
 ## Bắt đầu nhanh
 
@@ -127,14 +127,14 @@ python benchmark/test_tkv_trained.py         # test weight do TKV luu
 ```
 ## Bản đồ tài liệu
 
-- `docs/HANDOFF.md` — nhật ký kỹ thuật, mọi điều tra và ngõ cụt
+- `docs/internal/HANDOFF.md` — nhật ký kỹ thuật, mọi điều tra và ngõ cụt
 - `USER_GUIDE_VI.md` — hướng dẫn API
 - `docs/TOKENVECTOR_SYNTAX_SPEC_VI.md` — quy tắc cú pháp ngôn ngữ
 - `docs/numerics-contract.md` — hợp đồng số học fp32 (cái gì bit-exact với PyTorch, cái gì không)
-- `docs/COMPILER_TEAM_REQUEST*.md` — các request gửi compiler team (#1–#14)
+- `docs/internal/COMPILER_TEAM_REQUEST*.md` — các request gửi compiler team (#1–#14)
 - `docs/archive/` — kế hoạch đã xong/hết hiệu lực (đừng thực thi)
 - `RELEASE_NOTES_VI.md` — lịch sử release
-- `docs/ROADMAP_TRAIN.md` — lộ trình huấn luyện (chiến dịch đã hoàn thành)
+- `docs/internal/ROADMAP_TRAIN.md` — lộ trình huấn luyện (chiến dịch đã hoàn thành)
 
 ## Hệ sinh thái
 

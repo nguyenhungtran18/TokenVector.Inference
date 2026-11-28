@@ -1,9 +1,9 @@
-# Hướng dẫn Sử dụng TokenVector.Inference (Tiếng Việt)
+﻿# Hướng dẫn Sử dụng TokenVector.Inference (Tiếng Việt)
 
 ## 1. Tổng quan
 `TokenVector.Inference` là runtime đồ thị thuần TokenVector (`.tkv`): tối ưu hóa đồ thị,
 lượng tử hóa INT8/INT4/FP8, và micro-batcher trong process. Mọi thứ dưới đây là API
-**đã kiểm chứng**. `docs/HANDOFF.md` liệt kê lỗ hổng, `docs/SIMD_NOTES.md` tóm tắt ba tầng SIMD đang dùng.
+**đã kiểm chứng**. `docs/internal/HANDOFF.md` liệt kê lỗ hổng, `docs/internal/SIMD_NOTES.md` tóm tắt ba tầng SIMD đang dùng.
 
 ## 2. Build và chạy ví dụ nhanh
 ```powershell

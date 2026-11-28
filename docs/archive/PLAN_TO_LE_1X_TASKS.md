@@ -1,4 +1,4 @@
-# TASK CHI TIET — PLAN_TO_LE_1X.md (<=1x PyTorch, GPT-2 124M full train step)
+﻿# TASK CHI TIET — PLAN_TO_LE_1X.md (<=1x PyTorch, GPT-2 124M full train step)
 
 Ngay: 2026-10-31. Baseline do xen ke cung phien (HANDOFF §0.59):
 - full step tkv: 3844 / 5844 / 16078 ms (seq8/256/1024)
@@ -25,7 +25,7 @@ Muc tieu: bucket 1617 ms → ~45 ms/goi (−67%), bwd seq8 2500 → ~1400 ms.
 - Dau ra: bang `call site | ms | loai | lever`.
 
 ### H2.2 Request compiler team — don `TkvInt::`  ✅ DA SOAN (2026-11-01)
-- [x] Soan `docs/COMPILER_TEAM_REQUEST9.md` (gop H2 + H4b).
+- [x] Soan `docs/internal/COMPILER_TEAM_REQUEST9.md` (gop H2 + H4b).
 - [ ] Yeu cau: bo ceremony #7 con lai trong `gpt2_block_bwd`.
 - [ ] Yeu cau: hoist vong `mu` reduction sang byref `_items` + range-proof.
 - [ ] Yeu cau: LICM invariant `m1/m2/rstd` + bo double-load `gy`.

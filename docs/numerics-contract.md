@@ -2,7 +2,7 @@
 
 Ngay chot: **2026-10-17** · Trang thai: **DA DUYET (2026-10-17)**
 Ap dung cho: moi thuat toan huan luyen LLM trong `TokenVector.Inference`
-Lien quan: `docs/ROADMAP_TRAIN.md`
+Lien quan: `docs/internal/ROADMAP_TRAIN.md`
 
 Muc dich: chot truoc cac quyet dinh so hoc, vi sau nay doi la phai sinh lai
 fixture va sua lai moi kernel.
@@ -19,7 +19,7 @@ fixture va sua lai moi kernel.
 ## 2. Parity va GPU
 
 **CHOT LAI 2026-10-18** (phe duyet boi chu khoa, bang chung:
-`docs/accumulation-order-vs-pytorch-2026-10-18.md`, tao lai bang
+`docs/internal/accumulation-order-vs-pytorch-2026-10-18.md`, tao lai bang
 `tools\verify_parity.ps1`). Muc cu truoc do la "CPU: bit-exact 100% voi
 PyTorch" — do cho thay KHONG kha thi doi voi matmul/reduction (MKL sgemm
 + vectorized reduce, phu thuoc phien ban MKL/ISA), nen co pham vi ro rang:

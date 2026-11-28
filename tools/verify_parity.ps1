@@ -1,6 +1,6 @@
-# verify_parity.ps1 - XAC NHAN LAI KET QUA PARITY - 3 lap doc lap.
+﻿# verify_parity.ps1 - XAC NHAN LAI KET QUA PARITY - 3 lap doc lap.
 #
-# De xuat trong docs/accumulation-order-vs-pytorch-2026-10-18.md (muc 5).
+# De xuat trong docs/internal/accumulation-order-vs-pytorch-2026-10-18.md (muc 5).
 #   [1/3] FIXTURE ORACLE : sinh lai fixture tu PyTorch vao thu muc tam,
 #                          diff o moi dong voi ban da check-in.
 #                          Phat hien: fixture drift, torch upgrade doi bai doi chieu.
@@ -33,7 +33,7 @@ $reports = Join-Path $root "reports"
 if (-not (Test-Path -LiteralPath $reports)) { New-Item -ItemType Directory -Path $reports | Out-Null }
 $reportPath = Join-Path $reports ("parity-" + $stamp + ".md")
 
-# Baseline da chot trong docs/accumulation-order-vs-pytorch-2026-10-18.md (muc 1)
+# Baseline da chot trong docs/internal/accumulation-order-vs-pytorch-2026-10-18.md (muc 1)
 # tren may do: torch 2.14.0+cpu, MKL 2026.1, AVX2. Doi so = moi truong doi.
 $BASE_MM_SEQ  = 1499   # mm [8,64]@[64,256] tuan tu vs torch
 $BASE_MM_4X4  = 8      # mm [4,4] tuan tu vs torch
@@ -189,7 +189,7 @@ $report += ""
 $report += "## Chi tiet"
 $report += $lines | Where-Object { $_ -notmatch "^\| " }
 $report += ""
-$report += "Ref: docs\accumulation-order-vs-pytorch-2026-10-18.md - baseline do tren torch 2.14.0+cpu / MKL 2026.1 / AVX2."
+$report += "Ref: docs\internal\accumulation-order-vs-pytorch-2026-10-18.md - baseline do tren torch 2.14.0+cpu / MKL 2026.1 / AVX2."
 New-Item -ItemType Directory -Force -Path $reports | Out-Null
 Set-Content -LiteralPath $reportPath -Value ($report -join "`n") -Encoding UTF8
 Write-Host ""

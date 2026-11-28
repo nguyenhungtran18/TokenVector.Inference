@@ -25,7 +25,7 @@ a GPT-2 124M training engine whose GPU full-step is now **faster than PyTorch**
 >   SIMD/ATen libraries from the compiler repo.
 >
 
-> `docs/HANDOFF.md` is the running engineering journal (append-only). Every known
+> `docs/internal/HANDOFF.md` is the running engineering journal (append-only). Every known
 > gap, and every wrong turn taken to find them, is documented there.
 
 ## What ships today
@@ -62,16 +62,16 @@ tv/            TokenVector sources (engine)
 tools/         host-side verification: gate_f32.sh (135/135), run_cases.ps1,
                verify_*.ps1 (parity), fixture generators (gen_*.py)
 benchmark/     final benchmark: scripts + notebooks + README.md guide
-docs/          engineering docs;  docs/archive/ = completed/superseded plans
+docs/          user-facing docs; docs/internal/ = dev logs; docs/archive/ = superseded plans
 packaging/     NuGet packaging (TokenVector.Inference.nuspec, pack.ps1) — build via packaging/pack.ps1
 demo/          2 Kaggle notebooks: benchmark + independent TKV train/test (see benchmark/README.md)
 reports/       dated parity & benchmark reports
 benchmark/README.md  huong dan benchmark (EN/VI)
-docs/HANDOFF.md     engineering journal (append-only)
+docs/internal/HANDOFF.md     engineering journal (append-only)
 ```
 
 GPT-2 124M parity fixtures (~2.3 GB) are **not in git**; regenerate with
-`python tools/gen_gpt2_fixture.py` (see `docs/handoff-gpt2-124m-fixture-design.md`).
+`python tools/gen_gpt2_fixture.py` (see `docs/internal/handoff-gpt2-124m-fixture-design.md`).
 
 ## Quick start
 
@@ -119,15 +119,15 @@ python benchmark/test_tkv_trained.py         # test weight do TKV luu
 
 - `docs/BENCHMARK_GUIDE.md` - how to reproduce GPU/CPU benchmarks (Colab T4)
 - `demo/KAGGLE_TKV_INDEPENDENT_2026-11-28.ipynb` - train AI with TKV only + self-saved weights
-- `docs/HANDOFF.md` — engineering journal, every investigation and wrong turn
+- `docs/internal/HANDOFF.md` — engineering journal, every investigation and wrong turn
 - `USER_GUIDE.md` / `USER_GUIDE_VI.md` — API user guide
 - `TOKENVECTOR_SYNTAX_SPEC(_VI).md` — language syntax rules
-- `docs/COMPILER-NOTES-2026-10-16.md` — compiler team notes (2026-10-16)
+- `docs/internal/COMPILER-NOTES-2026-10-16.md` — compiler team notes (2026-10-16)
 - `docs/numerics-contract.md` — fp32 numerics contract (what is/ isn't bit-exact vs PyTorch)
-- `docs/COMPILER_TEAM_REQUEST*.md` — requests to the compiler team (#1–#14)
+- `docs/internal/COMPILER_TEAM_REQUEST*.md` — requests to the compiler team (#1–#14)
 - `docs/archive/` — completed/superseded plans (do not execute)
 - `RELEASE_NOTES(_VI).md` — release history
-- `docs/ROADMAP_TRAIN.md` — training roadmap (campaign complete)
+- `docs/internal/ROADMAP_TRAIN.md` — training roadmap (campaign complete)
 
 ## Ecosystem
 

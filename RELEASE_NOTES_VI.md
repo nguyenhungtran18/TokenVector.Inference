@@ -1,4 +1,4 @@
-# Release Notes — TokenVector.Inference (Tiếng Việt)
+﻿# Release Notes — TokenVector.Inference (Tiếng Việt)
 
 ## v1.0.1 — 2026-11-11
 
@@ -56,8 +56,8 @@ và micro-batcher trong process.
 
 ## Phần chưa sẵn sàng
 - **Chưa zero-GC.** Arena là `dict[i64, list[f32]]` và `native_arena_alloc` là stub trả
-  `0`, nên tensor là phân bổ managed. `docs/SIMD_NOTES.md` §7 có cách sửa.
-- **Chưa có SIMD.** Các vòng khối `VEC_W = 8` vẫn chạy scalar. `docs/SIMD_NOTES.md` nêu yêu
+  `0`, nên tensor là phân bổ managed. `docs/internal/SIMD_NOTES.md` §7 có cách sửa.
+- **Chưa có SIMD.** Các vòng khối `VEC_W = 8` vẫn chạy scalar. `docs/internal/SIMD_NOTES.md` nêu yêu
   cầu điều chỉnh compiler.
 - **Chưa đọc được file ONNX.** `parser_read_bytes` là stub nên `parse_file` không trả
   gì. `parse_bytes` trên buffer trong bộ nhớ thì chạy được.

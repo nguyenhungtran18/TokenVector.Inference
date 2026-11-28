@@ -64,8 +64,8 @@ in-process micro-batcher.
 
 ## What is not ready yet
 - **Not zero-GC.** The arena is `dict[i64, list[f32]]` and `native_arena_alloc` is a stub
-  returning `0`, so tensors are managed allocations. `docs/SIMD_NOTES.md` Â§7 has the fix.
-- **No SIMD.** `VEC_W = 8` blocked loops are scalar. `docs/SIMD_NOTES.md` has the compiler
+  returning `0`, so tensors are managed allocations. `docs/internal/SIMD_NOTES.md` Â§7 has the fix.
+- **No SIMD.** `VEC_W = 8` blocked loops are scalar. `docs/internal/SIMD_NOTES.md` has the compiler
   requirements.
 - **No ONNX file loading.** `parser_read_bytes` is a stub, so `parse_file` returns nothing.
   `parse_bytes` on an in-memory buffer does work.

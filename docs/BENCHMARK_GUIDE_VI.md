@@ -69,4 +69,4 @@ Cong bang thoi gian: worker repo dat `CUDA_LAUNCH_BLOCKING=1`; worker torch goi
 
 - CPU native fullstep @seq1024: `4016 ms` vs torch `4061.1 ms` (0,989x, 2026-11-11).
 - GPU bridge 148 op: `~3286 ms/step` — da bi thay the boi fullstep.
-- Nhat ky chi tiet: `docs/FULL_STEP_GPU_NOTES_2026-11-19.md`, `docs/HANDOFF.md`.
+- Nhat ky chi tiet: `docs/internal/FULL_STEP_GPU_NOTES_2026-11-19.md`, `docs/internal/HANDOFF.md`.

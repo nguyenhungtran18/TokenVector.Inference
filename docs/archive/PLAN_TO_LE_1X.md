@@ -1,6 +1,6 @@
-# PLAN TỐI THƯỢNG: ĐẠT ≤1× PYTORCH (VÀ <1×) — GPT-2 124M FULL TRAIN STEP
+﻿# PLAN TỐI THƯỢNG: ĐẠT ≤1× PYTORCH (VÀ <1×) — GPT-2 124M FULL TRAIN STEP
 
-**Ngày:** 2026-10-31 · **Căn cứ:** HANDOFF §0.59 (H1 — đo xen kẽ cùng phiên), §0.58, PLAN_TO_PARITY.md (giai đoạn A–F), docs/COMPILER_TEAM_REQUEST8.md.  
+**Ngày:** 2026-10-31 · **Căn cứ:** HANDOFF §0.59 (H1 — đo xen kẽ cùng phiên), §0.58, PLAN_TO_PARITY.md (giai đoạn A–F), docs/internal/COMPILER_TEAM_REQUEST8.md.  
 **Mục tiêu:** full step **≤ torch 14 luồng tại CẢ 3 seq** (1042.7 / 1572.7 / 4148.4 ms — số fresh cùng phiên 31/10), giữ gate 135/135 + trainer 15/15 + loss EXACT. Mục tiêu tối thượng: sau khi chốt ≤1×, tiếp tục cắt để **<1×** (ví dụ 0.8×).
 
 ---

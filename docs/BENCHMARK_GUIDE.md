@@ -78,4 +78,4 @@ enqueue-time-only.
 
 - Native CPU fullstep @seq1024: `4016 ms` vs torch `4061.1 ms` (0.989×, 2026-11-11).
 - Per-op GPU bridge (148 op dispatches): `~3286 ms/step` — superseded by fullstep.
-- Full journal: `docs/FULL_STEP_GPU_NOTES_2026-11-19.md`, `docs/HANDOFF.md`.
+- Full journal: `docs/internal/FULL_STEP_GPU_NOTES_2026-11-19.md`, `docs/internal/HANDOFF.md`.

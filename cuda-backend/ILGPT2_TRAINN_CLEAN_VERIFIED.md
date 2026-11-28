@@ -1,4 +1,4 @@
-# ilgpt2_trainN_clean.tkv - final verified training step
+﻿# ilgpt2_trainN_clean.tkv - final verified training step
 
 Trang thai cuoi (2026-11-27, HEAD `TokenVector.CudaBackend@0335f6a`):
 
@@ -45,4 +45,4 @@ nhieu warm-up cuBLAS o buoc 1.
 200.18 -> 183.54 -> 176.5 ms/step`.
 
 Chi tiet profiling, cac bug da sua va ket luan ve gioi han codegen cua compiler
-xem `../../../../TokenVector.Inference/docs/ILGPT2_BLOCK_FORWARD_STATUS_2026-11-26.md`.
+xem `../../../../TokenVector.Inference/docs/internal/ILGPT2_BLOCK_FORWARD_STATUS_2026-11-26.md`.

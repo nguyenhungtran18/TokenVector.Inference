@@ -33,7 +33,7 @@
     <file src="..\assets\tokenvector-logo.png" target="assets\tokenvector-logo.png" />
     <file src="..\tv\**" target="src\tv\" exclude="..\tv\tests\fixtures-124m\**" />
     <file src="..\tools\**" target="src\tools\" />
-    <file src="..\docs\**" target="src\docs\" exclude="..\docs\archive\**" />
+    <file src="..\docs\**" target="src\docs\" exclude="..\docs\archive\**;..\docs\internal\**" />
     <file src="..\benchmark\BENCHMARKS.md" target="src\docs\benchmarks\BENCHMARKS.md" />
     <file src="..\benchmark\BENCHMARKS_VI.md" target="src\docs\benchmarks\BENCHMARKS_VI.md" />
     <file src="..\benchmark\train_real.py" target="src\tools\train_real.py" />

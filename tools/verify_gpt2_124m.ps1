@@ -1,7 +1,7 @@
-# verify_gpt2_124m.ps1 — PARITY GPT-2 124M THAT (fixture NGOAI REPO).
+﻿# verify_gpt2_124m.ps1 — PARITY GPT-2 124M THAT (fixture NGOAI REPO).
 #
-# Mo khoa BLOCKER 124M trong docs/HANDOFF.md 0.6. Thiet ke:
-# docs/handoff-gpt2-124m-fixture-design.md
+# Mo khoa BLOCKER 124M trong docs/internal/HANDOFF.md 0.6. Thiet ke:
+# docs/internal/handoff-gpt2-124m-fixture-design.md
 #
 # Cach dung (tu goc repo):
 #   powershell -NoProfile -File tools\verify_gpt2_124m.ps1
@@ -159,7 +159,7 @@ $report += ""
 $report += "## Chi tiet"
 $report += $lines | Where-Object { $_ -notmatch "^\| " }
 $report += ""
-$report += "Thiet ke: docs\handoff-gpt2-124m-fixture-design.md - fixture ~2.3 GB text shard 15M/man"
+$report += "Thiet ke: docs\internal\handoff-gpt2-124m-fixture-design.md - fixture ~2.3 GB text shard 15M/man"
 $report += "(nguong .NET ~594MB: file 594MB OutOfMemory luc split, 533MB pass - do 19-10-2026)."
 New-Item -ItemType Directory -Force -Path $reports | Out-Null
 Set-Content -LiteralPath $reportPath -Value ($report -join "`n") -Encoding UTF8
