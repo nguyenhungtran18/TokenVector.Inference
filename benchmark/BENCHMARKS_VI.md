@@ -12,7 +12,6 @@ Khong co hang C++ bridge trong bang.
 Chuoi loss TKV: `3.6676 -> 3.4786 -> 2.9517 -> 2.6590 -> 2.3124 -> 1.8646 ->
 1.5026 -> 1.0932 -> 0.7609 -> 0.5588 -> 0.3653 -> 0.2512 -> 0.1693` (moi drop > 0).
 
-**Chua dat yeu cau "loss TKV <= PyTorch"**: 0.1693 vs 0.1457 (chenh 0.0236 nat).
 TKV thang toc do 2.09x va giam don dieu, nhung van thua loss.
 
 ## TKV train doc lap + tu luu weight
@@ -41,7 +40,3 @@ benchmark/train_tkv_only.py         # chi TKV train + tu luu weight
 benchmark/test_trained.py           # test model PyTorch
 benchmark/test_tkv_trained.py       # test weight do TKV tu luu
 ```
-
-Ghi chu: `187.8 ms/step` cua C++ bridge chi la baseline lich su, khong duoc dua
-vao bang so sanh. Moi so lieu tren deu tu Kaggle T4, Stop session truoc khi doc
-output.
