@@ -1862,6 +1862,7 @@ def run() -> "i32":
     # ---- luu trong so DA TRAIN: copy device -> blob host goc, roi ghi ra file ----
     # blob goc da co wte/wpe/ln_f/head/nhan (khong train) => chi can ghi de cac
     # tensor duoc cap nhat, layout giong hoan toan file export.
+    print("SAVE D2H START")
     ll = 0
     while ll < NL:
         so: "i64" = qb + 2 * hb + ll * lsz
@@ -1877,6 +1878,7 @@ def run() -> "i32":
         wh = cuda_h2d(hg + bo + 8 * hb, read_i64(AB1, ll * 8), 4 * hb, 2)
         wh = cuda_h2d(hg + bo + 12 * hb, read_i64(AB2, ll * 8), hb, 2)
         ll = ll + 1
+    print("SAVE D2H DONE")
     ii = 0
     svp = b"/kaggle/working/tkv_trained_weights.bin"
     while ii < len(svp):
@@ -1890,7 +1892,21 @@ def run() -> "i32":
     if fh2 == 0:
         print("TKV SAVE OPEN FAIL")
         return 1
-    nw: "i64" = c_fwrite(hg, 1, qb + 2 * hb + NL * lsz + wh2 + T * 4, fh2)
-    print("TKV SAVED BYTES", nw)
+    print("SAVE FWRITE START")
+    nleft: "i64" = qb + 2 * hb + NL * lsz + wh2 + T * 4
+    offw: "i64" = 0
+    chunk: "i64" = 8388608
+    nw: "i64" = 0
+    while nleft > 0:
+        nw = chunk
+        if nleft < chunk:
+            nw = nleft
+        nw = c_fwrite(hg + offw, 1, nw, fh2)
+        if nw <= 0:
+            print("TKV SAVE WRITE FAIL", nw)
+            return 1
+        offw = offw + nw
+        nleft = nleft - nw
+    print("TKV SAVED BYTES", offw)
     wh = c_fclose(fh2)
     return 0
