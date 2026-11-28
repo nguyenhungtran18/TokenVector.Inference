@@ -9,6 +9,7 @@
 - Ca hai ben deu do GPU time that: repo dung `CUDA_LAUNCH_BLOCKING=1`, torch dung
   `torch.cuda.synchronize()`.
 - Huong dan chay lai va cac luu y: `docs/BENCHMARK_GUIDE.md` (va ban VI).
+- Lich su phat trien repo: `docs/DEVELOPMENT_HISTORY.md`.
 
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

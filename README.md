@@ -118,6 +118,7 @@ python benchmark/test_tkv_trained.py         # test weight do TKV luu
 ## Docs map
 
 - `docs/BENCHMARK_GUIDE.md` - how to reproduce GPU/CPU benchmarks (Colab T4)
+- `docs/DEVELOPMENT_HISTORY.md` - repo development history (2026-09 → 2026-11)
 - `demo/KAGGLE_TKV_INDEPENDENT_2026-11-28.ipynb` - train AI with TKV only + self-saved weights
 - `docs/internal/HANDOFF.md` — engineering journal, every investigation and wrong turn
 - `USER_GUIDE.md` / `USER_GUIDE_VI.md` — API user guide
