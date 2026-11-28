@@ -71,7 +71,7 @@ tv/            Nguồn .tkv (engine)
 tools/         Công cụ kiểm chứng phía host: gate_f32.sh (135/135), run_cases.ps1,
                verify_*.ps1 (parity), sinh fixture (gen_*.py)
 benchmark/     final benchmark: scripts + notebooks + README.md guide
-docs/          user-facing docs; docs/internal/ = dev logs; docs/archive/ = superseded plans
+docs/          user-facing docs; docs/internal/ = dev logs
 packaging/     Đóng gói NuGet (TokenVector.Inference.nuspec, pack.ps1) — build bằng packaging/pack.ps1
 demo/          2 notebook Kaggle: benchmark + train/test TKV doc lap (xem benchmark/README.md)
 reports/       Báo cáo parity & benchmark theo ngày
@@ -132,7 +132,6 @@ python benchmark/test_tkv_trained.py         # test weight do TKV luu
 - `docs/TOKENVECTOR_SYNTAX_SPEC_VI.md` — quy tắc cú pháp ngôn ngữ
 - `docs/numerics-contract.md` — hợp đồng số học fp32 (cái gì bit-exact với PyTorch, cái gì không)
 - `docs/internal/COMPILER_TEAM_REQUEST*.md` — các request gửi compiler team (#1–#14)
-- `docs/archive/` — kế hoạch đã xong/hết hiệu lực (đừng thực thi)
 - `RELEASE_NOTES_VI.md` — lịch sử release
 - `docs/internal/ROADMAP_TRAIN.md` — lộ trình huấn luyện (chiến dịch đã hoàn thành)
 

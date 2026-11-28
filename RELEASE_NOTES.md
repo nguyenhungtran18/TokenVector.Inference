@@ -32,7 +32,7 @@ Package gá»“m: nguá»“n `.tkv` (`tv/`), cÃ´ng cá»¥ verify (`tools/`)
 - Hot kernels (GEMM, fused backward, AdamW) P/Invoke `tkv_simd_native.dll` (compiler repo `D:\TokenVector`, AVX2+FMA). KhÃ´ng cÃ³ mÃ£ C/C++ trong repo nÃ y; Ä‘Æ°á»ng scalar `.tkv` váº«n lÃ  tham chiáº¿u ngá»¯ nghÄ©a.
 - Compiler tá»± phÃ¡t lá»›p IL `TkvSimd` cho builtin `simd_*`.
 
-**Docs:** README(-VI) viáº¿t láº¡i hoÃ n toÃ n; `benchmark/BENCHMARKS_VI.md` thay báº±ng báº£n tÃ³m táº¯t hiá»‡n hÃ nh; cÃ¡c káº¿ hoáº¡ch Ä‘Ã£ xong chuyá»ƒn vÃ o `docs/archive/`.
+**Docs:** README(-VI) viáº¿t láº¡i hoÃ n toÃ n; `benchmark/BENCHMARKS_VI.md` thay báº±ng báº£n tÃ³m táº¯t hiá»‡n hÃ nh; cÃ¡c káº¿ hoáº¡ch Ä‘Ã£ xong chuyá»ƒn vÃ o `(archive cũ đã xoá) `.
 
 **CÃ²n láº¡i:** seq8/seq256 cháº­m hÆ¡n torch má»™t chÃºt (1.067Ã—/1.027Ã—); arena chÆ°a zero-GC; GPU/NPU khÃ´ng cÃ³; working set ~7.2 GB @seq1024.
 

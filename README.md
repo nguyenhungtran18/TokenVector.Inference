@@ -62,7 +62,7 @@ tv/            TokenVector sources (engine)
 tools/         host-side verification: gate_f32.sh (135/135), run_cases.ps1,
                verify_*.ps1 (parity), fixture generators (gen_*.py)
 benchmark/     final benchmark: scripts + notebooks + README.md guide
-docs/          user-facing docs; docs/internal/ = dev logs; docs/archive/ = superseded plans
+docs/          user-facing docs; docs/internal/ = dev logs
 packaging/     NuGet packaging (TokenVector.Inference.nuspec, pack.ps1) — build via packaging/pack.ps1
 demo/          2 Kaggle notebooks: benchmark + independent TKV train/test (see benchmark/README.md)
 reports/       dated parity & benchmark reports
@@ -125,7 +125,6 @@ python benchmark/test_tkv_trained.py         # test weight do TKV luu
 - `docs/internal/COMPILER-NOTES-2026-10-16.md` — compiler team notes (2026-10-16)
 - `docs/numerics-contract.md` — fp32 numerics contract (what is/ isn't bit-exact vs PyTorch)
 - `docs/internal/COMPILER_TEAM_REQUEST*.md` — requests to the compiler team (#1–#14)
-- `docs/archive/` — completed/superseded plans (do not execute)
 - `RELEASE_NOTES(_VI).md` — release history
 - `docs/internal/ROADMAP_TRAIN.md` — training roadmap (campaign complete)
 
