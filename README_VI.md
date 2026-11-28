@@ -75,7 +75,6 @@ benchmark/     final benchmark: scripts + notebooks + README.md guide
 docs/          user-facing docs; docs/internal/ = dev logs
 packaging/     Đóng gói NuGet (TokenVector.Inference.nuspec, pack.ps1) — build bằng packaging/pack.ps1
 demo/          2 notebook Kaggle: benchmark + train/test TKV doc lap (xem benchmark/README.md)
-reports/       Báo cáo parity & benchmark theo ngày
 benchmark/README.md  huong dan benchmark (EN/VI)
 benchmark/BENCHMARKS.md  Nhật ký benchmark chính (hiện tại: §9.22)
 docs/internal/HANDOFF.md     Nhật ký kỹ thuật (append-only)

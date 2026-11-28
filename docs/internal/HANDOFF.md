@@ -124,7 +124,7 @@ File: `tv/training/backend.tkv` (seam), `tv/training/parity_harness.tkv`
 ```
 powershell -NoProfile -File tools\verify_train_parity.ps1
 ```
-Ket qua THAT (exit 0, bao cao o `reports/train-parity-<stamp>.md`):
+Ket qua THAT (exit 0, bao cao o `(reports cu da xoa) train-parity-<stamp>.md`):
 ```
 === G5 parity harness (backend=cpu) ===
   [PASS] gelu_erf        max_abs_diff=1.192e-07
@@ -207,7 +207,7 @@ tv\tests\fixtures-124m` (~2.3 GB text, .gitignore — khong len GitHub duoc vi
 shard 119-231MB vuot 100MB cua GitHub khi khong co LFS), (2) ghi pointer
 `tv/tests/g2_full_dir.txt`, (3) bien dich + chay gate `gpt2_full_tests.tkv`,
 (4) chong hoi quy `gpt2_tests`. Exit: 0 = khong FAIL (SKIP duoc phep). Bao cao
-`reports/gpt2-124m-<stamp>.md`.
+`(reports cu da xoa) gpt2-124m-<stamp>.md`.
 Ket qua THAT (19-10-2026, 2m49s, exit=0):
 | Case | Ket qua |
 |---|---|
@@ -285,7 +285,7 @@ D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/simd_matmul_tests.tkv %TEMP%/si
 Probe tim loi con lai (simd_probe*.tkv o goc va tv/tests/ — ghi nhan phan tich,
 khong phai gate).
 ### 0.12 BENCH SIMD vs PYTORCH (2026-10-19)
-Bao cao day du: **`reports/bench-simd-vs-pytorch-20261019.md`**. So chinh
+Bao cao day du: **`bench-simd-vs-pytorch-20261019.md (da xoa)`**. So chinh
 (Xeon E5-2695 v3 14C, torch 2.14+cpu 14 threads, fp32, cung AdamW contract):
 | Tier | PyTorch | tkv SIMD | tkv scalar |
 |---|---|---|---|

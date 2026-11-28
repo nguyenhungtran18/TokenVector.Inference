@@ -1,4 +1,4 @@
-# So sánh thứ tự tích luỹ fp32 — TokenVector vs PyTorch — 2026-10-18
+﻿# So sánh thứ tự tích luỹ fp32 — TokenVector vs PyTorch — 2026-10-18
 
 Mục đích: kiểm chứng xem parity (forward + gradient GPT-2) có thể nâng lên
 **bit-exact 100% với PyTorch** như `numerics-contract.md` §3 yêu cầu hay không,
@@ -95,7 +95,7 @@ thay vi nhac lai tung lenh rieng le. De xuat:
 | [2/3] Bang thu tu tich luy | chay `probe_accumulation_order.py`, so bit-diff voi baseline da chot (1499/2048, ...) | MKL/torch dispatch doi (AVX2->AVX512...), nghi van khi ket qua con lai | python + torch |
 | [3/3] Gate parity .tkv | chay `run_cases.ps1`, doc max_abs tung case, doi chieu tolerance 1e-5 | regression code `.tkv` | khong can python |
 
-- Exit code tuong minh (0 = toan bo xanh), bao cao `reports/parity-<ngay>.md`
+- Exit code tuong minh (0 = toan bo xanh), bao cao `(reports cu da xoa) parity-<ngay>.md`
   de luu vet; chi chay [1/3] khi co torch (neu khong thi bo qua co bao ro).
 - **Lam rieng le** de `run_cases` van chay duoc o may khong co Python
   (nguyen tac hien tai giu nguyen).

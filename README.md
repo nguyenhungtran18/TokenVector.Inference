@@ -65,7 +65,6 @@ benchmark/     final benchmark: scripts + notebooks + README.md guide
 docs/          user-facing docs; docs/internal/ = dev logs
 packaging/     NuGet packaging (TokenVector.Inference.nuspec, pack.ps1) — build via packaging/pack.ps1
 demo/          2 Kaggle notebooks: benchmark + independent TKV train/test (see benchmark/README.md)
-reports/       dated parity & benchmark reports
 benchmark/README.md  huong dan benchmark (EN/VI)
 docs/internal/HANDOFF.md     engineering journal (append-only)
 ```

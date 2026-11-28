@@ -1,4 +1,4 @@
-# HANDOFF: THIET KE CHE DO FIXTURE NGOAI REPO CHO PARITY GPT-2 124M
+﻿# HANDOFF: THIET KE CHE DO FIXTURE NGOAI REPO CHO PARITY GPT-2 124M
 
 Trang thai: **DA TRIEN KHAI + CHAY XANH (2026-10-19)** — gate 20/20, harness
 4 buoc XANH exit=0, khong hoi quy 6/6 gate nho. Chi tiet ket qua: docs/HANDOFF.md
@@ -79,7 +79,7 @@ Mau theo verify_parity.ps1:
 2. Chay `gen_gpt2_fixture.py --full` (mac dinh `tv\tests\fixtures-124m`; cache: chi
    sinh lai neu thieu hoac `-Regen`).
 3. Bien dich gate bang `D:\TokenVector\Release\dist\tkvc-tv.exe`, chay exe voi
-   fixture dir, ghi `reports/gpt2-124m-<stamp>.md`, giu exit code
+   fixture dir, ghi `(reports cu da xoa) gpt2-124m-<stamp>.md`, giu exit code
    (0 = khong FAIL, SKIP duoc phep; 1 = co FAIL).
 
 ### 2.4 Bo sung (sau khi gate chay xanh)
@@ -111,7 +111,7 @@ Mau theo verify_parity.ps1:
 - Generator: --full + GUARD (vao repo -> exit 2; thieu transformers -> exit
   2; khong --full van ban nho, verify_parity.ps1 khong anh huong).
 - Harness `tools/verify_gpt2_124m.ps1`: 4 buoc, report
-  `reports/gpt2-124m-<stamp>.md`, exit 0/1 nhu verify_parity. LUU Y: file
+  `(reports cu da xoa) gpt2-124m-<stamp>.md`, exit 0/1 nhu verify_parity. LUU Y: file
   .ps1 PHAI ASCII (ky tu `—`/tieng viet trong string lam PS 5.1 parse loi
   vi khong BOM — da gap va sua).
 - 6/6 gate nho xanh lai sau tat ca sua doi.
