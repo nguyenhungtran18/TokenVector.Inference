@@ -12,12 +12,12 @@
 > nhÆ° ghi cuá»‘i trang. CÃ¡c claim "No SIMD", "no companion DLL", "`argv()` stub",
 > "`http_listen()` stub" trong pháº§n v1.0.0 bÃªn dÆ°á»›i lÃ  **áº£nh chá»¥p 2026-09-28, Ä‘Ã£ lá»—i thá»i**.
 
-**ÄÃ³ng gÃ³i:** package kÃ©p: (1) nguá»“n `.tkv` Ä‘áº§y Ä‘á»§ (`src/tv/`, `src/tools/`,
+**ÄÃ³ng gÃ³i:** package kÃ©p: (1) nguá»“n `.tkv` Ä‘áº§y Ä‘á»§ (`src/src/`, `src/tools/`,
 `src/docs/`, `src/benchmarks`-docs) + (2) managed assembly `lib/net10.0/TokenVector.Inference.dll`
 (build tá»« `.tkv` báº±ng compiler tu-host; 124+ public types: `ExecutionGraph`,
 `InferenceSession`, `AdamW`, `Sampler`, `Tensor`â€¦, assembly `TokenVector.Inference` v1.0.1.0).
 **Dependency:** `TokenVector` â‰¥ 1.0.12 (compiler tu-host + native runtime `tkv_simd_native.dll`).
-Package gá»“m: nguá»“n `.tkv` (`tv/`), cÃ´ng cá»¥ verify (`tools/`), tÃ i liá»‡u ká»¹ thuáº­t
+Package gá»“m: nguá»“n `.tkv` (`src/`), cÃ´ng cá»¥ verify (`tools/`), tÃ i liá»‡u ká»¹ thuáº­t
 (`docs/`), hÆ°á»›ng dáº«n benchmark (`BENCHMARKING*.md`), hÆ°á»›ng dáº«n sá»­ dá»¥ng
 (`USER_GUIDE*.md`). Logo má»›i (2026-10-18).
 
@@ -70,13 +70,13 @@ in-process micro-batcher.
 - **No ONNX file loading.** `parser_read_bytes` is a stub, so `parse_file` returns nothing.
   `parse_bytes` on an in-memory buffer does work.
 - **No HTTP server.** `http_listen()` is a stub returning `0`.
-- **No CLI arguments.** `argv()` returns `[]`, so `tv/tools/cli.tkv` always prints usage.
+- **No CLI arguments.** `argv()` returns `[]`, so `src/tools/cli.tkv` always prints usage.
 - **No worker threads.** `spawn()` creates no worker, so `DynamicBatcher.enqueue` runs
   inline and does not actually batch.
 - **No GPU/NPU backend.** CUDA, OpenCL and OpenVINO are reported as unavailable.
 
 ## Verification
-`tv/tests/inference_tests.tkv` 26/26 and `tv/tests/gap_tests.tkv` 16/16 as of 2026-09-28,
+`src/tests/inference_tests.tkv` 26/26 and `src/tests/gap_tests.tkv` 16/16 as of 2026-09-28,
 run with `powershell -File tools\run_cases.ps1`. Known coverage gaps are listed in
 `docs/TEST_REPORT.md`.
 

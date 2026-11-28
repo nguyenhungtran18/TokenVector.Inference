@@ -18,11 +18,11 @@ nho 256/64/4/2 hien tai.
    transformers 5.15.1 da cai (da verify bang lenh import).
 
 3. **Import resolve ve flattened copy, KHONG phai canonical** (probe P1 da
-   chay, ket qua that): khi bien dich tu `tv/tests/`, `import tv.training.gpt2_ref`
-   lay `tv/tests/tv.training.gpt2_ref.tkv` (256/64/4/2), khong phai
-   `tv/training/gpt2_ref.tkv` (dang 50257/768/12/12/1024). => gate 124M khong
+   chay, ket qua that): khi bien dich tu `src/tests/`, `import src.training.gpt2_ref`
+   lay `src/tests/src.training.gpt2_ref.tkv` (256/64/4/2), khong phai
+   `src/training/gpt2_ref.tkv` (dang 50257/768/12/12/1024). => gate 124M khong
    the import canonical truc tiep neu resolve van the; co 2 huong:
-   (a) flattened copy rieng `tv/tests/tv.training.gpt2_ref124.tkv`, hoac
+   (a) flattened copy rieng `src/tests/src.training.gpt2_ref124.tkv`, hoac
    (b) chua biet compiler co tim module chi co ban canonical khong -> PROBE P2.
 
 4. **`argv()` la intrinsic compiler** (stub trong cli.tkv duoc thay khi chay
@@ -55,14 +55,14 @@ nho 256/64/4/2 hien tai.
 - `python tools/gen_gpt2_fixture.py --full --out <dir>`: VOCAB=50257,
   N_EMBD=768, N_HEAD=12, N_LAYER=12, MAX_POS=1024, SEED=7, ids/pos/m_* giong
   ban nho. Giu nguyen ham write_case/format text `%.9g`.
-- **GUARD bat buoc**: neu `--full` ma `--out` tro vao `tv/tests/fixtures/`
+- **GUARD bat buoc**: neu `--full` ma `--out` tro vao `src/tests/fixtures/`
   (repo) -> in loi va exit 2, khong ghi. Nguoi dung PHAI chi ro dir ngoai repo
-  (mac dinh hien tai: `tv/tests/fixtures-124m` trong repo nhung .gitignore —
+  (mac dinh hien tai: `src/tests/fixtures-124m` trong repo nhung .gitignore —
   truoc do la `%TEMP%/tv-gpt2-124m`, da doi 19-10-2026 vi TEMP bi don bo).
 - Khong doi default (khong --full van la ban thu nho) -> verify_parity.ps1
   va gate nho khong bi anh huong.
 
-### 2.2 Gate — `tv/tests/gpt2_full_tests.tkv`
+### 2.2 Gate — `src/tests/gpt2_full_tests.tkv`
 - Doc fixture dir tu `argv()[0]`; neu rong -> in "SKIP: can fixture dir (chay
   gen_gpt2_fixture.py --full --out <dir>)" va return 0 (SKIP khong phai FAIL,
   dung quy uoc verify_parity.ps1).
@@ -76,7 +76,7 @@ nho 256/64/4/2 hien tai.
 ### 2.3 Harness — `tools/verify_gpt2_124m.ps1`
 Mau theo verify_parity.ps1:
 1. Kiem tra python + torch + transformers -> thieu thi SKIP (exit 0 + bao ro).
-2. Chay `gen_gpt2_fixture.py --full` (mac dinh `tv\tests\fixtures-124m`; cache: chi
+2. Chay `gen_gpt2_fixture.py --full` (mac dinh `src\tests\fixtures-124m`; cache: chi
    sinh lai neu thieu hoac `-Regen`).
 3. Bien dich gate bang `D:\TokenVector\Release\dist\tkvc-tv.exe`, chay exe voi
    fixture dir, ghi `(reports cu da xoa) gpt2-124m-<stamp>.md`, giu exit code
@@ -90,9 +90,9 @@ Mau theo verify_parity.ps1:
 ## 6. KET QUA TRIEN KHAI (19-10-2026) — DA CHAY THAT
 
 - P2 DA CHAY: module chi co ban canonical KHONG resolve -> tao flattened
-  `tv/tests/tv.training.gpt2_ref124.tkv` + `tv/training/tv.training.gpt2_ref124.tkv`.
+  `src/tests/src.training.gpt2_ref124.tkv` + `src/training/src.training.gpt2_ref124.tkv`.
 - P3 DA CHAY: argv() khong hoat dong (stub return [], ca cli.exe in usage
-  voi arg) -> bo huong argv, dung file pointer `tv/tests/g2_full_dir.txt`.
+  voi arg) -> bo huong argv, dung file pointer `src/tests/g2_full_dir.txt`.
 - P4 DA CHAY: parse 38.6M/533MB = 26.3s, scan 31ms -> text du nhanh,
   khong can binary.
 - SU THAT MOI (quan trong hon ca): file 533MB split OK, 594MB bi
@@ -120,7 +120,7 @@ Mau theo verify_parity.ps1:
 
 ### 3.1 PROBE P3 — argv() (da co san file, chua chay)
 ```
-D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/probe_argv.tkv %TEMP%/tvgate/probe_argv.exe main
+D:/TokenVector/Release/dist/tkvc-tv.exe src/tests/probe_argv.tkv %TEMP%/tvgate/probe_argv.exe main
 %TEMP%/tvgate/probe_argv.exe mot hai ba
 ```
 Ky vong: argc=3 + in ra cac tu. Neu argv() rong trong gate exe -> huong thay:
@@ -129,11 +129,11 @@ file pointer.
 
 ### 3.2 PROBE P2 — resolve module chi co ban canonical (da co san file, chua chay)
 ```
-D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/probe_resolve.tkv %TEMP%/tvgate/probe_resolve.exe main
+D:/TokenVector/Release/dist/tkvc-tv.exe src/tests/probe_resolve.tkv %TEMP%/tvgate/probe_resolve.exe main
 %TEMP%/tvgate/probe_resolve.exe
 ```
-Ky vong: `probe_value=4242` (resolve duoc canonical tv/training/probe_mod.tkv).
-Neu FAIL -> tao flattened copy `tv/tests/tv.training.gpt2_ref124.tkv` (copy
+Ky vong: `probe_value=4242` (resolve duoc canonical src/training/probe_mod.tkv).
+Neu FAIL -> tao flattened copy `src/tests/src.training.gpt2_ref124.tkv` (copy
 canonical, doi ten module) cho gate 124M.
 
 ### 3.3 PROBE P4 — do toc do parse text 425 MB (chua co file)
@@ -147,10 +147,10 @@ Gate nho phai van: trainer 15/15, gpt2 10/10, gpt2_scope 9/9, gpt2_train 5/5,
 swiglu 3/3, inplace 5/5.
 
 ## 4. FILE PRODE DANG DE TRONG REPO (chua commit, xoa sau khi chay xong)
-- `tv/tests/probe_argv.tkv` (P3)
-- `tv/tests/probe_resolve.tkv` (P2)
-- `tv/training/probe_mod.tkv` (doi xung P2)
-- `tv/tests/probe_import.tkv` + `.probe/probe_import.tkv` (P1 — DA CHAY XONG,
+- `src/tests/probe_argv.tkv` (P3)
+- `src/tests/probe_resolve.tkv` (P2)
+- `src/training/probe_mod.tkv` (doi xung P2)
+- `src/tests/probe_import.tkv` + `.probe/probe_import.tkv` (P1 — DA CHAY XONG,
   co the xoa ngay)
 
 ## 5. NGUON THAM CHIEU

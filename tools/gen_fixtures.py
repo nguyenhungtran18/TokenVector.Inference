@@ -5,7 +5,7 @@
 Day la CONG CU PHAT TRIEN (khong phai runtime) - chay tren may co torch:
     python tools\gen_fixtures.py
 
-Ket qua (file van ban trong tv\tests\fixtures\) duoc check-in vao repo de
+Ket qua (file van ban trong src\tests\fixtures\) duoc check-in vao repo de
 khong phai phu thuoc torch khi chay test.
 
 Format fixture (text, de doc duoc tu .tkv bang read_file + split):
@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 OUT_DIR = os.path.join(ROOT, "tv", "tests", "fixtures")
 
 # --out <thu muc>: ghi ra thu muc khac (dung boi verify_parity.ps1 de so sanh
-# voi ban check-in, KHONG de noi). Mac dinh: tv\tests\fixtures (giu nguyen).
+# voi ban check-in, KHONG de noi). Mac dinh: src\tests\fixtures (giu nguyen).
 if "--out" in sys.argv:
     _i = sys.argv.index("--out")
     OUT_DIR = os.path.abspath(sys.argv[_i + 1])

@@ -20,10 +20,10 @@ bit-exact — xem 0.15.**
 cham hon); LHEAD can kernel API moi (trans-A + beta) — xem 0.17.**
 ---
 ## 0. G3 STATUS (2026-10-19) — PACKING + SHARD XANH 6/6
-Gate: `tv/tests/pack_tests.tkv` (reference: `tools/gen_pack_fixture.py`, fixture
-`tv/tests/fixtures/pack_cases.txt`). Chay:
+Gate: `src/tests/pack_tests.tkv` (reference: `tools/gen_pack_fixture.py`, fixture
+`src/tests/fixtures/pack_cases.txt`). Chay:
 ```
-D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/pack_tests.tkv %TEMP%/pack_tests.exe main
+D:/TokenVector/Release/dist/tkvc-tv.exe src/tests/pack_tests.tkv %TEMP%/pack_tests.exe main
 %TEMP%/pack_tests.exe
 ```
 Ket qua THAT (2026-10-19): **cases=6 fails=0**
@@ -44,7 +44,7 @@ Ket qua THAT (2026-10-19): **cases=6 fails=0**
    guard cho dung bug nay (fixture khong bao gio cat tail).
 2. **Test [3] dung sai `flat`**: sau khi doi sang interleaved pairs, vong lap cu
    lay `pk[0], pk[64], ...` (1 token/chunk) -> 8 token -> `shard_write n=1`.
-   Sua: them `flat_tokens(pk)` trong `tv/data/dataset.tkv` (mot list phang,
+   Sua: them `flat_tokens(pk)` trong `src/data/dataset.tkv` (mot list phang,
    return truc tiep) tra token cua toan bo chunk day du.
 3. **Test [2] tai su dung bien `t0`**: `t0 = now_ms()` o dau `main` khien `t0`
    bi suy `f32`; sau do `t0 = len(_d0)` (=32) thanh `32.0` -> so sanh mask
@@ -66,11 +66,11 @@ Ket qua THAT (2026-10-19): **cases=6 fails=0**
   `32.0`; dung x lam index/so sanh cho ket qua sai lang le. Khong co chan o
   compile-time. Workaround: bien rieng cho timing.
 ### 0.3 G4 TRAINER (2026-10-19) — XANH 15/15
-File: `tv/training/trainer.tkv` (+ mirror `tv/tests/` & `tv/tools/`),
-gate `tv/tests/trainer_tests.tkv`, reference `tools/gen_trainer_fixture.py`,
-fixture `tv/tests/fixtures/train_cases.txt`.
+File: `src/training/trainer.tkv` (+ mirror `src/tests/` & `src/tools/`),
+gate `src/tests/trainer_tests.tkv`, reference `tools/gen_trainer_fixture.py`,
+fixture `src/tests/fixtures/train_cases.txt`.
 ```
-D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/trainer_tests.tkv %TEMP%/trainer_tests.exe main
+D:/TokenVector/Release/dist/tkvc-tv.exe src/tests/trainer_tests.tkv %TEMP%/trainer_tests.exe main
 %TEMP%/trainer_tests.exe
 ```
 Ket qua THAT (cases=15 fails=0), model MLP 4-8-3, 20 mau, 400 buoc:
@@ -91,7 +91,7 @@ Gate ROADMAP ghi "bit-exact" — thuc te do duoc la 2.4e-6 tren loss tung buoc;
 Checkpoint: text, tham so/m/v ghi bang **bit IEEE-754 f32** (khong phai so thap
 phan) + `t` + `draws/state` + `perm` + sieu tham so -> load lai bit-for-bit.
 Lenh CLI: `train --steps N --lr X --samples N --accum K --seed S --log-every K
---out ck.txt` trong `tv/tools/cli.tkv` (demo MLP tren du lieu tong hop LCG).
+--out ck.txt` trong `src/tools/cli.tkv` (demo MLP tren du lieu tong hop LCG).
 Smoke test 100 buoc: loss 1.133 -> 0.143, eval 0.2236, acc 0.95, checkpoint
 2.3 KB, 31 ms.
 ### 0.4 Bug compiler moi (tiep 0.2)
@@ -102,8 +102,8 @@ Smoke test 100 buoc: loss 1.133 -> 0.143, eval 0.2236, acc 0.95, checkpoint
 - **#6 constructor khong export qua module**: file khac `import` module roi goi
   `AdamW(...)` / `Sampler(...)` -> `il_codegen: ham 'AdamW' khong ton tai`.
   Workaround: factory function `new_adamw(...)`, `new_sampler(...)`.
-- Nho lai: import tu `tv/tests/*.tkv` chi thay module khi co mirror
-  `tv/tests/tv.<duong.dan>.tkv` (va tuong tu cho `tv/tools/`).
+- Nho lai: import tu `src/tests/*.tkv` chi thay module khi co mirror
+  `src/tests/tv.<duong.dan>.tkv` (va tuong tu cho `src/tools/`).
 - **#7 hai bien cung ten trong 2 nhánh if cung ham, khac kieu**: trong
   `gpt2_backward`, `gg` la **Tensor** o nhánh `simd==1` nhung **f64** o nhánh
   `simd==0` (2 bien gop 1 slot) -> toan bo 28 grad hong 1e12–1e15, GIA TRI THAY
@@ -117,8 +117,8 @@ Smoke test 100 buoc: loss 1.133 -> 0.143, eval 0.2236, acc 0.95, checkpoint
   vo nghia (37547187ms / 9ms). Workaround: **toan bo timing dat trong `main`**
   (pattern gate [8]/[9]), chi nhan ket qua ve. `now_ms()` trong main binh thuong.
 ### 0.5 G5 HARNESS + SEAM BACKEND (2026-10-19) — XANH 4/4
-File: `tv/training/backend.tkv` (seam), `tv/training/parity_harness.tkv`
-(bo test doi chieu), `tv/tests/harness_tests.tkv`, wrapper
+File: `src/training/backend.tkv` (seam), `src/training/parity_harness.tkv`
+(bo test doi chieu), `src/tests/harness_tests.tkv`, wrapper
 `tools/verify_train_parity.ps1`.
 **MOT lenh:**
 ```
@@ -149,8 +149,8 @@ khong sua `ops.tkv`/`trainer.tkv`/harness. Fixture van la PyTorch check-in
 Con lai cua G5 (khong thuoc gate, chua lam): notebook Colab de chay lai tren
 GPU khi co may.
 ### 0.6 G2 PHAM VI BO SUNG (2026-10-19) — XANH 9/9
-File: `tv/training/gpt2_ref.tkv` (them `gpt2_init`, duong padding mask),
-gate `tv/tests/gpt2_scope_tests.tkv`, fixture `g2_m_*` sinh boi
+File: `src/training/gpt2_ref.tkv` (them `gpt2_init`, duong padding mask),
+gate `src/tests/gpt2_scope_tests.tkv`, fixture `g2_m_*` sinh boi
 `tools/gen_gpt2_fixture.py` (HF gpt2 thu nho + `attention_mask`).
 Ket qua THAT (cases=9 fails=0):
 | Gate | Ket qua |
@@ -175,7 +175,7 @@ minh thuat toan" cua ROADMAP); muon 124M phai co che do fixture ngoai repo +
 thoi gian do tren may khoac. So do tren ghi lai de quyet dinh sau, khong che
 giau.
 ### 0.7 G4 x G2 — TRAIN THAT TREN GPT-2 (2026-10-19) — XANH 5/5
-File: `tv/training/gpt2_train.tkv` (cau noi), gate `tv/tests/gpt2_train_tests.tkv`.
+File: `src/training/gpt2_train.tkv` (cau noi), gate `src/tests/gpt2_train_tests.tkv`.
 Trainer `trainer.tkv` duoc tong quat hoa: `AdamW.groups` + `new_adamw_g(...)` de
 clip grad norm theo TUNG tensor (giong PyTorch), thay vi cung layout MLP.
 Ket qua THAT (cases=5 fails=0), GPT-2 nho **118.528 tham so / 28 tensor**:
@@ -191,10 +191,10 @@ Khong hoi quy: `trainer_tests` 15/15, `gpt2_tests` 10/10, `gpt2_scope_tests`
 ### 0.8 G1 — DONG NOT 2 MUC CON THIEU (2026-10-19) — XANH 8/8
 | Muc | File | Ket qua |
 |---|---|---|
-| `swiglu` fwd/bwd | `tv/training/ops.tkv` (`op_swiglu_fwd/bwd`) | fwd 5.96e-08, bwd 2.38e-07 vs PyTorch; gradcheck sai phan 1.97e-04 |
-| phat hien in-place nguy hiem | `tv/training/inplace_guard.tkv` | 5/5: bat ghi de khi backward con can, cho qua sau release, khong bao dong sai |
-Fixture swiglu: `tools/gen_swiglu_fixture.py` -> `tv/tests/fixtures/g_sw_*.txt`.
-Gate: `tv/tests/swiglu_tests.tkv` (3) + `tv/tests/inplace_tests.tkv` (5).
+| `swiglu` fwd/bwd | `src/training/ops.tkv` (`op_swiglu_fwd/bwd`) | fwd 5.96e-08, bwd 2.38e-07 vs PyTorch; gradcheck sai phan 1.97e-04 |
+| phat hien in-place nguy hiem | `src/training/inplace_guard.tkv` | 5/5: bat ghi de khi backward con can, cho qua sau release, khong bao dong sai |
+Fixture swiglu: `tools/gen_swiglu_fixture.py` -> `src/tests/fixtures/g_sw_*.txt`.
+Gate: `src/tests/swiglu_tests.tkv` (3) + `src/tests/inplace_tests.tkv` (5).
 Luu y ve guard: day la lop API (`guard_consume/release/write/check`) phai duoc
 GOI tu op/tape; chua tu dong chen vao moi op.
 ### 0.9 G2 124M — CHE DO FIXTURE NGOAI REPO (2026-10-19) — XANH 20/20
@@ -203,9 +203,9 @@ Mo khoa BLOCKER 124M cua 0.6. Mot lenh:
 powershell -NoProfile -File tools\verify_gpt2_124m.ps1
 ```
 4 buoc: (1) sinh/sinh lai fixture `gen_gpt2_fixture.py --full --out
-tv\tests\fixtures-124m` (~2.3 GB text, .gitignore — khong len GitHub duoc vi
+src\tests\fixtures-124m` (~2.3 GB text, .gitignore — khong len GitHub duoc vi
 shard 119-231MB vuot 100MB cua GitHub khi khong co LFS), (2) ghi pointer
-`tv/tests/g2_full_dir.txt`, (3) bien dich + chay gate `gpt2_full_tests.tkv`,
+`src/tests/g2_full_dir.txt`, (3) bien dich + chay gate `gpt2_full_tests.tkv`,
 (4) chong hoi quy `gpt2_tests`. Exit: 0 = khong FAIL (SKIP duoc phep). Bao cao
 `(reports cu da xoa) gpt2-124m-<stamp>.md`.
 Ket qua THAT (19-10-2026, 2m49s, exit=0):
@@ -219,11 +219,11 @@ Ket qua THAT (19-10-2026, 2m49s, exit=0):
 3 luong do THAT (khong uoc luong):
 1. **argv() khong hoat dong** tren build tkvc hien tai (ca cli.exe cung in
    usage voi arg) -> gate doc fixture dir qua **file pointer**
-   `tv/tests/g2_full_dir.txt` (chu MISSING -> SKIP, exit 0).
-2. **Import resolve ve flattened copy**: `tv/tests/tv.training.gpt2_ref.tkv`
-   (256/64) thang, canonical `tv/training/gpt2_ref.tkv` (124M) KHONG duoc
+   `src/tests/g2_full_dir.txt` (chu MISSING -> SKIP, exit 0).
+2. **Import resolve ve flattened copy**: `src/tests/src.training.gpt2_ref.tkv`
+   (256/64) thang, canonical `src/training/gpt2_ref.tkv` (124M) KHONG duoc
    chon; module chi co ban canonical khong resolve. -> 124M can flattened copy
-   rieng: `tv.training.gpt2_ref124` (copy 2 ban, giong le quy uoc copy).
+   rieng: `src.training.gpt2_ref124` (copy 2 ban, giong le quy uoc copy).
 3. **Nguong OOM .NET cua text file**: 533 MB split duoc (26s), 594 MB bi
    OutOfMemoryException sau 4.9s (UTF-16 ~2x + LOH). -> generator `--full`
    **shard 15M gia tri/man** (`g2_shards.txt` manifest, file `*.0/*.1/*.2`),
@@ -232,8 +232,8 @@ Guard generator: `--full` vao thu muc trong repo -> loi exit 2 (khong de
 fixture 2.3 GB lo vao git); thieu transformers -> exit 2. Khong `--full` van
 la ban thu nho 256/64 (verify_parity.ps1 khong bi anh huong).
 Files: `tools/gen_gpt2_fixture.py` (`--full` + `--out` + shard),
-`tv/tests/gpt2_full_tests.tkv` (SKIP/doc pointer/shard loader), flattened
-`tv.training.gpt2_ref124` (2 ban copy),
+`src/tests/gpt2_full_tests.tkv` (SKIP/doc pointer/shard loader), flattened
+`src.training.gpt2_ref124` (2 ban copy),
 `tools/verify_gpt2_124m.ps1`. Khong hoi quy: 6/6 gate nho xanh.
 ### 0.10 Tiep theo
 G1-G5 xong gom ca parity 124M ngoai repo (0.9). SIMD train da xong (0.11).
@@ -242,7 +242,7 @@ noi vao GPT-2 nho (0.7).
 ### 0.11 SIMD TRAIN (2026-10-19) — XANH 20/20
 Muc 8 ROADMAP ("dung SIMD de tang toc") — da dua SIMD vao duong train, opt-in.
 **File**
-- `tv/training/simd_matmul.tkv` (+ 2 mirror): `smm_fwd(a,b,m,n,k)` — B luu
+- `src/training/simd_matmul.tkv` (+ 2 mirror): `smm_fwd(a,b,m,n,k)` — B luu
   `[k hang][n cot]` (duong chuan A×B, cung layout `gpt2_linear`); `smm_dot(a,b,m,n,k)`
   — B luu `[n hang][k cot]` (C[i,j]=dot dong, dong y nghia `op_matmul_fwd`);
   `smm_transpose(t,rows,cols)`.
@@ -252,7 +252,7 @@ Muc 8 ROADMAP ("dung SIMD de tang toc") — da dua SIMD vao duong train, opt-in.
 - `gpt2_ref.tkv` (canonical + 4 mirror) + `gpt2_train.tkv`: tham so
   `simd: 'i32' = 0` — **mac dinh scalar, moi gate cu nguyen ven**; truyen 1 de
   bat SIMD. Linear/attention/mlp/block/forward/backward deu noi qua.
-**Gate** `tv/tests/simd_matmul_tests.tkv` — **20/20 PASS**:
+**Gate** `src/tests/simd_matmul_tests.tkv` — **20/20 PASS**:
 | Nhom | Ket qua |
 |---|---|
 | smm_dot/fwd vs scalar (5x7x11, 64³, 70x130x300, 40x96x250) | PASS ≤4.3e-6 |
@@ -279,10 +279,10 @@ Hoi quy: `gpt2_train_tests` 5/5, `gpt2_tests` 10/10, `gpt2_scope_tests` 9/9,
 `simd_matmul.tkv` truoc khi sua (ky luat tile + kieu list[f32] cho simd_gemm).
 Chay gate:
 ```
-D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/simd_matmul_tests.tkv %TEMP%/simd_matmul_tests.exe main
+D:/TokenVector/Release/dist/tkvc-tv.exe src/tests/simd_matmul_tests.tkv %TEMP%/simd_matmul_tests.exe main
 %TEMP%/simd_matmul_tests.exe
 ```
-Probe tim loi con lai (simd_probe*.tkv o goc va tv/tests/ — ghi nhan phan tich,
+Probe tim loi con lai (simd_probe*.tkv o goc va src/tests/ — ghi nhan phan tich,
 khong phai gate).
 ### 0.12 BENCH SIMD vs PYTORCH (2026-10-19)
 Bao cao day du: **`bench-simd-vs-pytorch-20261019.md (da xoa)`**. So chinh
@@ -319,8 +319,8 @@ Bao cao day du: **`bench-simd-vs-pytorch-20261019.md (da xoa)`**. So chinh
     off — duong cu parity nguyen ven); bo GRAD_ACC + mat grads. Gate 5/5 xanh
     + probe AL: **grads flat vs cu maxdiff=0.0 ca 28 nhom**. It hon uoc tinh
     2.5s: dwte/gg/smm intermediates van mat, copy-add simd ~0.3-0.5s.
-  - **CANH BAO mirror**: `tv/tests/tv.training.gpt2_ref.tkv` va
-    `tv/training/tv.training.gpt2_ref.tkv` la **ban NHO 256/64/4heads/2layers**
+  - **CANH BAO mirror**: `src/tests/src.training.gpt2_ref.tkv` va
+    `src/training/src.training.gpt2_ref.tkv` la **ban NHO 256/64/4heads/2layers**
     (khac 3 file 124M con lai) — sync phai giu hang so rieng, khong cp blind.
     (Lan nay da loi: init 124M trong test nho, phai git checkout + sed hang.)
   - Probes moi: `simd_probe_aj` (GC per phase: 743 gen0 + 7 gen2/buoc,
@@ -355,8 +355,8 @@ Bao cao day du: **`bench-simd-vs-pytorch-20261019.md (da xoa)`**. So chinh
     that cua seq8) lai 1 luong**; **ca buoc hieu 1 luong** => phan ngoai gemm
     (dung tile/append, attention scalar, AdamW) chiem phan lon wall time.
     Moi toi uu sau phai nham phan 1 luong.
-  - **P4 — XONG, KET LUAN DAO NGUOC** (bench `tv/tests/simd_bench_124m_seq.tkv`
-    doc cau hinh seq qua `tv/tests/_seq_cfg.txt`; doi chieu torch tier `d` cua
+  - **P4 — XONG, KET LUAN DAO NGUOC** (bench `src/tests/simd_bench_124m_seq.tkv`
+    doc cau hinh seq qua `src/tests/_seq_cfg.txt`; doi chieu torch tier `d` cua
     `tools/bench_torch.py`, CUNG data ids[i]=(i*37+11)%50257, pos[i]=i):
     | seq | tkv SIMD full step | torch full step | tỉ lệ |
     |---|---|---|---|
@@ -370,9 +370,9 @@ Bao cao day du: **`bench-simd-vs-pytorch-20261019.md (da xoa)`**. So chinh
     cua tkv la **scalar O(n^2) 1 luong** (attention + proj + dung tile), trong
     khi gemm native da chay da luong (P3) va torch vectorize het. Buoc seq1024
     ton ~6.1 GB RAM (may 12.7 GB) — chay duoc, nhung can 12-13 GB cho 1 buoc.
-  - **PROBE AP (P5a) — XONG, XAC NHAN CO LOI** (`tv/tests/simd_probe_ap.tkv`;
+  - **PROBE AP (P5a) — XONG, XAC NHAN CO LOI** (`src/tests/simd_probe_ap.tkv`;
     124M thật, layer 6, 2 bản copy **giống hệt** code library + biến `mode`
-    tắt từng vùng, self-check copy-vs-library; cấu hình `tv/tests/_seq_cfg.txt`
+    tắt từng vùng, self-check copy-vs-library; cấu hình `src/tests/_seq_cfg.txt`
     dong 1 = n, dong 4 = reps):
     | Vùng (ms/layer) | n=8 fwd | n=8 bwd | n=1024 fwd | n=1024 bwd | proto GEMM @1024 |
     |---|---|---|---|---|---|
@@ -410,13 +410,13 @@ Bao cao day du: **`bench-simd-vs-pytorch-20261019.md (da xoa)`**. So chinh
   (simd_matmul), P1 bo grad materialization + fuse unflatten + f32 AdamW,
   P2 floor scalar (phu thuoc compiler team), P3 do/sua so luong simd_gemm,
   P4 bench lai seq1024. Ky vong trung thuc: 31s -> ~19-21s sau P0+P1.
-File: `tools/bench_torch.py` (torch A/B/C + tier `d` = seq thực), `tv/tests/simd_bench.tkv` (nho),
-`tv/tests/simd_bench_124m.tkv` (124M — import `gpt2_ref124` + `trainer`, khong
+File: `tools/bench_torch.py` (torch A/B/C + tier `d` = seq thực), `src/tests/simd_bench.tkv` (nho),
+`src/tests/simd_bench_124m.tkv` (124M — import `gpt2_ref124` + `trainer`, khong
 import gpt2_train vi gpt2_fwd_ps gan voi ban nho),
-`tv/tests/simd_bench_124m_seq.tkv` (124M theo seq — cau hinh `_seq_cfg.txt`:
+`src/tests/simd_bench_124m_seq.tkv` (124M theo seq — cau hinh `_seq_cfg.txt`:
 dong 1 = seq, dong 2 = mode 0=fwd+bwd / 1=full step, dong 3 = steps),
 `tools/probe_threads.py` (do cpu/wall cua tien trinh con = so luong that),
-`tv/tests/simd_probe_ap.tkv` (P5a: tach attention theo vung + prototype GEMM).
+`src/tests/simd_probe_ap.tkv` (P5a: tach attention theo vung + prototype GEMM).
 ---
 ### 0.13 P5.2 + P5.3 — ATTENTION VE GEMM (2026-10-20) — XANH 84/84
 Lam tiec tieu perf-plan P5. Doan `gpt2_attention` / `gpt2_attention_bwd` —
@@ -440,7 +440,7 @@ Lam tiec tieu perf-plan P5. Doan `gpt2_attention` / `gpt2_attention_bwd` —
   boc quanh code (simd=1 ra khoi ham bang `return` som) — cac cau thuc chay
   giong het → parity 1e-5 cua gate cu van xanh.
 **Do A/B/C — cung process, cung trong so, cung dau vao**
-(`tv/tests/_bench_p53.tkv`; A = 2 ham `gpt2_attention(_bwd)` chuyen **nguyen van**
+(`src/tests/_bench_p53.tkv`; A = 2 ham `gpt2_attention(_bwd)` chuyen **nguyen van**
 tu `git HEAD` chi doi ten `def`; B = ma hien tai `simd=1`; C = `simd=0`),
 attention **1 layer 124M**:
 | seq | A: P5.1-only | B: P5.1+P5.2+P5.3 | **B/A** | C: scalar | B/C |
@@ -493,7 +493,7 @@ lap ≈ 96 s attention / 61 s khac — **chua chot**); muon chon dung muc tieu t
 hay chay `simd_bench_124m_profile` (do tung pha) truoc.
 **Tat ca gate XANH — 84/84, fails=0.** Chay (tu goc repo):
 ```
-D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/<gate>.tkv out/<gate>.exe main
+D:/TokenVector/Release/dist/tkvc-tv.exe src/tests/<gate>.tkv out/<gate>.exe main
 ./out/<gate>.exe
 ```
 | Gate | Truoc P5.2/P5.3 | Nay |
@@ -512,13 +512,13 @@ So chi tiet: `perf-plan-simd-vs-pytorch.md (da xoa)` (muc **P5.2 + P5.3**),
 backward @seq1024: attention_bwd 48.9s + fwd recompute 15.4s = **51%**,
 LN chi 0.6%, embed 0.8%, gelu 2.6% — chon attack attention bwd (qyet dinh
 goc 2026-10-20). 4 probe tao ra:
-- `tv/tests/simd_probe_aq.tkv` — phan rach backward theo PHA, seq doc dong 1
-  cua `tv/tests/_seq_cfg.txt` (8/256/1024), self-check SUM vs TOTAL ≤3%.
-- `tv/tests/simd_probe_ar.tkv` — phan rach TUNG PHEP trong attention_bwd
+- `src/tests/simd_probe_aq.tkv` — phan rach backward theo PHA, seq doc dong 1
+  cua `src/tests/_seq_cfg.txt` (8/256/1024), self-check SUM vs TOTAL ≤3%.
+- `src/tests/simd_probe_ar.tkv` — phan rach TUNG PHEP trong attention_bwd
   (1 tang, 19 pass; P13 build-vs-gemm), self-check −2.8/−2.2/+1.1%.
-- `tv/tests/simd_probe_at.tkv` — now_us = now_ms×1000, phan giai ~15.6ms
+- `src/tests/simd_probe_at.tkv` — now_us = now_ms×1000, phan giai ~15.6ms
   → vung do phai gop qua nhieu cua so (reps × NHeads) — bai hoc do luong.
-- `tv/tests/simd_probe_au.tkv` — kiem `<=` + if/else lon (DUNG, khong phai loi ngon ngu).
+- `src/tests/simd_probe_au.tkv` — kiem `<=` + if/else lon (DUNG, khong phai loi ngon ngu).
 **Bang quyet dinh (attention_bwd, 1 tang @seq1024, lib 4265 ms):**
 | Vung | ms/layer | % |
 |---|---|---|
@@ -569,7 +569,7 @@ bwd) + GEMM logits lm-head tinh lai (~2-3s). Tong ~22-25s/lang thua.
    saves == None duong cu nguyen ven (toan bo gate/fixture khong doi).
 3. 2 bench (`simd_bench_124m`, `simd_bench_124m_seq`) + probe AQ chuyen
    sang duong saves.
-**BIT-EXACT (probe `tv/tests/simd_probe_as.tkv`, n=8, config 124M):**
+**BIT-EXACT (probe `src/tests/simd_probe_as.tkv`, n=8, config 124M):**
 logits=0.0, gflat (toan bo n_param)=0.0, out list=0.0, goi lan 2=0.0
 (saves khong bi mutate). Overhead fwd_saved = 0.0%.
 **Do A/B:**
@@ -624,11 +624,11 @@ roi P5.8 kernel GEMM v2; P6 da luong / P7 precision van cho quyet dinh chu khoa.
 **Trang thai git:** 5 gpt2_ref sua — chua commit.
 ### 0.17 P5.7 — LM-HEAD: 2 HUONG THU, DO BAC BO (2026-10-20) — code hoat dong = P5.6
 **Probe moi:**
-- `tv/tests/simd_probe_av.tkv` — tach LHEAD @1024 (seq tu `_seq_cfg`):
+- `src/tests/simd_probe_av.tkv` — tach LHEAD @1024 (seq tu `_seq_cfg`):
   SOFTMAX_GRAD **1328 ms** | TRANSPOSE_ggT **1562 ms** (51.5M ptu) |
   GEMM_dxf **2437 ms** | GEMM_dwte **3062 ms** | SUM 8389 ms. (AQ LHEAD 11.5 s
   con ~3 s la logits GEMM — `_aq_lhead` khong nhan saves.)
-- `tv/tests/simd_probe_aw.tkv` — micro-bench transpose: [1024,50257]
+- `src/tests/simd_probe_aw.tkv` — micro-bench transpose: [1024,50257]
   BLOCKED 4375 vs PLAIN 1625 ms; [768,50257] 3328 vs 1235 ms.
 **Thu 1 — dwteT (bo transpose ggT):** xfT (15 ms) -> dwteT GEMM (2360 <
 3062 ms) -> transpose NGUOC. Bit-exact (probe AS 0.0, loss khop) NHUNG
@@ -663,7 +663,7 @@ Bit-exact 0.0, **84/84** gate.
    (HANDOFF 0.17 ghi "chi them comment" — khong khop voi diff thuc te.)
 3. Ke hoach: revert hunk nay ve trang truoc 6bf4a1c (mirror dang giu dung
    trang do), dong bo 5 file, chay gate truoc khi lam P5.8 tiep.
-**P5.8 v2 da implement (tv/training/simd_matmul.tkv + 2 mirror da sync, chua goi):**
+**P5.8 v2 da implement (src/training/simd_matmul.tkv + 2 mirror da sync, chua goi):**
 - `_p58_tile_a_at` — build tile A-transposed: doc nguon row-major lienh tuc,
   scatter vao o T×T nho (khong materialize A^T).
 - `_p58_core` — **1 loop nest** (ghi ro trong comment: 2 nest + early-return
@@ -691,12 +691,12 @@ Neu khong do duoc: **split thanh 2 ham** — `_p58_core_simple` (giong
 `_bb_v1` + trans_a, dam bao khong cham) va `_p58_core_acc` (chi dung cho
 j0t==1), dispatch o wrapper export.
 **Trang thai file (chua commit):**
-- `tv/training/simd_matmul.tkv` + 2 mirror (`tv/tests/`, `tv/training/`):
+- `src/training/simd_matmul.tkv` + 2 mirror (`src/tests/`, `src/training/`):
   + P5.8 v2. Gate cu chua chay lai.
-- `tv/tests/simd_probe_{ax,ay,az,ba,bb}.tkv`: moi (untracked).
+- `src/tests/simd_probe_{ax,ay,az,ba,bb}.tkv`: moi (untracked).
 - `gpt2_ref`: NGUYEN trang HEAD — can revert hunk P5.7 + dong bo 5 mirror
   TRUOC khi wire `smm_fwd_at/smm_fwd_v2` vao lm-head simd==1.
-- `tv/tests/_seq_cfg.txt` = 256 (untracked, probe config).
+- `src/tests/_seq_cfg.txt` = 256 (untracked, probe config).
 **Cong viec con lai (theo thu tu):** (1) chot nguyen nhan cham / split
 2 ham; (2) do lai AX toi khi v2 >= v1 moi shape; (3) revert hunk P5.7 +
 dong bo 5 mirror gpt2_ref; (4) wire vao lm-head (dwte = smm_fwd_at bo
@@ -711,7 +711,7 @@ lap scalar lam compiler codegen vong do cham 2.5-4x — DU KHONG CHAY:
 - BC-v6 = copy nguyen van `_p58_core` vao probe: 156-171ms
 - BC-v1 (clone v1): 63ms — ca hai bit-exact 0.0 -> NOI DUNG function, khong
   phai vi tri/checkbox module simd_matmul.
-**2. Split + do + chon (tv/training/simd_matmul.tkv, 3 file dong ho):**
+**2. Split + do + chon (src/training/simd_matmul.tkv, 3 file dong ho):**
 - `_p58_core_simple` — v1 loop nest + trans_a, KHONG call site simd_add/sub.
 - `_p58_core_acc` — DA XOA sau khi DO: @1024 CHAM HON (dxf [1024,50257]
   3000 vs 2703ms; simd_add allocate ~16B/element — SIMD_NOTES P2-2); ctx/score
@@ -724,7 +724,7 @@ lap scalar lam compiler codegen vong do cham 2.5-4x — DU KHONG CHAY:
   2609 -> 2328 giua 2 lan chay).
 **3. Revert hunk P5.7 (commit `6bf4a1c`, bug dxf):** reverse-apply patch —
 canonical `gpt2_ref.tkv` == pre-6bf4a1c == ref124 mirror (byte-strips).
-2 mirror `tv.training.gpt2_ref` la test-variant CONSTANTS 256/64 CO Y (tu
+2 mirror `src.training.gpt2_ref` la test-variant CONSTANTS 256/64 CO Y (tu
 dau, giu nguyen — code da khop). Hunk P5.7 bo qua tich luy `dxf` khi
 `use_flat=1` (dxf=0 -> grad ln_f/sau do sai toan bo) + `xfT` tinh roi khong dung.
 **4. Wire lm-head (ca 5 file gpt2_ref):** `dwte = smm_fwd_at(gg, xf,
@@ -746,7 +746,7 @@ Ty le vs torch (0.934/1.404/3.542): **18.4x / 21.1x / 27.7x**.
 **7. Docs:** plan §12 (P5.8 row ✅ XONG + so do), ROADMAP_TRAIN dong PARITY
 (ladder P5.6 ✅ / P5.7 ❌ / P5.8 ✅) da cap nhat trong chuong nay.
 **Trang thai file (CHUA COMMIT):** simd_matmul ×3, gpt2_ref ×5,
-`tv/tests/simd_probe_bc.tkv` (moi, untracked), `_seq_cfg.txt` = 8
+`src/tests/simd_probe_bc.tkv` (moi, untracked), `_seq_cfg.txt` = 8
 (untracked, bench config). `out/*.exe` da build lai tu nguon hien tai.
 **Con lai:** (a) commit neu chu khoa cho phep; (b) P6 — da luong GEMM
 (dieu kien can toi parity, xem plan §12 quyet dinh a); (c) seq8 batch nho
@@ -773,7 +773,7 @@ Tiep HANDOFF 0.19 ("con lai: P6"). Thu tu lam: do truoc, chon dich theo so do.
   worker list RIENG = **5.2x** (15ms). => QUY TAC P6: worker tu tinh vao
   output RIENG, MAIN thread gop (merge khong chanh vi chi1 thread).
 - `thread_join` phai GAN bien (dung lenh doc lap bi loi il_codegen);
-  import `tv.training.tensor` truc tiep (khong di qua gpt2_ref124).
+  import `src.training.tensor` truc tiep (khong di qua gpt2_ref124).
 **3. AN TOAN NATIVE (doc tkv_simd_native.c):**
 - `SgemmF32`: n < TKV_GEMM_MIN_N(96) -> `gemm_rows_f32` truc tiep, buffer
   pack `static __declspec(thread)` -> **AN TOAN concurrent**.
@@ -865,7 +865,7 @@ Tiep 0.21 ("Con lai": ATTN_BWD 17.8 / MLP_BWD 15.9 chua cham / LHEAD 10.9).
 Nguyen tac repo: DO TRUOC, chon dich theo so do.
 **1. AQ @1024 TRUOC:** ATTN_BWD 18016 · MLP_BWD 16484 · LHEAD 11766 ·
 FWD_BODY 11234 · TOTAL_bwd 44922 ms.
-**2. PROBE BH (`tv/tests/simd_probe_bh.tkv`, MOI — prototype P6 GĐ3):**
+**2. PROBE BH (`src/tests/simd_probe_bh.tkv`, MOI — prototype P6 GĐ3):**
 worker build tile RIENG (indexed write vao buffer main pre-alloc, KHONG append,
 KHONG simd_gemm), main replay gemm theo DUNG thu tu i0->p0->j0. Ket qua THAT:
 - **BIT-EXACT 0.0** ca 5 shape 124M + 3 shape nho (LIB-vs-PAR), fails=0;
@@ -883,7 +883,7 @@ KHONG simd_gemm), main replay gemm theo DUNG thu tu i0->p0->j0. Ket qua THAT:
   156 + gelu_fwd 125 + r2(dx2+dw2+db2) 469 + gelu_bwd 187 + r1(dx1+dw1+db1)
   391 = 1297/1312 ms -> **gelu scalar = 24% MLP_BWD — ung vien GĐ4**.
 **3. IMPLEMENT:**
-- `tv/training/simd_matmul.tkv` (+2 mirror, md5 giong): them
+- `src/training/simd_matmul.tkv` (+2 mirror, md5 giong): them
   `_tile_a_w/_tile_b_w/_tile_a_at_w` (viet DAY DU T^2 — buffer tai su dung nen
   vung pad cung phai ghi lai); `_smm_core` + `_p58_core_simple` dung 2 buffer
   rieng At/Bt; them `_smm_core_pd` + export `smm_fwd_pd/smm_dot_pd/
@@ -914,7 +914,7 @@ KHONG simd_gemm), main replay gemm theo DUNG thu tu i0->p0->j0. Ket qua THAT:
   thi probe A/B rieng truoc.
 **5. DOC:** plan §12 dong P6 GĐ3 + §9 (probe BH); ROADMAP dong PARITY.
 **Trang thai file (CHUA COMMIT):** simd_matmul x3, gpt2_ref x5,
-`tv/tests/simd_probe_bh.tkv` (moi, untracked), plan §12, ROADMAP, HANDOFF
+`src/tests/simd_probe_bh.tkv` (moi, untracked), plan §12, ROADMAP, HANDOFF
 (chuong nay), `_seq_cfg.txt` = 1024.
 **Con lai (theo AQ moi @1024):** ATTN_BWD 15.8s (43% cua bwd — GĐ4? hieu
 suat worker hien van ~2.3x), MLP_BWD 14.3s (gelu scalar ~3.3s = ung vien re
@@ -927,10 +927,10 @@ nhu ly thuyet tren may AMX.**
 Tiep 0.22 ("Con lai": AdamW+plumbing ~6.6s seq-independent, gelu scalar 24%
 MLP_BWD). Phuong phap: DO TRUOC — probe BK (phan rac full-step) -> probe BL
 (test parallel AdamW) -> probe BM (prototype ung vien) -> wire theo so do.
-**Probe BK** (`tv/tests/simd_probe_bk.tkv`): full step @1024 = adamw_loop 3906
+**Probe BK** (`src/tests/simd_probe_bk.tkv`): full step @1024 = adamw_loop 3906
 + grad_norm 1047 + unflatten 782 + loss 671 + zero_grad 266 ms (~6.6s, KHONG
 phu thuoc seq — o seq8 no ~30% buoc) + GC +2.5GB/buoc.
-**Probe BL** (`tv/tests/simd_probe_bl.tkv`) — cau hoi BG2 o quy 124.4M
+**Probe BL** (`src/tests/simd_probe_bl.tkv`) — cau hoi BG2 o quy 124.4M
 (AdamW copy NGUYEN cong thuc trainer.step):
 | Bien the | Ket qua | Ket luan |
 |---|---|---|
@@ -939,7 +939,7 @@ phu thuoc seq — o seq8 no ~30% buoc) + GC +2.5GB/buoc.
 | grad_norm PAR12 | 1016 -> 453 ms = **2.24x** | BIT=0.0 THANG |
 -> **AdamW parallel BO** (da do ca 2 bien the); worker compute van scale tuyet
 voi (3.9s -> 0.5s) — chi viec ghi/merge o quy lon mat.
-**Probe BM** (`tv/tests/simd_probe_bm.tkv`) — 4 ung vien + nguyen nhan, ALL BIT-EXACT:
+**Probe BM** (`src/tests/simd_probe_bm.tkv`) — 4 ung vien + nguyen nhan, ALL BIT-EXACT:
 | Test | Serial | PAR12 | Speedup |
 |---|---|---|---|
 | _norm_groups (148 nhom THAT) | 1047 ms | 375 | **2.79x** |
@@ -992,7 +992,7 @@ gelu fwd con du (seg alloc an ~60% loi do probe — caching seg la ung vien
 nho). Muc <=1.0x van can P7 (xem canh bao ⓑ Haswell o 0.22).
 ### 0.24 P6 GIAI DOAN 5 — ATTENTION PACKED BUFFERS (2026-10-21) — 135/135, BIT-EXACT, seq1024 −9.8%
 Tiep 0.23 ("Con lai": ATTN_BWD 15.9s = 47% bwd, worker ~2.3× du). DO TRUOC
-bang probe BN (`tv/tests/simd_probe_bn.tkv`) — phan rac 1 layer @n=1024
+bang probe BN (`src/tests/simd_probe_bn.tkv`) — phan rac 1 layer @n=1024
 (copy worker/merge NGUYEN VAN tu gpt2_ref, o_* = -1, timing o main):
 | Thanh phan | ms | Ghi chu |
 |---|---|---|
@@ -1039,7 +1039,7 @@ merge con copy luon phan zero do.
 AdamW/plumbing ~4.9s (GĐ4 da do: adamw_loop 3.9s khong song song duoc).
 ### 0.25 P6 GIAI DOAN 6 — MLP_BWD: smm_fwd_at + GELU OVERLAP (2026-10-21) — 135/135, BIT-EXACT, seq1024 −1.9%
 Tiep 0.24 ("Con lai": MLP_BWD 11.8s = pha lon nhat). DO TRUOC bang 2 probe:
-**Probe BO** (`tv/tests/simd_probe_bo.tkv`) — phan rac mlp_bwd 1 layer
+**Probe BO** (`src/tests/simd_probe_bo.tkv`) — phan rac mlp_bwd 1 layer
 @1024 (simd=1, gflat + goff/dboff >= 0 cung duong bench; whole = 1000ms
 khop AQ 986, chk1 −1.5%):
 | Thanh phan | ms | Ghi chu |
@@ -1053,7 +1053,7 @@ khop AQ 986, chk1 −1.5%):
 GEMM 640ms/layer da near-peak (padding T=768 nhu nhau) -> chu dich la
 PHI va SERI: **transpose 109ms/layer** (xT = smm_transpose truoc dw) va
 **geluB 62ms chay serial**.
-**Probe BP** (`tv/tests/simd_probe_bp.tkv`) — xac thuc 2 ung vien:
+**Probe BP** (`src/tests/simd_probe_bp.tkv`) — xac thuc 2 ung vien:
 - BP[1a/b]: `dw = smm_fwd_at(x, gy, in_d, out_d, n)` (doc x truc tiep —
   x luu [k=n hang][m=in_d cot] = dang A^T) thay `xT + smm_fwd`: r2 dw
   234→157ms, r1 dw 141→125ms, **maxdiff = 0.0 ca 2 shape** (P5.8 AX da
@@ -1091,7 +1091,7 @@ AdamW/plumbing ~4.9s. P7 mixed precision van cho quyet dinh ⓑ (Haswell).
 ### 0.26 P6 GIAI DOAN 7 — PLUMBING: ZERO_GRAD OVERLAP + LN-FWD SAVES (2026-10-22) — 135/135, BIT-EXACT, seq1024 −2.5%
 Tiep 0.25 ("Con lai": ATTN_BWD serial chain, LHEAD 9.6s, AdamW/plumbing
 ~4.9s). DO TRUOC bang 3 probe:
-**Probe BR** (`tv/tests/simd_probe_br.tkv`) — phan rac plumbing forward-side
+**Probe BR** (`src/tests/simd_probe_br.tkv`) — phan rac plumbing forward-side
 @124M (cung duong bench):
 | Thanh phan | ms | Ghi chu |
 |---|---|---|
@@ -1106,11 +1106,11 @@ BR sum (logits+lnf+lnb+zero+step+unflat) = 6922 vs forward_saved whole =
 9828 -> chu dich truoc AdamW la **LN recompute + zero_grad** (609ms) — 2
 muc nay an duoc ngay; AdamW gan break-even voi BL/BL2 da do (giu 2 vong
 rieng, xem P1.2).
-**Probe BQ** (`tv/tests/simd_probe_bq.tkv`) — LHEAD con lai: dwte-add PAR12
+**Probe BQ** (`src/tests/simd_probe_bq.tkv`) — LHEAD con lai: dwte-add PAR12
 (seg worker + main merge, dung mau GĐ4) = **719ms vs serial 328ms — DO BAC
 BO** (merge 50257x768 = 38.6M phan tu qua 12 worker qua dich; maxdiff 0.0
 nhung khong co loi). EMBED_BWD cung nguon.
-**Probe BW** (`tv/tests/simd_probe_bw.tkv`) — main-thread + 11 worker
+**Probe BW** (`src/tests/simd_probe_bw.tkv`) — main-thread + 11 worker
 (attention head): BW[1] spawn12+join+merge = 391ms (eff 6.48x), BW[2]
 spawn11 + main tinh head0 = 453ms (eff(main+11) = 5.59x, maxdiff 0.0) ->
 **main thread cham hon 1 worker -> DO BAC BO**, giu nguyen spawn 12 (GĐ1/2).
@@ -1147,14 +1147,14 @@ BF16/AMX).
 P6 xong (GĐ7) → bước kế theo trong plan §12 là **P7 mixed precision**
 (bf16/tf32 GEMM + tích luỹ fp32 + fp32 master), kèm câu hỏi quyết định ⓑ
 ("parity so ở precision nào?"). Nguyên tắc của repo: **ĐO TRƯỚC, rồi mới
-code** → probe `tv/tests/simd_probe_bx.tkv` (mới) đo 4 phép.
+code** → probe `src/tests/simd_probe_bx.tkv` (mới) đo 4 phép.
 **1. RANG BUOC CUNG (do, khong suy doan):**
 | Hang muc | Ket qua |
 |---|---|
 | CPU | **Intel Xeon E5-2695 v3 @ 2.30GHz** (Family 6 Model 63 = Haswell-EP), 14 core / 28 thread → **AVX2 + FMA3**; **KHONG** AVX512 / VNNI / **BF16** / AMX |
 | Native SIMD lib `tkv_simd_native.c` | export `SgemmF32`/`SgemmF64` + `Add/Sub/Mul/Scale/Axpy/Dot/Sum/Max/Min` × **F32/F64**; grep `f16\|bf16\|half` = **0 hit** ⇒ **KHONG co kernel f16/bf16 GEMM** |
 | Compiler `.tkv` (`compiler_src`) | grep `f16\|bfloat\|float16` = **0 hit** ⇒ **KHONG co kieu/intrinsic f16/bf16** (chi `i32/bool/i64/f64/f32`) |
-| ⇒ duong duy nhất con lai cho f16 | **lam tron f16 bang PHAN MEM** (scalar): `tv/quantization/types.tkv` → `native_f16_encode` / `native_f16_decode` (da xac minh DUNG: 1.0→0x3C00, 65504→0x7BFF, 70000→inf, max relerr 4.3e-4) |
+| ⇒ duong duy nhất con lai cho f16 | **lam tron f16 bang PHAN MEM** (scalar): `src/quantization/types.tkv` → `native_f16_encode` / `native_f16_decode` (da xac minh DUNG: 1.0→0x3C00, 65504→0x7BFF, 70000→inf, max relerr 4.3e-4) |
 **2. SO DO (probe BX, 3 lan chay — ket qua on dinh):**
 | Do | Ket qua | Y nghia |
 |---|---|---|
@@ -1179,12 +1179,12 @@ ra **gia tri sai, im lang khong loi**. Repro toi thieu (4 phan tu):
 = 0.0078125/32.0/1.97e24/0.0 thay vi 0/1/1000/786431. ⇒ **QUY TAC: khong
 truyen list qua bien tham khi kieu phan tu la f64**; moi phep so sanh/doc
 list phai **INLINE trong main**. (Binh an: co ghi chu ve "compiler KHONG tu
-khoi tao bien global" trong `tv.runtime.f32_bits` — cung ho ban, kieu convert
+khoi tao bien global" trong `src.runtime.f32_bits` — cung ho ban, kieu convert
 cai dat sai.) **Hau qua probe:** ban draft cua BX (so sanh 2 tensor qua
 ham `_bx_cmp`) cho `maxdiff=813056` — **SAI**, do loi nay, khong phai do GEMM;
 do lai inline ra **maxdiff=0.0497** (dung). Da loai ban draft.
 **5. FILE:** khong sua file nguon (P7 khong wire). Chi them probe
-`tv/tests/simd_probe_bx.tkv` (moi, untracked) + plan §12 + ROADMAP + HANDOFF
+`src/tests/simd_probe_bx.tkv` (moi, untracked) + plan §12 + ROADMAP + HANDOFF
 (chuong nay).
 **Con lai (theo do @seq1024, full step 43.89 s = 12.4× torch):** ML/HEAD
 duong pd 9.6 s, ATTN_BWD 11.3 s (worker wall 516 ms/layer, chuoi serial
@@ -1208,7 +1208,7 @@ trên struct thay vì `int64`. Quy tắc (đọc `.locals` trong `out/*.il`, pro
 (`x = x + 1`, `x = y`). Có một phép gán không chứng minh được ở top-level (ví dụ
 gán lại bằng biểu thức có `*`) ⇒ biến bị box lại thành `TkvInt`. (Phép gán
 *bên trong vòng lặp* vẫn OK nếu phép gán đầu tiên đã hợp lệ — probe t12/t13/t14.)
-**ĐO TRƯỚC (probe `tv/tests/simd_probe_by2.tkv`, đồng hồ `time_perf()` =
+**ĐO TRƯỚC (probe `src/tests/simd_probe_by2.tkv`, đồng hồ `time_perf()` =
 `Stopwatch` — `now_ms()` có lượng tử 15.6 ms nên probe `by` v1 vô hiệu):**
 | Đo | W (đang dùng) | F (index chạy + native i64) | Tốc độ |
 |---|---|---|---|
@@ -1220,7 +1220,7 @@ gán lại bằng biểu thức có `*`) ⇒ biến bị box lại thành `TkvIn
 Tất cả **maxdiff = 0.0**. Biến thể "copy p-tile đầu thay cho cộng đơn" **chậm
 hơn** (4.82 vs 4.44 ns/ptu) → **bỏ** (giữ nguyên phép cộng ⇒ không đổi dấu
 ±0.0 ⇒ bit-exact tuyệt đối).
-**WIRE (`tv/training/simd_matmul.tkv`, đồng bộ 2 file mirror):**
+**WIRE (`src/training/simd_matmul.tkv`, đồng bộ 2 file mirror):**
 - `_tile_a_w` / `_tile_b_w` / `_tile_a_at_w`: đổi sang **index chạy** (`dst`/`src`
   tăng 1 mỗi phần tử) + **đọc trực tiếp** `d[i]` (bỏ ép kiểu `(d[i]-0.0)/1.0` vốn
   chỉ cần cho `append`) + biến đếm khai ở top-level.
@@ -1253,7 +1253,7 @@ tầm `.tkv`.
 Yêu cầu: nhân rộng quy tắc native int64 (GĐ8) sang các vòng interpreter nóng
 ngoài GEMM. Nguyên tắc **ĐO TRƯỚC**: scan IL của `out/bseq_new.il` (đường train
 đầy đủ — trainer + gpt2_ref124 + simd_matmul) tìm mọi hàm có biến người dùng
-bị box `TkvInt`, rồi đo A/B bằng probe `tv/tests/simd_probe_ca.tkv` (đồng hồ
+bị box `TkvInt`, rồi đo A/B bằng probe `src/tests/simd_probe_ca.tkv` (đồng hồ
 `time_perf`, N = 124.000.000 ptu — đúng mẫu 124M).
 **1. BIẾN BỊ BOX (chỉ tính biến người dùng, loại `__tkvint_*` compiler temp —
 temp đó được **khai bỏ** chứ không dùng mỗi phần tử, đã kiểm ở IL `_acc_f`):**
@@ -1290,7 +1290,7 @@ gần băng thông → cắt được chỉ bằng kernel native (ngoài tầm `
 ---
 ### 0.30 P6 GĐ10 — HỌC PyTORCH CHO ADAMW: GỘP 2 DIV THÀNH 1 (2026-10-22) — 135/135 + 15/15, seq1024 −6.5%
 Đi tiếp 0.29 ("phải giảm số phép/phần tử trong `AdamW.step`"). Nguyên tắc:
-**so công thức với PyTorch trước, rồi đo** (probe `tv/tests/simd_probe_cb.tkv`,
+**so công thức với PyTorch trước, rồi đo** (probe `src/tests/simd_probe_cb.tkv`,
 `time_perf`, N=124.000.000, 3 lần chạy).
 **1. SO CÔNG THỨC — PyTorch `torch.optim.AdamW` (CPU) vs ta:**
 | Hạng mục | PyTorch (`torch/optim/adamw.py`) | Ta (trước GĐ10) | Sau GĐ10 |
@@ -1315,7 +1315,7 @@ gần băng thông → cắt được chỉ bằng kernel native (ngoài tầm `
 Bài học đo được: hoist `(1-b1)`/`(1-b2)` **không có lợi** — JIT/CSE đã tự làm
 (chính V3 có hoist mà vẫn nhanh hơn) → mỗi biến thể phải đo riêng.
 **3. WIRE:** `AdamW.step` trong **4 file** `trainer` (canonical
-`tv/training/trainer.tkv` + 3 bản demo `tv/{training,tests,tools}/tv.training.trainer.tkv`):
+`src/training/trainer.tkv` + 3 bản demo `src/{training,tests,tools}/src.training.trainer.tkv`):
 cộng `epss = self.eps * bc2s`, `ks = step_size * bc2s` trước vòng, và
 `p[i] = p[i] - ks*m[i]/(sqrt(v[i]) + epss)`.
 **4. KẾT QUẢ:**
@@ -1382,7 +1382,7 @@ guard `n*V >= 4M`, ghi THANG vào `gg.data` phân đoạn row-disjoint) rồi đ
 - Bench seq1024 với bản wire: **38391 ms** (GĐ10 best 36703) — chậm hơn.
 - AQ (A/B 2 binary cùng phiên): LHEAD_BWD **7407 → 10719 ms (+3.3 s)**,
   TOTAL_bwd 22375 → 23297.
-**2. CHUAN DOAN — probe `tv/tests/simd_probe_ce.tkv` (@51.5M ptu, 2 lần chạy,
+**2. CHUAN DOAN — probe `src/tests/simd_probe_ce.tkv` (@51.5M ptu, 2 lần chạy,
 maxdiff 0.0 cả SH lẫn OW):**
 | Biến thể | ms | Tốc độ vs serial |
 |---|---|---|
@@ -1404,7 +1404,7 @@ maxdiff 0.0 cả SH lẫn OW):**
    merge 51.5M ptu = **1172 ms (~22.7 ns/ptu)** ≈ toàn bộ softmax serial →
    ceiling kể cả merge miễn phí (worker 484 + alloc ~360) ≈ −0.28 s, dưới bar
    −0.9 s của §13.3.
-**4. WIRE/REVERT:** `git checkout` 5 mirror `gpt2_ref` + `tv/tests/simd_probe_aq.tkv`
+**4. WIRE/REVERT:** `git checkout` 5 mirror `gpt2_ref` + `src/tests/simd_probe_aq.tkv`
 — mã nguồn về nguyên trạng HEAD (vòng serial trong `gpt2_backward` simd==1).
 Probe `simd_probe_ce.tkv` GIỮ LẠI làm bằng chứng + regression reference.
 Docs: perf-plan §12 (dòng GĐ11) + §13.3/§13.4/§13.5/§13.6 + §0.32 này.
@@ -1421,7 +1421,7 @@ helper `gpt2_layernorm_saved` (LN fwd + thu mu/rstd vào Tensor [n]),
 `gpt2_layernorm_bwd(save_mu, save_rs)` optional, `gpt2_block_bwd` +
 `gpt2_backward` truyền tiếp theo len guard — wire 5 mirror `gpt2_ref`. Rồi **đo:
 tiền đề bit-exact của plan SAI, lợi ích nhỏ hơn nhiều mức thắng → REVERT**.
-**1. SO HOC — TIỀN ĐỀ PLAN SAI (probe `tv/tests/simd_probe_cf.tkv` @124M):**
+**1. SO HOC — TIỀN ĐỀ PLAN SAI (probe `src/tests/simd_probe_cf.tkv` @124M):**
 - Trong `.tkv`, `mu`/`rstd` của LN được tính bằng **f64** (accumulator f64),
   nhưng saves là `list[Tensor]` mà `Tensor.data` **chỉ chứa `list[f32]`** →
   lưu mu/rstd vào saves **bị làm tròn f32**: đo trực tiếp mu lệch **6.79e-10**,
@@ -1459,7 +1459,7 @@ Docs: perf-plan §12 (dòng GĐ12) + §13.3/§13.4/§13.5/§13.6 + §0.33 này.
 **Mục tiêu:** `ADAMW_STEP` 3930 ms (11% bước @124M) — song song 12 worker. Đã bust 2 lần
 (BL: SHARED-12 0.36×, OWN+MERGE 0.29×; GĐ9 loại boxing) → GĐ13 chạy probe chẩn đoán TRƯỚC
 (§13.3: "đo trước, quyết theo số"), không wire khi chưa net win.
-**Probe `tv/tests/simd_probe_cc.tkv`** — @N=124M, `time_perf`, best-of, bit-check subset 12M:
+**Probe `src/tests/simd_probe_cc.tkv`** — @N=124M, `time_perf`, best-of, bit-check subset 12M:
 | V | Variant | ms | so serial | Bit vs V0 |
 |---|---|---|---|---|
 | V0 | serial (công thức GĐ10) | 3297 | 1.00× | — |
@@ -1492,7 +1492,7 @@ thông ~1.0-1.1 s, không cần thread) — mục con của P7b. Docs: §12 dòn
 **Đề xuất (cần compiler/native team — KHÔNG làm được bằng `.tkv`):** C source `tools/simd_native/tkv_simd_native.c` + `build.ps1` (repo compiler, cần phối hợp): (1) verify số thread THẬT của pool, (2) micro-kernel f32 AVX2 register-block + prefetch, (3) parallel tile nhỏ; **kernel fused AdamW/elementwise native** ≈ sàn băng thông ~1.0-1.1 s (thay GĐ13 bust). **Đây là đường DUY NHẤT tới parity 1.0×.**
 **Kết luận chung sau GĐ11-13 + P7 + P7b:** trần `.tkv`-only ≈ **10.4×** (giữ nguyên, không cải thiện thêm được); parity 1.0× **bắt buộc** đi qua native/C hoặc compiler (f32 locals, fused kernel). P7b là probe quyết định, không phải tối ưu. **Phân tích TRIZ + menu giải pháp chi tiết cho native-team (M1-M7): roadmap §14.** Docs: §12 dòng P7b + §13.3 P7b + §13.4.
 ### 0.36 M3 — PHÂN RÃ WRAPPER GEMM 4 SHAPE P7b: CHỐT WRAPPER-BOUND, KERNEL ĐÃ PARITY (2026-10-23)
-**Mục tiêu (roadmap §14.3 M3 — làm đầu tiên theo §14.4):** trả lời "vì sao shape thật chỉ ăn 6-33% đỉnh 539 GFLOP/s đã đo (P3)?". Probe thuần `tv/tests/simd_probe_cg.tkv`, **0 thay đổi code train**, 5 chế độ: (0) phân rã wrapper `smm_*` thành ALLOC/BUILD/GEMM/ACC trên đúng 4 shape P7b; (1) GEMM thuần tile dựng sẵn; (2) BUILD thuần; (3) FULL wrapper; (4) re-entrancy — modes 1-3 đo cpu/wall qua `tools/probe_threads.py`. Cùng phiên, cùng máy, best-of; SUM khớp FULL ±5-12%.
+**Mục tiêu (roadmap §14.3 M3 — làm đầu tiên theo §14.4):** trả lời "vì sao shape thật chỉ ăn 6-33% đỉnh 539 GFLOP/s đã đo (P3)?". Probe thuần `src/tests/simd_probe_cg.tkv`, **0 thay đổi code train**, 5 chế độ: (0) phân rã wrapper `smm_*` thành ALLOC/BUILD/GEMM/ACC trên đúng 4 shape P7b; (1) GEMM thuần tile dựng sẵn; (2) BUILD thuần; (3) FULL wrapper; (4) re-entrancy — modes 1-3 đo cpu/wall qua `tools/probe_threads.py`. Cùng phiên, cùng máy, best-of; SUM khớp FULL ±5-12%.
 **Mode 0 — phân rã (ms / 1 lần gọi wrapper):**
 | Shape | ALLOC | BUILD | GEMM | ACC | FULL | GEMM GF (pad) | FULL GF (hữu ích) | GEMM vs torch |
 |---|---|---|---|---|---|---|---|---|
@@ -1521,12 +1521,12 @@ thông ~1.0-1.1 s, không cần thread) — mục con của P7b. Docs: §12 dòn
 - **Ngưỡng wire:** ≥1.3× trên S3/S4/S5 + BIT=0.0 → wire `_smm_core_pd` → gate 84/84 + trainer_tests + bench 3 seq (kỷ luật §13.2).
 **Chưa làm:** viết probe CH (modes: 0 = baseline `smm_*_pd`, 1 = pipe, 2 = BIT filled-input, 3 = chi phí alloc 48 buffer), compile + chạy qua `tools/probe_threads.py`, wire, gate, cập nhật §14.5 + ROADMAP_TRAIN, commit. Runbook dự kiến giống CG:
 ```
-printf "0\n" > tv/tests/_ch_cfg.txt
-D:/TokenVector/Release/dist/tkvc-tv.exe tv/tests/simd_probe_ch.tkv out/ch.exe main
+printf "0\n" > src/tests/_ch_cfg.txt
+D:/TokenVector/Release/dist/tkvc-tv.exe src/tests/simd_probe_ch.tkv out/ch.exe main
 out/ch.exe && python tools/probe_threads.py out/ch.exe 2
 ```
 ### 0.38 M3a — PIPELINE build(w+1)∥replay(w) ĐÃ ĐO: BIT-EXACT NHƯNG SPEEDUP BUST — KHÔNG WIRE (2026-10-23)
-**Probe:** `tv/tests/simd_probe_ch.tkv` (compile sạch từ source → `out/ch.exe`, log `out/ch_run.log`). Pipeline double-buffer theo đúng thiết kế §0.37: worker `_ch_one` tự derive i0/p0/j0 từ gidx (giải clobber), 2 set buffer 48 list, handle hA*/hB* reassign theo wave le/chan. Best-of-2, cùng phiên, 4 shape P7b; baseline = `smm_*_pd` production.
+**Probe:** `src/tests/simd_probe_ch.tkv` (compile sạch từ source → `out/ch.exe`, log `out/ch_run.log`). Pipeline double-buffer theo đúng thiết kế §0.37: worker `_ch_one` tự derive i0/p0/j0 từ gidx (giải clobber), 2 set buffer 48 list, handle hA*/hB* reassign theo wave le/chan. Best-of-2, cùng phiên, 4 shape P7b; baseline = `smm_*_pd` production.
 **Số đo (1 lần gọi wrapper, ms):**
 | Shape | base PD | pipeline | speedup | BIT |
 |---|---|---|---|---|
@@ -1544,7 +1544,7 @@ out/ch.exe && python tools/probe_threads.py out/ch.exe 2
 **Bài học:** (1) pipeline overlap chỉ có ý nghĩa khi phase bị ẩn lớn hơn phase chính; (2) số ước lượng 1.6-1.7× xuất phát từ giả định "build là bottleneck" — bị chính số CG (BUILD đã parallel trong PD) phản bác ngay khi đo; (3) probe CH chạy sạch BIT=0.0 ngay lần đầu xác nhận worker-derive + double-buffer an toàn.
 **Trạng thái git:** probe CH + `out/ch_run.log` + roadmap §14 + HANDOFF §0.37/§0.38 — commit trong chương này. Chưa wire, không đổi code train → không cần gate 84/84.
 ### 0.39 M3b — T-DISPATCH GIẾT PAD ĐÃ ĐO: BÁC BỎ (2026-10-23)
-**Probe:** `tv/tests/simd_probe_cb.tkv` (compile sạch → `out/cb.exe`, log `out/cb_run.log`). Grid T = 256/384/512/768/1024 trên 4 shape P7b, mỗi (shape, T) đo ALLOC/BUILD/GEMM(per-pass, ≥100 calls)/ACC → SUM thủ công; tham chiếu = full-wrapper production T=768 best-of-2. 0 thay đổi code train. Buffer 3 pha cấp phát trong vòng lặp (bug compiler nested list[f32] — lần chạy đầu crash NullReference với list[list[f32]] index, sửa bằng cách copy đúng cấu trúc CG mode 0).
+**Probe:** `src/tests/simd_probe_cb.tkv` (compile sạch → `out/cb.exe`, log `out/cb_run.log`). Grid T = 256/384/512/768/1024 trên 4 shape P7b, mỗi (shape, T) đo ALLOC/BUILD/GEMM(per-pass, ≥100 calls)/ACC → SUM thủ công; tham chiếu = full-wrapper production T=768 best-of-2. 0 thay đổi code train. Buffer 3 pha cấp phát trong vòng lặp (bug compiler nested list[f32] — lần chạy đầu crash NullReference với list[list[f32]] index, sửa bằng cách copy đúng cấu trúc CG mode 0).
 **Số đo (ms, 1 lần gọi wrapper; FULL_prod đo thật S1 94 / S3 968 / S4 1703 / S5 1500 — khớp CG mode 3 trong ±3%):**
 | Shape | T=256 | T=384 | T=512 | T=768 (prod) | T=1024 | GEMM GF @256 vs @768 |
 |---|---|---|---|---|---|---|
@@ -1560,7 +1560,7 @@ out/ch.exe && python tools/probe_threads.py out/ch.exe 2
 **Hệ quả menu:** M3b ❌ đóng. Cửa sổ còn lại theo thứ tự: **M3c tái dùng buffer tile/C** (S4/S5 ALLOC 375-422 ms/call — lever đo được duy nhất còn lại) → parallel-ACC biến thể gốc (chỉ S4/S5; S3 p-reduction chặn — chưa đo) → M1 OpenBLAS.
 **Trạng thái git:** probe CB + `_cb_cfg.txt` (untracked theo tiền lệ `_ch_cfg.txt`) + `out/cb_run.log` + roadmap §14.4/§14.5/§14.6 + HANDOFF §0.39 — commit trong chương này. Chưa wire, không đổi code train → không cần gate 84/84.
 ### 0.40 M3c — RE-USE BUFFER C ĐÃ ĐO: CONDITIONAL WIN (ratio 0.18-0.22), CHƯA WIRE (2026-10-23)
-**Probe:** `tv/tests/simd_probe_ci.tkv` (compile sạch → `out/ci.exe`, log `out/ci_run.log`). Đo (1) `t_zeros([m,n])` thật cho 2 shape C lớn nhất của đường PD lm-head và (2) zero-fill C đó (điều kiện bắt buộc của re-use — xóa trước mỗi lần tích lũy). Best-of-3, 0 thay đổi code train.
+**Probe:** `src/tests/simd_probe_ci.tkv` (compile sạch → `out/ci.exe`, log `out/ci_run.log`). Đo (1) `t_zeros([m,n])` thật cho 2 shape C lớn nhất của đường PD lm-head và (2) zero-fill C đó (điều kiện bắt buộc của re-use — xóa trước mỗi lần tích lũy). Best-of-3, 0 thay đổi code train.
 **Số đo (ms, best-of-3):**
 | Shape (C) | ptu (m×n) | ALLOC (`t_zeros`) | ZERO_FILL | ratio zero/alloc |
 |---|---|---|---|---|
@@ -1576,7 +1576,7 @@ out/ch.exe && python tools/probe_threads.py out/ch.exe 2
 ### 0.41 M3c — ĐÃ WIRE + GATE 84/84 (2026-10-23)
 **Quyết định state:** scratch-**passing** (không module-var) — caller truyền `list[f32]` optional (`sc5` logits fwd, `sc4` dwte bwd), tôn trọng lệnh cấm state module ở `simd_matmul.tkv:430`. Core `_smm_cd` chỉ **mượn** khi `len(sc) >= m*n`, thiếu thì vẫn `t_zeros` → mọi caller cũ bit-identical.
 **Đã nối (10 file, 3 tầng):**
-- `gpt2_ref.tkv` (124M) + flattened `tv.training.gpt2_ref` (small V=256 — bản gate thực sự biên dịch) + `gpt2_ref124`: 3 site — `gpt2_forward` `smm_dot(.., sc5)`, `gpt2_forward_saved` `smm_dot_pd(.., sc5)`, `gpt2_backward` `smm_fwd_at_pd(.., sc4)`.
+- `gpt2_ref.tkv` (124M) + flattened `src.training.gpt2_ref` (small V=256 — bản gate thực sự biên dịch) + `gpt2_ref124`: 3 site — `gpt2_forward` `smm_dot(.., sc5)`, `gpt2_forward_saved` `smm_dot_pd(.., sc5)`, `gpt2_backward` `smm_fwd_at_pd(.., sc4)`.
 - `gpt2_train.tkv`: `gpt2_fwd_ps`/`gpt2_loss_of`/`gpt2_train_step`/`gpt2_train_steps` — `steps` cấp phát 2 buffer persistent → **mọi gate đều đi qua đường scratch**.
 - `simd_bench_124m_seq.tkv`: `_f124_fwd2`/`_f124_bwd`/`_step124` + `main` cấp phát `sc5 [seq×V]`, `sc4 [V×h]`.
 **Audit lifetime:** bench P5.5 (fwd `logits` sống trong `saves[0]` song song bwd `dwte`) → **2 buffer riêng**; train-step (`logits` chết sau khi tính `loss`, trước bwd) → 1 buffer đủ, nhưng wire 2 cho đồng nhất.
@@ -1590,10 +1590,10 @@ out/ch.exe && python tools/probe_threads.py out/ch.exe 2
 | `gpt2_full_tests` (fixture 124M) | **33/33** |
 | `simd_matmul_tests` | **20/20** |
 Full-step bench seq1024 mode1: **36594 ms, loss `13.442912` bit-identical** (§0.33) — 1 bước lẻ quá thô để tách 344 ms (0.9%) khỏi noise; số isolated trung thực là A/B wrapper CU.
-**Bug gate bắt được (đúng kỷ luật):** compile `gpt2_train_tests` fail `gpt2_forward 20 args vs 18-19` — flattened twin `tv/tests/tv.training.gpt2_ref.tkv` chưa sync (lệch đúng 6 dòng edit của tôi); `tv/tests/tv.training.gpt2_ref124` + `gpt2_train` đã sync trước đó. Audit 10 twin: 9/10 IN-SYNC, `trainer` lệch 6 dòng **comment pre-existing** (không đụng code).
+**Bug gate bắt được (đúng kỷ luật):** compile `gpt2_train_tests` fail `gpt2_forward 20 args vs 18-19` — flattened twin `src/tests/src.training.gpt2_ref.tkv` chưa sync (lệch đúng 6 dòng edit của tôi); `src/tests/src.training.gpt2_ref124` + `gpt2_train` đã sync trước đó. Audit 10 twin: 9/10 IN-SYNC, `trainer` lệch 6 dòng **comment pre-existing** (không đụng code).
 **Menu `.tkv`:** M3a ❌, M3b ❌, **M3c ✅ wired + 84/84**. Còn lại: song song-ACC biến thể gốc (S4/S5, chưa đo) → M1 OpenBLAS (native).
 ### 0.42 M3a BIEN THE GOC — SONG SONG ACC TILE ROI RAC ĐÃ ĐO: BUST CA 2 THIET KE (2026-10-23)
-**Probe:** `tv/tests/simd_probe_cw.tkv` (compile sạch lần đầu → `out/cw.exe`, log `out/cw_run.log`). 0 thay đổi code train. Đo 2 thiết kế trên đúng wrapper `_smm_core_pd` (best-of-3, cùng phiên, baseline = `smm_*_pd` production):
+**Probe:** `src/tests/simd_probe_cw.tkv` (compile sạch lần đầu → `out/cw.exe`, log `out/cw_run.log`). 0 thay đổi code train. Đo 2 thiết kế trên đúng wrapper `_smm_core_pd` (best-of-3, cùng phiên, baseline = `smm_*_pd` production):
 - **Thiết kế E (hoist=0):** main vẫn `simd_gemm` TUYÊN TU (tôn re-entrancy CG mode 4) nhưng mỗi slot xong gemm là **spawn worker ACC ngay** → acc(t) chạy song song với gemm(t+1..) và với acc cùng khối khác. Chống p-reduction: slot cùng (i0,j0) → `join(acc(t-1))` TRƯỚC spawn acc(t); 12 Ct buffer riêng/slot; join toàn bộ acc cuối wave. BIT-by-construction: thứ tự tích luy theo khối giữ nguyên i0→p0→j0, khối khác nhau ghi hình chữ nhật rời rạc.
 - **Thiết kế A (hoist=1, §0.36 «ACC theo wave 12»):** xong 12 gemm TRƯỚC rồi mới spawn 12 acc → acc không cùng tải với gemm (gemm đã dùng ~22 thread, CG mode 1 cpu/wall 22.64).
 **Số đo (ms, best-of-3, run 2 — cả 2 thiết kế cùng phiên):**
@@ -1647,11 +1647,11 @@ alloc 12 Ct (T=768) = **46-47 ms/call** (đã nằm trong số variant). Run 1 (
 **Trạng thái git:** `tools/simd_native/{tkv_simd_native_m1.c,build_m1.ps1}` (mới, tracked-worthy) + HANDOFF §0.43 + roadmap §14.3/§14.4/§14.9 + ROADMAP_TRAIN — working tree, chưa commit. Code train không đổi → gate 84/84 trên DLL gốc giữ nguyên (đã chạy trọn vẹn ở CU).
 ### 0.44 M3b DU PHONG — T=1024 FULL-WRAPPER THAT (probe CX) ĐÃ ĐO: BUST 1.01-1.12× « NGƯỠNG 1.3 — MỤC TREO CUỐI CỦA CHƯƠNG TRÌNH ĐO ĐÓNG LẠI (2026-10-23)
 **Bối cảnh:** sau M1 (§0.43), mục DUY NHẤT còn treo có điều kiện = footnote §14.6: CB đo SUM thủ công T=1024 thắng cả 4 shape (1.18-1.33×) nhưng từ chối wire vì SUM ≠ wrapper thật (CG đo RESID 24-184 ms) — đúng kỷ luật §13.2, cánh cửa chỉ mở nếu wrapper THẬT ≥1.3×.
-**Probe:** `tv/tests/simd_probe_cx.tkv` → `out/cx.exe`, log `out/cx_run.log`. A/B NGAY TRONG 1 EXE, cùng phiên, best-of-3:
+**Probe:** `src/tests/simd_probe_cx.tkv` → `out/cx.exe`, log `out/cx_run.log`. A/B NGAY TRONG 1 EXE, cùng phiên, best-of-3:
 - **Arm base:** wrapper PRODUCTION import (`smm_dot` S1 serial / `smm_fwd_pd` S3 / `smm_fwd_at_pd` S4 / `smm_dot_pd` S5 — công thức T hiện tại cho 4 shape = 768).
 - **Arm T1024:** sao chep NGUYEN VAN `_smm_core` (serial, không fallback route) + `_smm_core_pd` (wave-12 đầy đủ 12 slot) vào probe với T là tham số = 1024; caller tự route như production (vol T=1024 của S3/S4/S5 = 52.4M ≥ 40M → wave).
 - 4 shape P7b + mini tolerance 256³ (T=1024 > mọi dim → pad 0, so với scalar ref). 0 thay đổi code train.
-- Lần compile đầu fail: tests module thiếu `import tv.training.tensor` → annotation `"Tensor"` không resolve → `Ky vong dtype (f32/f64/i32/i64/str), gap 'Tensor' (vi tri ~18)` — thêm import là đủ (quy ước đã có ở mọi probe BF/CB/CD/CH/CW); ghi lại để lần sau khỏi đoán.
+- Lần compile đầu fail: tests module thiếu `import src.training.tensor` → annotation `"Tensor"` không resolve → `Ky vong dtype (f32/f64/i32/i64/str), gap 'Tensor' (vi tri ~18)` — thêm import là đủ (quy ước đã có ở mọi probe BF/CB/CD/CH/CW); ghi lại để lần sau khỏi đoán.
 **Số đo (ms, best-of-3, cùng phiên — `out/cx_run.log`):**
 | Shape | route | base (prod) | T=1024 | speedup | maxdiff |
 |---|---|---|---|---|---|
@@ -1698,10 +1698,10 @@ alloc 12 Ct (T=768) = **46-47 ms/call** (đã nằm trong số variant). Run 1 (
 2. **Hợp đồng numerics giữ nguyên với DLL mới:** 135/135 + trainer 15/15 + loss 3 seq bit-identical → `tkv_simd_native.dll` 24/10 không đổi hành vi đường train cũ.
 3. **Chưa smoke-test builtin từ repo này** (mới đối chiếu REFERENCE + test của compiler team). Rủi ro đã ghi (`v_*` từng whitelist nhưng không đăng ký trong compiler) → bước wire đầu tiên PHẢI xác nhận `adamw_step`/`simd_gemm_packed_*` gọi được từ `.tkv` ở repo này, TOL 1e-6 như gate của compiler team.
 4. **Việc tiếp theo = wire theo §4 spec:** M4+M5 trước (kỳ vọng spec: full step → ~11-13 s ≈ 1.8×), rồi M6; mỗi bước wire phải qua **gate 135/135 + trainer 15/15 + bench 3 seq best-of-3 + loss exact** (kỷ luật §13.2). M7 chờ REFERENCE.
-**Trạng thái git:** 0 dòng `.tkv` code train sửa → không cần gate vì wire; chỉ thêm tài liệu §0.45 (và log `out/gate_newcc_20261024.log` + `out/bseq_newcc_20261024.log`, `out/` nằm trong gitignore). `tv/tests/_seq_cfg.txt` đã khôi phục `1024/1/1` sau khi đo.
+**Trạng thái git:** 0 dòng `.tkv` code train sửa → không cần gate vì wire; chỉ thêm tài liệu §0.45 (và log `out/gate_newcc_20261024.log` + `out/bseq_newcc_20261024.log`, `out/` nằm trong gitignore). `src/tests/_seq_cfg.txt` đã khôi phục `1024/1/1` sau khi đo.
 ### 0.46 SMOKE BUILTIN TỪ REPO + WIRE M5 + ĐO A/B M4/M6 — M5 ĐÃ WIRE (−11%/−10%), M4/M6 ĐO BÁC BỎ (2026-10-25)
 **Bối cảnh:** sau §0.45, user xác nhận đã làm M4-M7 ở compiler → phần việc còn lại = việc repo này: smoke builtin từ `.tkv`, wire, gate, bench, ghi số. 3 chu trình đo: `_cy0` (smoke) → `simd_probe_cy` CY (A/B M4 đơn giản hóa) → `_cj` (A/B M4 production-real).
-**(a) Smoke builtin từ `.tkv` — probe `tv/tests/_cy0.tkv` (TOL theo spec §3.3):**
+**(a) Smoke builtin từ `.tkv` — probe `src/tests/_cy0.tkv` (TOL theo spec §3.3):**
 - **M4 OK numerics:** `simd_gemm_packed` vs scalar ref: maxdiff **4.47e-08** (fwd + `trans=1`), free 0/0, trạng thái 0.
 - **M5 OK numerics:** `adamw_step` vs công thức GĐ10: dp **3.4e-13**, dm **4.7e-10**, dv **9.3e-10** « tol 1e-6; `f32_zero` (buffer thật, 0 số khác 0) + `f32_addcmul` maxdiff **0.0**.
 - **M6 FAIL numerics** — xem (d) bên dưới.
@@ -1709,7 +1709,7 @@ alloc 12 Ct (T=768) = **46-47 ms/call** (đã nằm trong số variant). Run 1 (
   1. **`Tensor.data` = List[DOUBLE]** (`t_zeros` append `0.0` literal) → `simd_gemm_packed_create` ném `ArgumentException` (native đọc `_items` = `float[]`). `simd_gemm_packed` cũng chỉ nhận `C` List[Single].
   2. Không có builtin convert f64→f32; convert interpreted 2-pass (append ép Single + assign) đo được **343 ms/38M ptu** (`_cy0(2d)`) — chậm hơn memcpy native nhiều.
 **(b) WIRE M5 (2026-10-24/25) — `AdamW.step()` → `adamw_step` native, 4 mirror:**
-- Patch `tv/training/tv.training.trainer.tkv` + `tv/training/trainer.tkv` + 2 mirror snapshot (`tv/tests/`, `tv/tools/`). `_zeros(n)` đổi `append(0.0)` → `append((float(0)-0.0)/1.0)` để optimizer list là **f32 thật** (native đọc `_items`). Buffer native `pp/pm/pv/pg` + scratch `pt/pone` = 6×n×4B; `lr_native = step_size`, `wd_native = wd*bc1` (đảo ngược đúng giá trị vòng cũ), clip (`coef != 1.0`) đi `f32_addcmul` scratch; **sync buffer→list cuối mỗi step + trước ckpt** (test/bench đọc `opt.p/m/v` trực tiếp).
+- Patch `src/training/src.training.trainer.tkv` + `src/training/trainer.tkv` + 2 mirror snapshot (`src/tests/`, `src/tools/`). `_zeros(n)` đổi `append(0.0)` → `append((float(0)-0.0)/1.0)` để optimizer list là **f32 thật** (native đọc `_items`). Buffer native `pp/pm/pv/pg` + scratch `pt/pone` = 6×n×4B; `lr_native = step_size`, `wd_native = wd*bc1` (đảo ngược đúng giá trị vòng cũ), clip (`coef != 1.0`) đi `f32_addcmul` scratch; **sync buffer→list cuối mỗi step + trước ckpt** (test/bench đọc `opt.p/m/v` trực tiếp).
 - **Gate: `out/gate_m5.log` = 135/135 (9 suite + `gpt2_full` 33) + `trainer_tests` 15/15** (clip 0.0, resume bit-exact qua buffer, ulp ≤ 1.2e-7); chạy lại 2026-10-25 mọi suite `fails=0`.
 - **Bench M5 (`bseq_m5`, mode 1, best-of-3, loss EXACT cả 3 seq):**
 | seq | 3 rep (ms) | best | baseline §0.45 | Δ |
@@ -1720,7 +1720,7 @@ alloc 12 Ct (T=768) = **46-47 ms/call** (đã nằm trong số variant). Run 1 (
 - **seq1024 A/B xen kẽ** (`bseq.exe` baseline vs `bseq_m5.exe` cùng dải): base best **37.58 s** vs M5 best **40.27 s** (+7.1%), loss bit-exact → **M5 + ~2 GB buffer (4×124M×4B) vượt RAM máy 11.8 GB → pagefile pressure**; mode=0 (chỉ FWD+BWD, không alloc AdamW) của 2 exe giống hệt (32.1-33.2 s) → GEMM không đổi, delta nằm ở vùng alloc buffer; step thật (profile `_cy4/_cy6`) ≈ base. Kết luận: **M5 thắng ở seq8/256, seq1024 bottleneck RAM** — tối ưu kế tiếp (nếu làm) = bỏ sync list `p/m/v` (giữ state chỉ ở buffer, ~2 GB), nhưng phải đổi test/ckpt đọc list.
 **(c) M4 A/B 2 chu trình — CY « CJ, CJ quyết định:**
 - **CY (probe `simd_probe_cy`, `out/cy_run*.log`) — cả 2 arm trên list[Single] (không chịu convert):** S1 2.04×, S3 1.57-1.72×, S5 1.79-1.97×, **S4 (trans-A, m=50257) 0.57-0.61× BUST**; maxdiff 2.9e-6 … 4.0e-5. Số này THIẾU chi phí convert của production → chưa đủ để wire.
-- **CJ (probe `tv/tests/_cj.tkv`, production-real — Tensor Double, pipeline wire đúng gồm conv d2s + pack + run + copy C), best-of-3:**
+- **CJ (probe `src/tests/_cj.tkv`, production-real — Tensor Double, pipeline wire đúng gồm conv d2s + pack + run + copy C), best-of-3:**
 | shape | entry | base (ms) | M4 (ms) | ratio | phân rã M4 (convA/convB/packrun/copyC) |
 |---|---|---|---|---|---|
 | S1 dx1 | `smm_dot` serial | 93 | 94 | **0.99×** | 31 / 15 / 47 / 16 |
@@ -1760,7 +1760,7 @@ alloc 12 Ct (T=768) = **46-47 ms/call** (đã nằm trong số variant). Run 1 (
 **(c) M6 WIRE — probe `_cj6` (scale=1/n + v2 blocked):**
 - (A) smoke n=24/V=100/E=16 vs scalar f64: **md_dxf 3.6e-8, md_dwte 3.1e-8** « tol 1e-5 → fix 1/n của compiler ĐÚNG hợp đồng GĐ10.
 - (B) production seq1024 best-of-3, arm = đúng pipeline wire (alloc_bytes 6 buffer + memcpy native + `write_i32` ids + call + copyback): **base 4844 ms** (softmax interpreted 2735 + dxf 453 + dwte 1125) vs **M6 1625 ms** (copy-in 156 + call 1406 + copy-out 32) = **2.98×**; **maxdiff vs base: dxf 5.4e-9, dwte 7.0e-10**.
-- **Wire:** thay khối `gg = t_zeros + softmax loop + smm_fwd_pd + smm_fwd_at_pd` trong nhánh `simd==1` của `gpt2_backward` — **5 mirror** (`gpt2_ref.tkv`, `tv.training.gpt2_ref.tkv` ×2, `tv.training.gpt2_ref124.tkv` ×2), biến `m6_*` (tránh merge slot tên trùng), free 6 buffer cuối call, `raise` nếu st≠0. Bỏ hẳn `gg` 51.5M interpreted + 2 GEMM cũ.
+- **Wire:** thay khối `gg = t_zeros + softmax loop + smm_fwd_pd + smm_fwd_at_pd` trong nhánh `simd==1` của `gpt2_backward` — **5 mirror** (`gpt2_ref.tkv`, `src.training.gpt2_ref.tkv` ×2, `src.training.gpt2_ref124.tkv` ×2), biến `m6_*` (tránh merge slot tên trùng), free 6 buffer cuối call, `raise` nếu st≠0. Bỏ hẳn `gg` 51.5M interpreted + 2 GEMM cũ.
 **(d) GATE sau M4+M6: 15/15 suite `fails=0`** — gồm `gpt2_full` 33/33 (SIMD grad vs PyTorch), `gpt2` 17/17, `simd_matmul` 20/20, `trainer` 15/15.
 **(e) BENCH (mode 1, best-of-3, cùng phiên, cùng DLL 25/10; `out/bseq*`):**
 | seq | baseline (`bseq`) | M5 (`bseq_m5`) | **M4+M6 (`bseq_m46`)** | Δ vs base | Δ vs M5 |
@@ -1791,11 +1791,11 @@ alloc 12 Ct (T=768) = **46-47 ms/call** (đã nằm trong số variant). Run 1 (
 ---
 ## 2. WHAT CHANGED IN REPO (G1 + fixtures + docs)
 ### Source edits (repo canonical, 3 files edited for compiler changes only):
-`tv/benchmarks/compare_rivals.tkv`: removed `now_ms()`/`now_us()`/`gc_*` stubs (new compiler adds them); `gc_collect()` now called as bare statement (B-05 fixed); added second `gc_collect()` before `used` read for Zero-GC gate.
-`tv/tests/inference_tests.tkv`: removed `gc_*` stubs.
-`tv/tools/cli.tkv`: removed `now_us()` stub.
+`src/benchmarks/compare_rivals.tkv`: removed `now_ms()`/`now_us()`/`gc_*` stubs (new compiler adds them); `gc_collect()` now called as bare statement (B-05 fixed); added second `gc_collect()` before `used` read for Zero-GC gate.
+`src/tests/inference_tests.tkv`: removed `gc_*` stubs.
+`src/tools/cli.tkv`: removed `now_us()` stub.
 ### Source additions (G1 core):
-`tv/training/*.tkv`: 5 canonical files (`tensor.tkv` 165 lines; `ops.tkv` 321; `tape.tkv` 426; `kernels_reg.tkv` 47; `gpt2_ref.tkv` 83 lines — G2 skeleton).
+`src/training/*.tkv`: 5 canonical files (`tensor.tkv` 165 lines; `ops.tkv` 321; `tape.tkv` 426; `kernels_reg.tkv` 47; `gpt2_ref.tkv` 83 lines — G2 skeleton).
 `tools/gen_fixtures.py`: 185 lines (fixture generator from torch autograd, fp32, seed 0).
 `docs/linux-portability-spike.md`: WSL/mono test results.
 `G1_RESULT_STATE.md (da xoa)`: G1 verification results.
@@ -1804,9 +1804,9 @@ alloc 12 Ct (T=768) = **46-47 ms/call** (đã nằm trong số variant). Run 1 (
 `docs/ROADMAP_TRAIN.md`: included in commit message.
 `docs/HANDOFF.md`: updated (section 4.1 closed list, 4.2 fixed, 4.3 workarounds, 6 remaining items, 7 quick commands, 5 important notes).
 ### Fixture + test additions (47 fixtures + 60 total):
-`tv/tests/fixtures/`: 60 .txt files (gelu_tanh/erf, softmax, rmsnorm, layernorm, cross_entropy, matmul weights/grad, embedding, chain fixtures for tape, etc.).
-`tv/tests/*.tkv` test files: `grad_tests.tkv` (126 lines), `tape_tests.tkv` (114), `parity_tests.tkv` (139), `gc_tests.tkv` (288).
-`tv/training/*.tgv` colocated copies: created by sync; should NOT be manually edited.
+`src/tests/fixtures/`: 60 .txt files (gelu_tanh/erf, softmax, rmsnorm, layernorm, cross_entropy, matmul weights/grad, embedding, chain fixtures for tape, etc.).
+`src/tests/*.tkv` test files: `grad_tests.tkv` (126 lines), `tape_tests.tkv` (114), `parity_tests.tkv` (139), `gc_tests.tkv` (288).
+`src/training/*.tgv` colocated copies: created by sync; should NOT be manually edited.
 ### Compiler document updates (not committed in repo, but in compiler repo):
 `D:\TokenVector\Release\docs\e_handoff\*` (4 notes: 2026-10-16 list-alias, record-container, 2026-10-17 fix-request, 2026-10-17 verify-after).
 `docs/COMPILER-NOTES-2026-10-16.md`: committed (`8129c73`). The note's suggested workaround (`annotated local` with single quotes) was incorrect; corrected by user/official compiler docs.
@@ -1830,17 +1830,17 @@ Remaining compiler issues (documented in `docs/e_handoff/`):
 ---
 ## 4. G1 — CORE TRAINING COMPLETED
 ### 4.1 Completed deliverables
-- `tv/training/tensor.tkv`: `Tensor` record with zero-copy `view`, `reshape`, `t_row`, `t_slice_rows`, `t_at`/`t_set`, `t_sum`, `t_max`, `t_zeros`, `t_new`, `t_zero_grad`, `t_grad_add`, `t_alloc_grad`, `t_require_grad`, `erf` (Abramowitz-Stegun), `gelu_tanh`, `gelu_erf`, `silu`.
-- `tv/training/ops.tkv`: 12 operations — `add_fwd/bwd`, `mul_fwd/bwd`, `matmul_fwd/bwd` (m,n,k with sequential accumulation for bit-exact), `rmsnorm_fwd/bwd`, `layernorm_fwd/bwd`, `gelu_erf_fwd/bwd`, `gelu_tanh_fwd/bwd`, `silu_fwd/bwd`, `relu_fwd/bwd`, `softmax_fwd/bwd`, `cross_entropy_fwd/bwd`, `embed_fwd/bwd` (index-add sorted for determinism).
+- `src/training/tensor.tkv`: `Tensor` record with zero-copy `view`, `reshape`, `t_row`, `t_slice_rows`, `t_at`/`t_set`, `t_sum`, `t_max`, `t_zeros`, `t_new`, `t_zero_grad`, `t_grad_add`, `t_alloc_grad`, `t_require_grad`, `erf` (Abramowitz-Stegun), `gelu_tanh`, `gelu_erf`, `silu`.
+- `src/training/ops.tkv`: 12 operations — `add_fwd/bwd`, `mul_fwd/bwd`, `matmul_fwd/bwd` (m,n,k with sequential accumulation for bit-exact), `rmsnorm_fwd/bwd`, `layernorm_fwd/bwd`, `gelu_erf_fwd/bwd`, `gelu_tanh_fwd/bwd`, `silu_fwd/bwd`, `relu_fwd/bwd`, `softmax_fwd/bwd`, `cross_entropy_fwd/bwd`, `embed_fwd/bwd` (index-add sorted for determinism).
 - Fixtures: `tools/gen_fixtures.py` (185 lines) generates 60 fixtures (`gpt2_*` architecture fixtures + `g_*` op fixtures + `c_*` chain fixtures) from `torch.autograd` (torch 2.14.0+cpu, fp32, seed 0, eager attn).
-- Parity: `tv/tests/parity_tests.tkv` (4/4 PASS: gelu_tanh bit-exact 0.0, cross_entropy 0.0, softmax 1.86e-09, rmsnorm 1.19e-07, info: tanh vs erf gap 4.12e-04).
-- Gradient parity: `tv/tests/grad_tests.tkv` (20/20 PASS: matmul fwd 5.96e-08, dA 2.38e-07, dB 1.19e-07, gelu_erf 1.19e-07, gelu_tanh 8.34e-07, silu 1.19e-07, relu 0.0, rmsnorm fwd 1.19e-07, bwd 5.96e-08, layernorm fwd 0.0, bwd 1.19e-07, softmax fwd 1.49e-08, bwd 1.49e-08, CE loss 0.0, CE bwd 3.73e-09, add/mul bwd 0.0, embed bwd 0.0).
-- Tape chain: `tv/tests/tape_tests.tkv` (8/8 PASS: chain h1 (rms_norm*w1) diff=1.86e-09, h2 (gelu_erf) diff=5.96e-08, h5 (silu) diff=2.98e-08, loss diff=1.49e-08, tape gx (6 layers) diff=7.45e-09, tape gw1 diff=5.59e-09, tape gb1 diff=4.66e-09, nodes diff=0.0).
-- Gradcheck sensitivity: `tv/tests/gc_tests.tkv` (7/7 PASS: detects deliberate corruption max_abs_diff=0.04508522; detects 1% perturbation max_abs_diff=0.00070177; h values 0.01/0.005/0.002 show relative error < 0.015 for good h).
-- Kernel registry sample: `tv/training/kernels_reg.tkv` (47 lines: `KernelReg` class with `register/get`, default_reg maps 10 ops to `simd_*` builtins + `hal_*` builtins, `backend='cpu'` default).
+- Parity: `src/tests/parity_tests.tkv` (4/4 PASS: gelu_tanh bit-exact 0.0, cross_entropy 0.0, softmax 1.86e-09, rmsnorm 1.19e-07, info: tanh vs erf gap 4.12e-04).
+- Gradient parity: `src/tests/grad_tests.tkv` (20/20 PASS: matmul fwd 5.96e-08, dA 2.38e-07, dB 1.19e-07, gelu_erf 1.19e-07, gelu_tanh 8.34e-07, silu 1.19e-07, relu 0.0, rmsnorm fwd 1.19e-07, bwd 5.96e-08, layernorm fwd 0.0, bwd 1.19e-07, softmax fwd 1.49e-08, bwd 1.49e-08, CE loss 0.0, CE bwd 3.73e-09, add/mul bwd 0.0, embed bwd 0.0).
+- Tape chain: `src/tests/tape_tests.tkv` (8/8 PASS: chain h1 (rms_norm*w1) diff=1.86e-09, h2 (gelu_erf) diff=5.96e-08, h5 (silu) diff=2.98e-08, loss diff=1.49e-08, tape gx (6 layers) diff=7.45e-09, tape gw1 diff=5.59e-09, tape gb1 diff=4.66e-09, nodes diff=0.0).
+- Gradcheck sensitivity: `src/tests/gc_tests.tkv` (7/7 PASS: detects deliberate corruption max_abs_diff=0.04508522; detects 1% perturbation max_abs_diff=0.00070177; h values 0.01/0.005/0.002 show relative error < 0.015 for good h).
+- Kernel registry sample: `src/training/kernels_reg.tkv` (47 lines: `KernelReg` class with `register/get`, default_reg maps 10 ops to `simd_*` builtins + `hal_*` builtins, `backend='cpu'` default).
 - Contract: `docs/numerics-contract.md` — approved, covers fp32, bit-exact CPU, deterministic accumulation, simd backend separation, dropout=0 for parity, GELU erf vs tanh distinction, double-quote annotations, and compiler source references.
 - Linux portability: `docs/linux-portability-spike.md` — `.tkv` runs under mono; compiler fails (IL of compiler itself rejected by mono JIT at `stloc.s 63`); `ilasm` missing.
-- Architecture skeleton: `tv/training/gpt2_ref.tkv` (embedding lookup via `op_embed_fwd`, MHA skeleton using `op_matmul_fwd` + causal mask, MLP skeleton, LM head skeleton with weight tying reference, full forward skeleton, norm helpers, `t_zeros` helper, `t_shape[0]` quirk handled with `_sh0` alias).
+- Architecture skeleton: `src/training/gpt2_ref.tkv` (embedding lookup via `op_embed_fwd`, MHA skeleton using `op_matmul_fwd` + causal mask, MLP skeleton, LM head skeleton with weight tying reference, full forward skeleton, norm helpers, `t_zeros` helper, `t_shape[0]` quirk handled with `_sh0` alias).
 ### 4.2 Actual verification results (all green)
 - `run_cases.ps1`: ALL PASS (26/26 + gap 16/16 + parity 4/4 + grad 20/20 + tape 8/8 + gc 7/7 = 0 FAIL).
 - `build_inference.ps1`: Completed Successfully (full pipeline + benchmarks with real timing: cold start 62ms, single 30us, throughput 133k req/s, FP32 641ms vs INT8 1735ms, Zero-GC −728 B).
@@ -1863,7 +1863,7 @@ Remaining compiler issues (documented in `docs/e_handoff/`):
 | `5d8a270` | compare_rivals: pool type, list-field, race |
 | `8129c73` | docs: official compiler-notes update + handoff |
 | `6f8ee13` | G1 core + fixtures + docs update |
-Working tree (after `git rm --cached` leftover `G1_RESULT_STATE.md (da xoa)`): all tracked/added; untracked: fixtures dir + mirror copies (`tv.training.*.tkv`) + `docs/COMPILER-NOTES-2026-10-16.md` (official compiler team file, not ours) + `docs/linux-portability-spike.md`.
+Working tree (after `git rm --cached` leftover `G1_RESULT_STATE.md (da xoa)`): all tracked/added; untracked: fixtures dir + mirror copies (`src.training.*.tkv`) + `docs/COMPILER-NOTES-2026-10-16.md` (official compiler team file, not ours) + `docs/linux-portability-spike.md`.
 ---
 ## 6. Next — G2 full architecture (GPT-2 124M)
 Skeleton complete; fixtures exist for 4 parity + 20 gradient + 8 tape + 7 gradcheck cases. Next steps (user to approve or proceed):
@@ -1973,14 +1973,14 @@ builtin `f32(x)` + local f32 không widen). Handoff compiler:
 `D:\TokenVector\Release\docs\e_handoff\2026-10-26-f32-builtin-compiler-reply.md`
 (tkvc build lại 26/10 07:45, self-host IL_IDENTICAL, 130/130 + NEG 36/36 ở phía compiler).
 **Việc repo này đã làm (đúng quy trình §4 spec — probe trước, wire sau):**
-1. **Smoke `f32()` từ `.tkv`** — probe `tv/tests/_f32s.tkv`: **6/6 PASS** (local f32
+1. **Smoke `f32()` từ `.tkv`** — probe `src/tests/_f32s.tkv`: **6/6 PASS** (local f32
    không widen, narrow 0.1+0.2→0.3, str→f32, i64→f32, auto-widen, f32 thật 1e8+1
    rounds down). Negative `_f32s_neg.tkv`: `f32(container)` **bị từ chối đúng**
    tại compile (`il_codegen: f32() chi nhan SO VO HUONG … khong nhan container`).
 2. **Gate baseline với compiler mới TRƯỚC khi wire:** `tools/gate_f32.sh` →
    **135/135** (9 suite + gpt2_full 33) + `trainer_tests` **15/15 PASS**
    → compiler mới không phá gì; nền xanh.
-3. **Probe A/B f32 locals trên hot loop** — `tv/tests/_f32p.tkv` (0 thay đổi code
+3. **Probe A/B f32 locals trên hot loop** — `src/tests/_f32p.tkv` (0 thay đổi code
    train), 3 case, batch >300 ms/việc đo vượt phân giải `now_ms` 15.6 ms, best-of-3
    × 4 lần chạy:
 | Case | Đường code | Kết quả 4 lần chạy | Speedup |
@@ -2006,7 +2006,7 @@ trả buffer thay list) — không còn lever `.tkv`-only nào theo §13.2.
 không cần gate wire; HANDOFF §0.49 ghi tại đây.
 ### 0.50 M6b WIRED — simd_gemm_full routing m≤256 + bench 3 seq (2026-10-26)
 **Bối cảnh:** compiler team trả lời Yêu cầu #2 Ưu tiên A — `simd_gemm_full` (reply `D:\TokenVector\Release\docs\e_handoff\2026-10-26-simd-gemm-full-compiler-reply.md` 10:55): 1 ABI `simd_gemm_full(a,b,c,m,n,k,ndim,trans_b,T,mode)` BUILD tile + GEMM + ACC trọn trong DLL, mode 0 ghi đè / 1 tích lũy, BIT=0.0 vs `_smm_core` cổ điển (testkit của họ 7/7). Cần cả `dist/tkvc-tv.exe` (10:05) + `runtime/tkv_simd_native.dll` (09:38).
-**Smoke từ repo này** (`tv/tests/_gf0.tkv`): **5/5 PASS** — mode0 tb0/tb1 vs scalar ref ~1e-9, mode1 acc ~7e-9, **BIT=0.0 vs `_smm_pk`** (32×48×256 T=256), edge T>min(m,n). Bài học cũ tái hiện: builtin không nhận field-access `A.data` trực tiếp → local có annotation `"list[f32]"`. `out/tkv_simd_native.dll` cũ (25/10) thiếu export `SgemmFull` → copy DLL `runtime/` mới vào `out/` (pinvoke resolve theo thư mục exe).
+**Smoke từ repo này** (`src/tests/_gf0.tkv`): **5/5 PASS** — mode0 tb0/tb1 vs scalar ref ~1e-9, mode1 acc ~7e-9, **BIT=0.0 vs `_smm_pk`** (32×48×256 T=256), edge T>min(m,n). Bài học cũ tái hiện: builtin không nhận field-access `A.data` trực tiếp → local có annotation `"list[f32]"`. `out/tkv_simd_native.dll` cũ (25/10) thiếu export `SgemmFull` → copy DLL `runtime/` mới vào `out/` (pinvoke resolve theo thư mục exe).
 **Gate baseline với compiler mới:** `tools/gate_f32.sh` → **135/135** + trainer **15/15** — nền xanh trước khi wire.
 **Probe A/B `_gf1`** (best-of-5, T=256, cur = `_smm_pk` M4 đang wire vs `simd_gemm_full`, 4 shape CG + guard):
 | shape | m=8 | m=256 | m=1024 |
@@ -2018,7 +2018,7 @@ không cần gate wire; HANDOFF §0.49 ghi tại đây.
 - **Chốt nguyên nhân (đo, không argue):** full tránh pack nguyên ma trận → thắng khi m ≤ 256; build lại B-tile mỗi `(i0,p0,j0)` với số lần nhân `ceil(m/T)` → thua packed (pack 1 lần/call) khi m=1024. Đúng hướng tối ưu tiếp compiler tự nêu trong reply §3 (B-tile cache theo i0).
 - **ROUTING wire:** `m ≤ 256 → _smm_full`, `m > 256 → _smm_pk` — 2 site (`_smm_core` + `_smm_core_pd`), S4 trans-A giữ nguyên `smm_fwd_at`/`_p58`. seq1024 numerics giữ nguyên bit.
 - BIT full vs packed ≤ **3.6e-5** (f32 ulp, khác thứ tự tile) — trong tol gate 1e-4.
-- Sync 3 mirror (`tv/training/simd_matmul.tkv` + 2 bản sao `tv.training.simd_matmul.tkv`) — md5 khớp.
+- Sync 3 mirror (`src/training/simd_matmul.tkv` + 2 bản sao `src.training.simd_matmul.tkv`) — md5 khớp.
 **Gate sau wire:** **135/135 + trainer 15/15 PASS** (eval throughput 63.0 → **47.0 ms/buoc**).
 **A/B full-step 3 seq xen kẽ base↔wired (exe `simd_bench_124m_seq` mode 1, cùng DLL, base = `git checkout HEAD --` 3 file mirror rồi build `out/bseq_base.exe`, wired = `out/bseq.exe`):**
 | seq | base best | wired best | Δ | loss base → wired |
@@ -2035,9 +2035,9 @@ không cần gate wire; HANDOFF §0.49 ghi tại đây.
 | 256 | 10937 | 9609 | 7.8× → **6.9×** |
 | 1024 | 21469 | 21641 | 6.1× → **6.1×** |
 **CHỐT:** (1) `simd_gemm_full` đúng hợp đồng — smoke 5/5, gate xanh, wire m≤256 cho thắng thật −8%/−12% ở seq8/256 mà không đụng numerics seq1024; (2) m=1024 full BUST 0.57-0.83× → chưa chạm KPI §5 đơn 2 (≤350-400 ms) — cần compiler làm B-tile cache theo i0 rồi đo lại trước khi nới routing; (3) khoảng cách vs PyTorch 14T còn **6.1-7.7×** (mục tiêu ≤1.0× chưa tới).
-**Trạng thái git:** sửa 3 file simd_matmul (mirror sync) + 2 probe `_gf0`/`_gf1` + HANDOFF §0.50; `tv/tests/_seq_cfg.txt` giữ `1024/1/1` (chuẩn sau đo). Chưa commit.
+**Trạng thái git:** sửa 3 file simd_matmul (mirror sync) + 2 probe `_gf0`/`_gf1` + HANDOFF §0.50; `src/tests/_seq_cfg.txt` giữ `1024/1/1` (chuẩn sau đo). Chưa commit.
 ### 0.51 ĐO MỞ RỘNG — chốt ngưỡng routing M6b tại m≤256 (2026-10-26)
-**Probe `tv/tests/_gf2.tkv`** (bổ sung `_gf1`): m=512 cho S1/S3/S5 + shape production
+**Probe `src/tests/_gf2.tkv`** (bổ sung `_gf1`): m=512 cho S1/S3/S5 + shape production
 thật (qkv fwd/dx, fc up, fc down fwd/dx, c_proj fwd/dx, gCtx attention), cur =
 `_smm_pk` vs full T=256. Vòng lặp **auto-calibration** (inner ≥200ms vượt phân giải
 `now_ms` 15.6ms — lần đo đầu ra toàn 0.0ms không kết luận được). BIT đều ≤ 3.6e-5 ≤
@@ -2061,7 +2061,7 @@ thắng (qkvF 1.21×, qkvD 1.11×, fcupF 1.15×, gCtx 1.95×, cprjF 1.33×) như
 thua 0.83-0.85×; tổng tiết kiệm ước chỉ ~50-130 ms/step trên nền 21.5s (**<0.6%**) —
 không đáng đổi rủi ro numerics + phức tạp routing. Chờ compiler v2 (B-tile cache theo
 i0, đơn 2 §6) rồi đo lại toàn bộ.
-**Trạng thái git:** thêm `tv/tests/_gf2.tkv` + HANDOFF §0.51 — **0 dòng code train đổi**
+**Trạng thái git:** thêm `src/tests/_gf2.tkv` + HANDOFF §0.51 — **0 dòng code train đổi**
 (không cần gate lại). Chưa commit.
 ### 0.52 PHASE A XONG — BUDGET 2 PHÍA (TORCH TIER E + PHÂN RÃ BWD) + 2 BUG COMPILER (2026-10-26)
 **Mục tiêu** theo `PLAN_TO_PARITY.md (da xoa)` Phase A: đối chuẩn 2 phía, **0 dòng code
@@ -2077,7 +2077,7 @@ train đổi**. Deliverable = bảng budget cho Phase B-F.
   p/m/v/g ≈ 2GB đọc+ghi) — sàn cứng, mọi kế hoạch ≤1× phải tính trên nó.
 - fwd/bwd scale theo seq và ăn lợi thế 14T (1T/14T ≈ 4×); opt.step gần như không
   lợi threading (memory-bound). zero_grad không đáng kể.
-**A2 — Phân rã BWD 4922ms (seq8)** — probe mới `tv/tests/_bd2.tkv`, synthetic cùng
+**A2 — Phân rã BWD 4922ms (seq8)** — probe mới `src/tests/_bd2.tkv`, synthetic cùng
 kích thước thật, best-of-3 (context đầy đủ: ~3.5s do RAM pressure; số isolated):
 | thành phần | thời gian | ghi chú |
 |---|---|---|
@@ -2092,7 +2092,7 @@ kích thước thật, best-of-3 (context đầy đủ: ~3.5s do RAM pressure; s
 → 2 vòng interpreted dense [1]+[2] = **1202 ms = 24% BWD** — ứng viên trực tiếp
 cho bulk builtin Phase B (đơn compiler #3: `f32_list_add`/`f32_list_copy` gộp
 2 vòng thành 1 pass native).
-**A3 — `f32_copy_to_buf`**: 78-94 ms cho 496MB = **6.4 GB/s** (probe `tv/tests/_cp1.tkv`
+**A3 — `f32_copy_to_buf`**: 78-94 ms cho 496MB = **6.4 GB/s** (probe `src/tests/_cp1.tkv`
 — mọi yếu tố context: +live-set, worker, churn, interpreted-read đều 78-94ms).
 **r1=1516ms trong CJ8 = artifact `opt.sync_mv()`** (first-call `_zeros(124M)×2` ≈1.7s)
 chỉ có trong probe; production `step()` không gọi sync_mv → ngân sách CJ8 sửa lại:
@@ -2104,7 +2104,7 @@ khi torch 14T. Khoảng cách cấu trúc này thuộc Phase D.
 **(C1) Local shadowing module global → `InvalidProgramException` (compile KHÔNG báo lỗi).**
 Repro tối giản:
 ```text
-import tv.training.gpt2_ref
+import src.training.gpt2_ref
 def main() -> 'i32':
     MaxPos = 1024        # gpt2_ref có global `MaxPos = 1024` — trùng tên local
     print(str(MaxPos))
@@ -2123,7 +2123,7 @@ A/B cùng code: giữ 2 dòng `f32_zero` trong loop = lỗi; xóa = chạy; `f32
 | bwd | 333 ms | 4922 ms (trong đó 1202 interpreted dense tail) | **14.8×** | B+C |
 | opt + glue | 753 ms | M5-opt fused đã có; sàn opt ~650-800 | ≈sàn | B |
 | FULL step | **1190 ms** | ~7950-8650 ms (post-M6b ước tính từ bench −8% của 8645) | **6.7-7.3×** | B+C+D+E |
-**Trạng thái git:** thêm `tv/tests/_bd2.tkv` + `tv/tests/_cp1.tkv` + mở rộng
+**Trạng thái git:** thêm `src/tests/_bd2.tkv` + `src/tests/_cp1.tkv` + mở rộng
 `tools/bench_torch.py` (tier E, log `out/bench_torch_e.log` — out/ gitignore) +
 HANDOFF §0.52. **0 dòng code train đổi** (không cần gate lại). Chưa commit.
 ### 0.53 PHASE B — WIRE `f32_list_add` (GIỮ 1/3) + BENCH 3 SEQ (2026-10-27)
@@ -2429,7 +2429,7 @@ Acceptance ghi “**trong thân vòng vector**, chỉ preheader được phép c
 Số 37 mà trước đây ghi là **tổng cả method** (không phải thân vòng) — vòng lặp ở trên
 đã nổ (`__p6a21/23` + `ldelema/ldobj/stobj Vector4`), 37 lệnh còn lại nằm ngoài nó.
 **(4) Bucket `12 × block_bwd` — CHƯA đạt ❌ (đo lại cho số thật)**
-Probe `tv/tests/simd_probe_am.tkv` đã có sẵn (đã lầm trước khi nói “không có trong
+Probe `src/tests/simd_probe_am.tkv` đã có sẵn (đã lầm trước khi nói “không có trong
 repo”). Vấn đề: `now_ms()` lượng tử **15.6 ms** → 1 lần gọi ~140 ms chỉ có **9
 quantum**, best-of-3 thiên về phía *thấp* (đọc 125/140/141/156 ms) → không phân biệt
 được ngưỡng 25%.
@@ -2462,11 +2462,11 @@ vòng** — nếu giữ nguyên acceptance thì phải chuyển sang dạng bulk
 | kiểm | kết quả |
 |---|---|
 | `tools/gate_f32.sh` | **135/135, `GATE_EXIT=0`** (`out/gate_r7.log`) — 10/10 suite `fails=0` |
-| `tv/tests/trainer_tests.tkv` | **15/15 `fails=0`** (`=== G4 trainer cases=15 fails=0 ===`) |
+| `src/tests/trainer_tests.tkv` | **15/15 `fails=0`** (`=== G4 trainer cases=15 fails=0 ===`) |
 | `tools/perf_gate.ps1` | **PASS**, 3 lần liên tiếp, checksum 4/4 EXACT |
 | probe `_p6ms` / 3 seq / loss chain | không đo lại (không đụng compiler trong lần này — số §0.56.1/§0.56.2 vẫn còn hiệu lực) |
 **File đổi trong lần này:** `Release/tools/perf_gate.ps1`, `Release/tools/perf/_tare.tkv`
-(mới), `tv/tests/_p6cf.tkv` (arm control), `tv/tests/simd_probe_am.tkv` (batching đo),
+(mới), `src/tests/_p6cf.tkv` (arm control), `src/tests/simd_probe_am.tkv` (batching đo),
 HANDOFF §0.56.3. **0 dòng compiler đổi** → self-host `IL_IDENTICAL` không cần chạy lại.
 #### 0.56.4 THỬ 2 SỬA CODEGEN CHO A/B — TRUNG TINH, VÀ CHẨN ĐÁN CHÍNH XÁC NƠI CÒN LẠI
 **2 thay đổi compiler (đã self-host, `vong.exe` → `IL_IDENTICAL`, `tkvc-tv.exe` 17:56):**
@@ -2527,7 +2527,7 @@ nếu hai bên muốn đóng #8, đây là đường đi thay vì đuổi tiếp
 |---|---|
 | `tools/vong.exe` (self-host) | **IL_IDENTICAL**, `dist/tkvc-tv.exe` 17:56 |
 | `tools/gate_f32.sh` | **135/135, `GATE_EXIT=0`** (`out/gate_r9.log`) |
-| `tv/tests/trainer_tests.tkv` | **15/15 `fails=0`** |
+| `src/tests/trainer_tests.tkv` | **15/15 `fails=0`** |
 | `tools/perf_gate.ps1` | **PASS** — 4 kernel, checksum 4/4 EXACT, chênh −2.1%…+1.6% |
 | **Loss chain 3 seq** (`out/bseq_c11.exe` mới build) | **EXACT cả 3**: `10.572291 -> 7.0119185` · `10.756927 -> 11.807267` · `10.760399 -> 13.442915` — từng chữ số khớp `bseq_c6` |
 | full-step vs c6 (1 lần/seq) | seq8 **4500 vs 5843** · seq256 **6312 vs 7438** · seq1024 **17641 vs 22906** → −23% / −15.1% / −23%, **không seq nào regress** |
@@ -2579,9 +2579,9 @@ Mặc định `ztail=1` giữ nguyên hành vi cũ của `_smm_core` (call site 
 | bucket `12 × block_bwd` (batch 8, 5 lần chạy) | **1594.5 / 1617 / 1617 / 1641 / 1641** ✅ ≤1680 |
 | `tools/gate_f32.sh` | **135/135, `fails=0`, exit 0** (`out/gate_after_p9.log`) |
 | acceptance `_p6ms` (build lại) | **A 4.27× · B 6.09× · C 5.62×, `bit_bad=0`, `fails=0`** ✅ |
-**File đổi:** `tv/training/tensor.tkv` + 2 bản sao (`tv.training.tensor.tkv`,
-`tv/tests/tv.training.tensor.tkv`), `tv/training/simd_matmul.tkv` + 2 bản sao —
-cả 3 cặp vốn giống hệt nhau (md5) nên `cp` đồng bộ. Probe mới: `tv/tests/_tz2.tkv`,
+**File đổi:** `src/training/tensor.tkv` + 2 bản sao (`src.training.tensor.tkv`,
+`src/tests/src.training.tensor.tkv`), `src/training/simd_matmul.tkv` + 2 bản sao —
+cả 3 cặp vốn giống hệt nhau (md5) nên `cp` đồng bộ. Probe mới: `src/tests/_tz2.tkv`,
 `_am2.tkv`, `_am3.tkv`. **0 dòng compiler.**
 **Lever còn lại (chưa đụng):** `simd_gemm` vẫn tính 8× thừa ở k-dim (T=64 với k=8
 → 151M MACs cho 18.9M hữu dụng, ≈4 ms/GEMM) và `_acc_f` 4 ms/GEMM — cả hai
@@ -2624,8 +2624,8 @@ cả 3 cặp vốn giống hệt nhau (md5) nên `cp` đồng bộ. Probe mới:
       (đúng hệt mã 36 code hiện đang dùng để lấy `_items`) + `SetValue`.
 - [ ] Thêm tên vào `_BUILTIN_LENH_DOC_LAP` — `compiler/il_features/file_io.tkv` **dòng 75**.
 - [ ] Self-host `tools/vong.exe` → `IL_IDENTICAL` → copy `dist/tkvc-tv.exe`.
-- [ ] Wire vào `t_zeros` — `tv/training/tensor.tkv` **dòng 63** + 2 bản sao mirror
-      (`tv/training/tv.training.tensor.tkv`, `tv/tests/tv.training.tensor.tkv`).
+- [ ] Wire vào `t_zeros` — `src/training/tensor.tkv` **dòng 63** + 2 bản sao mirror
+      (`src/training/src.training.tensor.tkv`, `src/tests/src.training.tensor.tkv`).
 - [ ] Đo lại `_tz2`: baseline `t_zeros([768,3072])` = **6.5 ms/lan** (2.36M ptu).
       ⚠️ Mục tiêu ~0.1 ms là **ước lượng của yêu cầu, chưa đo được** — `newarr` vẫn phải
       memset ~9.4 MB nên số thật có thể cao hơn. **Báo số đo, không báo ước lượng.**
@@ -2643,9 +2643,9 @@ cả 3 cặp vốn giống hệt nhau (md5) nên `cp` đồng bộ. Probe mới:
 được build lại bằng compiler đó lúc 18:57-18:58** rồi mới đo — không dùng binary cũ:
 | artifact | nguồn | md5 (`*_n10.dll`) |
 |---|---|---|
-| `out/_p6ms_n10.dll` | `tv/tests/_p6ms.tkv` | `60681b2ae9db92b683f90fa2fb2bb01c` |
-| `out/am_n10.dll` (bucket) | `tv/tests/simd_probe_am.tkv` | `f267fd1097d669f120cab3fc688ffe03` |
-| `out/bseq_p9_n10.dll` (full-step) | `tv/tests/simd_bench_124m_seq.tkv` | `30e8fc5b406b99f69b8fc5510a55fa18` |
+| `out/_p6ms_n10.dll` | `src/tests/_p6ms.tkv` | `60681b2ae9db92b683f90fa2fb2bb01c` |
+| `out/am_n10.dll` (bucket) | `src/tests/simd_probe_am.tkv` | `f267fd1097d669f120cab3fc688ffe03` |
+| `out/bseq_p9_n10.dll` (full-step) | `src/tests/simd_bench_124m_seq.tkv` | `30e8fc5b406b99f69b8fc5510a55fa18` |
 Chạy tuần tự khi máy idle, `.tkv` trên **.NET 10.0.13** (`dotnet *_n10.dll`) như mọi lần
 đo trước. Kỷ luật: đo trước, báo số đo, không ước lượng.
 ### 1. Gate + trainer (đúng kiến — lần chạy 16:25 bị đứt đã chạy lại trọn)
@@ -2858,8 +2858,8 @@ Bucket `12 × block_bwd` (`simd_probe_am`, batch 8): **`BLOCK_BWD` 130.875 ms/ca
 - ⇒ **Bucket 130.875 ms/call không phải ceremony.** Muốn cắt 67% như request phải cắt trong
   `gpt2_attention_bwd` (47) + `gpt2_mlp_bwd` (78) — đề xuất request #10 kèm phân rã pha như `_am3`.
 ### 5. Trạng thái git
-`tv/training/gpt2_ref.tkv` + 4 mirror (`tv/training/tv.training.gpt2_ref*.tkv`,
-`tv/tests/tv.training.gpt2_ref*.tkv`): 5 file, +138/−214. Probe/log mới trong `out/` (gitignore):
+`src/training/gpt2_ref.tkv` + 4 mirror (`src/training/src.training.gpt2_ref*.tkv`,
+`src/tests/src.training.gpt2_ref*.tkv`): 5 file, +138/−214. Probe/log mới trong `out/` (gitignore):
 `r9_bseq*`, `r9_am*`, `r9_bd2*`, `r9_p6ms*`, `r9_torch_e.log`, `r9_ab3.log`, `r9_gate.log`.
 ---
 ## §0.61 REQUEST #10 — ASK A `linear_dw_fused` TRUE-K GHI THẲNG `gflat`: BUCKET 1570→960 ms (−39%), SEQ8 −17.9%, LOSS EXACT (2026-11-01)
@@ -2893,7 +2893,7 @@ Chuỗi `.tkv` cần tái hiện **nguyên vẹn**:
 - **Cạm bẫy 2 — cộng p-tile thẳng vào `gdw`.** `gdw += acc` **sau mỗi p-tile** khác chuỗi `.tkv`
   khi `n > 64`. Sửa: gộp p-tile vào **một** giá trị trong thanh ghi, `gdw += v` đúng **một lần**.
   Hệ quả tất yếu: **`n > 64` → `rc = -8`** (fallback). Mọi shape thật GPT-2 đều `k = n = 8`.
-**Chứng minh:** probe mới `tv/tests/_am5.tkv` — `gflat` **điền sẵn giá trị ≠ 0** (mô phỏng gradient
+**Chứng minh:** probe mới `src/tests/_am5.tkv` — `gflat` **điền sẵn giá trị ≠ 0** (mô phỏng gradient
 đang chạy), so `smm_fwd_at` + copy vs `linear_dw_fused`: **`bit_bad=0` trên 4 shape thật**
 (`dw2` 3072×768 · `dw1` 768×3072 · `dwqkv` 768×2304 · `dx2` 2304×768); `n=128/200` → `rc=-8`;
 `out_d=40` → `rc=-7` → fallback. IL: `TkvSimd::LinearDwFusedM(List<f32>×3, goff, n, in_d, out_d)`
@@ -2939,10 +2939,10 @@ gần như vô hại.*
   nếu chấp nhận không bit-exact hoặc sinh vào scratch rồi cộng 1 lần; (3) `linear_dx_fused` riêng.
 ### 6. Trạng thái git
 Compiler: `simd_feature.tkv` + `file_io.tkv` (builtin), `tkv_linear_dw.c` (mới) + `build.ps1`
-(2 TU), `test_dw.c`/`test_dbg*.c` (test bit-check). Repo: `tv/training/gpt2_ref.tkv` +
-`tv/training/tv.training.gpt2_ref124.tkv` + `tv/tests/tv.training.gpt2_ref124.tkv` (3 file
+(2 TU), `test_dw.c`/`test_dbg*.c` (test bit-check). Repo: `src/training/gpt2_ref.tkv` +
+`src/training/src.training.gpt2_ref124.tkv` + `src/tests/src.training.gpt2_ref124.tkv` (3 file
 production; 2 bản `gpt2_ref` dotted là bản cũ **không** có `smm_fwd_at` — giữ nguyên).
-Probe mới `tv/tests/_am5.tkv`; `simd_probe_am.tkv` + biến thể `BLOCK_BWD_FLAT`.
+Probe mới `src/tests/_am5.tkv`; `simd_probe_am.tkv` + biến thể `BLOCK_BWD_FLAT`.
 Log trong `out/` (gitignore): `r10_ab_*`, `r10_torch_e.log`, `r10_gate.log`.
 ---
 ## §0.62 REQUEST #10 ASK C.1 — `dw_proj` BỎ `smm_transpose`, DÙNG `trans_a=1`: BUCKET 960→844.5 ms (2026-11-01)
@@ -3062,8 +3062,8 @@ Trong `gpt2_attention_bwd` nhánh `n < 128` (chính là seq8): mỗi head cấp
 - `gQ/gK/gV/gDc`: vòng `t2 × d` ghi hết `n*hd`;
 - `gDs`: mỗi hàng `t2` ghi `u = 0..t2` rồi `0.0` cho `t2+1..n-1` → đủ `n*n`.
 → không đổi **1 phép tính nào** ⇒ bit-exact. Áp cho **cả 5 mirror**
-(`tv/training/gpt2_ref.tkv` + `tv/training/tv.training.gpt2_ref{,124}.tkv` +
-`tv/tests/tv.training.gpt2_ref{,124}.tkv`).
+(`src/training/gpt2_ref.tkv` + `src/training/src.training.gpt2_ref{,124}.tkv` +
+`src/tests/src.training.gpt2_ref{,124}.tkv`).
 **Lưu ý phạm vi:** chỉ nhánh `n < 128`. Nhánh worker (`n ≥ 128`) mỗi worker
 đã nhận **đúng 1 head** (`hlo..hhi` = 1 head) nên hoisting ở đó là no-op.
 ### 3. Số đo (cùng phiên 2026-11-02, best-of-3 xen kẽ, .NET 10.0.13)
@@ -3203,7 +3203,7 @@ nhanh hơn, nên sửa sẽ là regression. Gate 135/135 và trainer 15/15 vì v
 giá trị từ §0.63.
 ## §0.65 PHÂN RÃ 1 BƯỚC PRODUCTION Ở SEQ1024 (1T và 14T) — ĐÍNH CHÍNH §0.64
 §0.64 kết luận "GEMM chỉ ~31%, non-GEMM 69%" bằng **ước lượng**. Nay đo trực tiếp bằng
-`mode 2` mới của `tv/tests/simd_bench_124m_seq.tkv` (5 pha y hệt `mode 1`: cùng `sc4/sc5/m6`,
+`mode 2` mới của `src/tests/simd_bench_124m_seq.tkv` (5 pha y hệt `mode 1`: cùng `sc4/sc5/m6`,
 cùng `gflat`; mọi `now_ms()` đặt trong `main` để tránh bug #8) ⇒ **ước lượng đó sai**.
 Bản ghi này thay thế các tỷ lệ ở §0.64 mục 4.
 ### 1. Năm pha của 1 bước, seq1024 (best-of-2 mỗi pha)
@@ -3221,7 +3221,7 @@ torch; dùng mode 2 khi cần biết **tỷ lệ**.
 **Phát hiện 1: `opt.step()` KHÔNG scale chút nào** (984 → 937 ms, 1.05×). Nó là 937 ms cố
 định trong một bước 14.3 s = **6.6%**, cộng copy-back + loss = **1.12 s = 7.9%** dù đã có 14
 luồng. torch gộp optimizer vào bước của nó gần như miễn phí.
-### 2. Bên trong bwd: block_bwd chia 4 vùng (probe `tv/tests/_bd1024.tkv`, seq1024, 1 luồng)
+### 2. Bên trong bwd: block_bwd chia 4 vùng (probe `src/tests/_bd1024.tkv`, seq1024, 1 luồng)
 Một `gpt2_block_bwd` production (có `gflat`) = **1578 ms**:
 | vùng | ms | % |
 |---|---:|---:|
@@ -3263,8 +3263,8 @@ optimizer + dùng builtin copy khối thay vòng lặp từng phần tử. Kỳ 
 Việc lớn nhất là **A1**: cần một probe chia 641 ms/block thành từng op (gelu_bwd, bias_grad,
 residual add, softmax_bwd, copy) rồi vector hoá/thread hoá từng cái — chưa làm.
 ### 6. Probe mới (tái lập được)
-`tv/tests/_bd1024.tkv` → `out/bd1024.exe` (4 vùng `block_bwd` tại seq bất kỳ, đọc seq từ
-`_seq_cfg.txt`) · `tv/tests/_tail1024.tkv` → `out/tail1024.exe` (opt.step / copy-back /
+`src/tests/_bd1024.tkv` → `out/bd1024.exe` (4 vùng `block_bwd` tại seq bất kỳ, đọc seq từ
+`_seq_cfg.txt`) · `src/tests/_tail1024.tkv` → `out/tail1024.exe` (opt.step / copy-back /
 zero_grad trên 124M) · `mode 2` của `simd_bench_124m_seq.tkv` → `out/bseq_p2.exe`
 (5 pha production). Lệnh:
 ```
@@ -3272,7 +3272,7 @@ TKV_GEMM_THREADS=1 dotnet out/bd1024.exe
 TKV_GEMM_THREADS=1 dotnet out/bseq_p2.exe     # _seq_cfg.txt = "1024\n2\n1"
 ```
 Vẫn **không đổi code production** (`.tkv` chỉ thêm mode 2 vào tệp bench).
-**Ghi chú trạng thái git:** `mode 2` nằm trong `tv/tests/simd_bench_124m_seq.tkv`, nhưng tệp
+**Ghi chú trạng thái git:** `mode 2` nằm trong `src/tests/simd_bench_124m_seq.tkv`, nhưng tệp
 này **đã có sẵn thay đổi chưa commit từ phiên trước** (phần nối `m6_*` vào `_f124_bwd` /
 `_step124`). Để không commit thay đổi của phiên khác, tệp này **không được commit** trong
 §0.65 — nó vẫn nằm trong working tree và `out/bseq_p2.exe` build được từ đó. Muốn tái lập từ
@@ -3302,7 +3302,7 @@ chia nhỏ hơn nữa** (gelu_bwd / bias_grad / residual / softmax_bwd / copy tr
 ## §0.66 ĐO TỪNG OP TRONG `mlp_bwd` — KẾT LUẬN "NON-GEMM LÀ NÚT THẮT" Ở §0.65 SAI
 §0.65 suy tỷ lệ GEMM/non-GEMM **từ đếm layer** (410 GF) rồi kết luận non-GEMM 82%. Con số
 410 GF đó **thiếu**: mỗi `mlp_bwd` có 5 GEMM chứ không phải 4, `gpt2_linear_bwd` làm 2 GEMM,
-và lm-head có cả fwd lẫn bwd. Probe `tv/tests/_mb1024.tkv` đo trực tiếp từng op nên không
+và lm-head có cả fwd lẫn bwd. Probe `src/tests/_mb1024.tkv` đo trực tiếp từng op nên không
 còn phải suy.
 ### 1. `mlp_bwd` tại seq1024 — đường production `simd==1`, có fallback `smm_fwd_at`
 | op | 1 luồng | 14 luồng | loại |
@@ -3360,7 +3360,7 @@ với việc viết lại kernel: cùng một `gm.exe` standalone đạt 4.52×,
 **cách gọi trong vòng lặp** (kích thước tile/`tkv_min_n`/`tkv_ncols` theo `n` của từng GEMM
 trong block), không phải trong kernel.
 ### 5. Probe
-`tv/tests/_mb1024.tkv` → `out/mb1024.exe`: 7 op của `mlp_bwd` + đối chiếu hàm thật, chạy
+`src/tests/_mb1024.tkv` → `out/mb1024.exe`: 7 op của `mlp_bwd` + đối chiếu hàm thật, chạy
 được ở mọi seq (`_seq_cfg.txt`), in cả GEMM/non-GEMM. Lệnh:
 `TKV_GEMM_THREADS=1 dotnet out/mb1024.exe` (không đặt env = 14 luồng auto).
 ## §0.67 SỬA LẦN HAI: `block_bwd` PRODUCTION = 1421 ms, CEREMONY ≈ 0 — THAY §0.65/§0.66
@@ -3503,7 +3503,7 @@ Số đúng để dùng từ nay: **attention 328 ms/block → 3936 ms/bước (
 | `TKV_GEMM_THREADS` 4/7/10/14 | 359/343/328/344 | số luồng không phải lever |
 | **quét `k` ở `n=1024`** (`_g64.tkv`) | k=64: 9.75 ms · k=128: 11.75 · **k=256: 5.875** · k=512: 9.75 · k=768: 11.625 | **k=256 NHANH HƠN k=64** dù 4× khối lượng ⇒ có bậc thang ở k=256 |
 ### Nguyên nhân (đọc code sau khi số đo chỉ đúng chỗ)
-`tv/training/simd_matmul.tkv`, `_smm_core`:
+`src/training/simd_matmul.tkv`, `_smm_core`:
 ```
 if k >= 256:            -> _smm_full (m<=256) hoac _smm_pk  [NATIVE]
 else:                   -> duong TILED .tkv               [CHAM]
@@ -3518,7 +3518,7 @@ không phải dispatch, mà là **một implementation khác**.
 chạy trên đường chậm. Đây là lời giải thích cuối cùng cho: 13.8 GFLOP/s (k=64) so với
 155.9 GFLOP/s (shape lớn, `k=768` đi native).
 ### Đã thử đưa k=64 sang native: nhanh 2.5× nhưng KHÔNG bit-exact
-`tv/tests/_k64n.tkv` gọi thẳng `_smm_full(a,b,n,n,64,64,1)` trên cùng dữ liệu:
+`src/tests/_k64n.tkv` gọi thẳng `_smm_full(a,b,n,n,64,64,1)` trên cùng dữ liệu:
 | đường | ms/lời gọi | GFLOP/s |
 |---|---:|---:|
 | tiled `.tkv` (hiện tại) | 13.0 | 10.3 |
@@ -3540,9 +3540,9 @@ phải 91 như k=256.
 ### Trạng thái code
 Thay đổi thử ở native **đã revert** (`tkv_simd_native.c.bak_r11` giữ bản gốc; DLL đã build
 lại từ nguồn gốc, attention trở lại 328 ms). **Không có thay đổi production nào trong
-§0.70.** Tệp mới: `tv/tests/_g64.tkv`, `tv/tests/_k64n.tkv`.
+§0.70.** Tệp mới: `src/tests/_g64.tkv`, `src/tests/_k64n.tkv`.
 ## §0.71 THỬ `T = 256` CHO ĐƯỜNG TILED: BIT-EXACT NHƯNG FULL STEP CHẬM ĐI (revert)
-Theo hướng 1 của §0.70, sửa `_smm_core` / `_smm_core_pd` (`tv/training/simd_matmul.tkv` + 2 mirror)
+Theo hướng 1 của §0.70, sửa `_smm_core` / `_smm_core_pd` (`src/training/simd_matmul.tkv` + 2 mirror)
 để `k` nhỏ dùng `T = 256` thay vì `T = 64` (16 tile thay vì 256 tile):
 ```python
 if T < 256:
@@ -3578,7 +3578,7 @@ Toàn bộ source production đã về nguyên trạng; `git status` sạch cho 
 thuyết đó **không cần** sửa native: hạ ngưỡng rẽ nhánh trong `_smm_core` để `k = 64`
 (shape của 72 GEMM trong `attention_bwd`) rơi vào nhánh native thay vì đường tiled 256 tile.
 ```python
-# tv/training/simd_matmul.tkv (dòng 340, + 2 mirror)
+# src/training/simd_matmul.tkv (dòng 340, + 2 mirror)
 -    if k >= 256:
 +    if k >= 64:
          if m <= 256: return _smm_full(...)
@@ -3649,7 +3649,7 @@ Native: `Release/tools/simd_native/tkv_bwd_ops.c` (TU riêng, `/fp:precise`), DL
 Mọi wrapper trả `rc < 0` → caller chạy **vòng `.tkv` nguyên văn** (fallback), không có nhánh
 "số gần đúng". Wiring: `simd_feature.tkv` (+325 dòng: pinvoke, wrapper, `compile_*`,
 `register_expr_builtin`) và `'...'` vào `_BUILTIN_LENH_DOC_LAP` của `file_io.tkv`; production
-`tv/training/{gpt2_ref,tv.training.gpt2_ref,tv.training.gpt2_ref124}.tkv` + 3 mirror `tests/`
+`src/training/{gpt2_ref,src.training.gpt2_ref,src.training.gpt2_ref124}.tkv` + 3 mirror `tests/`
 (LN 1 chỗ, bias 4 chỗ, softmax 2 chỗ) và `ops.tkv` ×2 (gelu tuần tự + `_ogb_one`).
 ### 2. Bit-exact — `_am7.tkv` 21/21 `bit_bad=0`
 | nhóm | ca | rc | bit_bad |
@@ -3708,7 +3708,7 @@ Mode 1 (đúng lệnh §6 của request): **14266 / 14219 / 14078 ms**, `loss=10
 `opt.step` **không bị thay đổi bởi #12** — 1188 → 860 là chênh lệch đo/áp lực alloc (bớt
 `t_zeros([h])` mỗi block), **không phải** công của 4 kernel; xem §7.
 ### 7. Ask C — `adamw_step_glm`: A/B đo được, **chưa wire**
-`tv/tests/_gl1c.tkv` (n = 124 439 808, idle, best-of-5):
+`src/tests/_gl1c.tkv` (n = 124 439 808, idle, best-of-5):
 | đường | ms |
 |---|---:|
 | A `r1 = f32_copy_to_buf(gl, pgl)` + `adamw_step` (production) | **406** |
@@ -3742,12 +3742,12 @@ Chưa commit gì (2 repo còn dirty từ #10/#11, không revert). DLL mới đã
 `Release/runtime/` và `out/tkv_simd_native.dll`. Build đo: `out/bseq_p12_n10.dll`
 (mode 0/1/2), probe `out/am7_n10.dll`, `out/gl1c_n10.dll`, `out/gate_p12.log`.
 Lệnh tái lập:
-`printf "1024\n2\n1\n" > tv/tests/_seq_cfg.txt; TKV_GEMM_THREADS=14 dotnet out/bseq_p12_n10.dll`.
+`printf "1024\n2\n1\n" > src/tests/_seq_cfg.txt; TKV_GEMM_THREADS=14 dotnet out/bseq_p12_n10.dll`.
 ## §0.74 ATTENTION NON-GEMM: đo tách + native `softmax_causal_fwd` (bit-exact, fwd −3.4%, bwd không đổi)
 Tiếp yêu cầu #12/#13: đo tách từng vòng non-GEMM trong `attention_bwd` rồi viết kernel cho
 phần lớn nhất. **Kết luận quan trọng: vòng lớn nhất là softmax-causal forward (249/296 ms
 non-GEMM), nhưng nó KHÔNG nằm trên critical path của bước 1024 — bwd không đổi.**
-### 1. Đo tách (probe mới `tv/tests/_at1.tkv`, seq1024, 1 luồng)
+### 1. Đo tách (probe mới `src/tests/_at1.tkv`, seq1024, 1 luồng)
 `gpt2_attention_bwd` (1 block, không gflat) = **344 ms**; 12 head chạy song song.
 | vòng (12 head, tuần tự) | ms | % non-GEMM |
 |---|---:|---:|
@@ -3768,7 +3768,7 @@ Gộp 4 vòng (scale+max / exp+tổng / normalize / zero-fill) thành 1 pass in-
 lại giá trị f32; `totv` cộng dồn f64 chưa làm tròn; nhân `s*ivv` f32×f64→f32.
 `rc<0` → 4 vòng `.tkv` nguyên văn (fallback). Wire **4 điểm/file × 5 mirror**
 (`_attn_f_one`, `gpt2_attention` n<128, `_attn_hb_one`, `gpt2_attention_bwd` n<128).
-`tv/tests/_am8.tkv`: **bit_bad=0** ở n=1, 2, 5(lẻ hd=5), 8, 127, 128, **1024**;
+`src/tests/_am8.tkv`: **bit_bad=0** ở n=1, 2, 5(lẻ hd=5), 8, 127, 128, **1024**;
 `n=1024`: interp **47 ms** → native **< 15.6 ms** (1 quantum).
 ### 3. Đo end-to-end — A/B xen kẽ cùng phiên (`bseq_p12` không kernel vs `bseq_p13` có)
 | | p12 | p13 | Δ best |
@@ -3813,9 +3813,9 @@ Build đo: `out/bseq_p13_n10.dll`, probe `out/am8_n10.dll`, `out/at1b_n10.dll`.
 - **Production** (`gpt2_ref.tkv`): `_attn_hb_one` gọi `attention_bwd_fused` (1 call/head = 12 call/layer
   thay cho 6 GEMM × 72 pinvoke/layer + hàng nghìn `simd_gemm` list-reflection cho 2 GEMM trans-A);
   rc != 0 → `_attn_hb_one_ref` (fallback nguyên văn, cùng thân hàm cũ). 5 mirror đồng bộ
-  (`tv.training.gpt2_ref{,124}.tkv`, `tv/tests/...`); **bản nhỏ 256/64/4heads/HeadDim=16**
+  (`src.training.gpt2_ref{,124}.tkv`, `src/tests/...`); **bản nhỏ 256/64/4heads/HeadDim=16**
   kernel từ chối (hd≠64 → rc=−13) → luôn fallback, bit-exact giữ nguyên.
-### 2. Bit-exact (`tv/tests/_am9.tkv`, ref = đúng các bước worker .tkv)
+### 2. Bit-exact (`src/tests/_am9.tkv`, ref = đúng các bước worker .tkv)
 **11/11 PASS, `bit_bad=0`, rc=0** ở n = 64, 65, 100, 128, 200, 256, 300, 1024
 (cả 2 đường: m≤256→SgemmFull; m>256→packed; đuôi không chia hết 64; head 0/11…).
 ### 3. Số đo (máy này, best-of-3; nền = §0.73/§0.74)
@@ -3848,12 +3848,12 @@ Build đo: `out/bseq_p13_n10.dll`, probe `out/am8_n10.dll`, `out/at1b_n10.dll`.
   - mode 1 (PACKED): materialize xᵀ trong C (pure copies) + cùng dispatch `k≥64` (`m≤256 → SgemmFull(T=256, mode=0)`; `m>256 → packed T=256`) — tái hiện `smm_transpose + smm_fwd` cho proj dw.
   - Sau GEMM, kernel cộng thẳng `cd` vào `gflat[goff+k]` (1 phep f32 add/ptu) — bỏ vòng copy interpreted.
 - Compiler wiring (`simd_feature.tkv`, `file_io.tkv`): pinvoke `LinearDwAtFusedNative` + wrapper `LinearDwAtFusedM` (3 list qua reflection/pin; thiếu list → rc=−5, không ném) + `compile_linear_dw_at_fused` + đăng ký builtin + whitelist. Sửa off-by-one (IL arg 3=gdw_off, 4=n, 5=in_d, 6=out_d, 7=mode). Self-host **IL_IDENTICAL**.
-- Wire production (3 mirror có `linear_dw_fused`): `gpt2_ref.tkv`, `tv/training/tv.training.gpt2_ref124.tkv`, `tv/tests/tv.training.gpt2_ref124.tkv`:
+- Wire production (3 mirror có `linear_dw_fused`): `gpt2_ref.tkv`, `src/training/src.training.gpt2_ref124.tkv`, `src/tests/src.training.gpt2_ref124.tkv`:
   - `gpt2_linear_bwd`: sau `linear_dw_fused` rc≠0 → `linear_dw_at_fused(..., mode=0)`; `l10 != 0` → fallback `smm_fwd_at` (vòng copy tự skip vì l10==0).
   - proj dw: sau `linear_dw_fused` rc≠0 → `linear_dw_at_fused(..., mode=1)`; `l10p != 0` → fallback `smm_transpose + smm_fwd`.
   - mlp_bwd dw2: cùng mẫu mode 0.
   - 2 mirror nhỏ (config 256/64) **không wire** — chúng không dùng `linear_dw_fused` (đi thẳng smm_transpose + smm_fwd native), đường dw đã native; kernel mode 1 vẫn fallback bit-exact nếu gọi.
-- Probe `tv/tests/_dw9.tkv`: **11/11 PASS, bit_bad=0, rc=0** (mode 0: n=1/8/64/100/256/300/1024 incl shape lẻ; mode 1: h=8/100/1024 incl SgemmFull path; n<64 → rc=−23).
+- Probe `src/tests/_dw9.tkv`: **11/11 PASS, bit_bad=0, rc=0** (mode 0: n=1/8/64/100/256/300/1024 incl shape lẻ; mode 1: h=8/100/1024 incl SgemmFull path; n<64 → rc=−23).
 ### 2. Số đo (seq1024, 14 luồng, best-of-3)
 | metric | #15 (p15) | #14 (p14) | §0.73 (p13) | baseline §0.72 |
 |---|---|---|---|---|
@@ -3890,7 +3890,7 @@ Build đo: `out/bseq_p13_n10.dll`, probe `out/am8_n10.dll`, `out/at1b_n10.dll`.
   gy/gw list[f32]) + đăng ký builtin + whitelist. Self-host **IL_IDENTICAL**.
 - Wire `op_embed_bwd` (cả 2 copy `ops.tkv`) → gọi `embed_bwd_fused(idx, rows, d, gy, gw)`;
   rc != 0 → fallback interpreted nguyên văn. `gwte_e`/`gwpe` vẫn qua `f32_list_add` như cũ.
-- Probe `tv/tests/_eb9.tkv`: **5/5 PASS, bit_bad=0** (rows=5/100/1000/50257; d=1/3/16/64/768; n=7/1024).
+- Probe `src/tests/_eb9.tkv`: **5/5 PASS, bit_bad=0** (rows=5/100/1000/50257; d=1/3/16/64/768; n=7/1024).
 ### 2. Số đo (seq1024, 14 luồng, best-of-3)
 | metric | #16 (p16) | #15 (p15) | baseline §0.72 |
 |---|---|---|---|
@@ -3997,7 +3997,7 @@ opt.step best ~906 ms (torch ~660 ms — gap ~246 ms; gain từ lazy p ~78 ms wa
   - `out = fl32( fl32(0.5f*v) * fl32(1.0f + erf) )` — **lam tron f32 tung ve truoc khi nhan**.
 - Ban dau dung `double d = (0.5*(double)v)*(1.0+(double)ef)` -> ~25% phan tu lech 1 ULP; sua theo IL -> 0.
 ### 2. Probe
-`tv/tests/_gff9.tkv` — **8/8 `bit_bad=0`**:
+`src/tests/_gff9.tkv` — **8/8 `bit_bad=0`**:
 prod 3.1M (amp 1.0 va 12.0), n=8, n=1, n=7, n=100k wide, segment `[100,1000)`, full `[0,1024)`.
 ### 3. Wiring (quan trong)
 - **KHONG** goi native mot lan cho ca 3.1M: kernel don luong ~250 ms (do bang `_gft`), cham hon nhanh 12 worker (~40 ms) -> 12 layer x 250 ms = **+3 s** (da do: fwd 6437, bwd 11000).
@@ -4022,7 +4022,7 @@ prod 3.1M (amp 1.0 va 12.0), n=8, n=1, n=7, n=100k wide, segment `[100,1000)`, f
 ## §0.82 GEMM rect: chunk C theo L2 + pack song song — bwd best 7406 ms (auto 28 luồng)
 ### 1. Việc làm (chỉ `tkv_simd_native.c`, không đổi compiler/.tkv)
 Profile lại phần **ngoài 12 block** của `gpt2_backward` (HANDOFF §0.81 để ngỏ head/embed) bằng
-`tv/tests/_lm1024.tkv` @seq1024:
+`src/tests/_lm1024.tkv` @seq1024:
 | op (ngoài block) | trước | sau |
 |---|---|---|
 | `lmhead_bwd_fused` | **1656 ms** | **812 ms** |
@@ -4098,8 +4098,8 @@ chậm hơn §0.81 ~10%, nên không so trực tiếp 8359):
 ## §0.83 `_gf_zeros` nhanh (seed*n) + chú giải nested-guard attention — bwd ~7406–7547 ms, loss EXACT
 ### 1. `_gf_zeros` thay vòng append(0.0) bằng `seed * n` (giống `t_zeros`, P9-c)
 File: `ops.tkv`? KHÔNG — đây là GELU: `_gf_zeros` trong 3 mirror
-`tv/tests/tv.training.gpt2_ref124.tkv`, `tv/training/gpt2_ref.tkv`,
-`tv/training/tv.training.gpt2_ref124.tkv`.
+`src/tests/src.training.gpt2_ref124.tkv`, `src/training/gpt2_ref.tkv`,
+`src/training/src.training.gpt2_ref124.tkv`.
 Đo `_mb1024` @seq1024 (best-of-3, cùng phiên): **gelu_fwd 47 → 31–32 ms** (~15 ms/layer,
 ~180 ms toàn 12 layer). Xác minh loss EXACT: seq8 **10.572291**, seq1024 **10.760399**.
 Gate **9/10** (chỉ gap_tests pre-existing); trainer **15/15**.
@@ -4262,7 +4262,7 @@ Bat dau tu so 2026-11-06: seq1024 f+b 11875 -> 4063 (-66%).
 
 
 ## §0.125 BLAS cho dx GEMM (dx = gy @ w^T, cblas_sgemm transB) (2026-11-09)
-Gap-finding (ket qua `tv/tests/_glue.tkv` v5 tren seq1024 shapes):
+Gap-finding (ket qua `src/tests/_glue.tkv` v5 tren seq1024 shapes):
 - attention bwd (gflat path, ATen SDPA autograd): **~94 ms/layer** (vs native PAR12 ~190) - da tot.
 - MLP bwd (save path, production): **~92-98 ms/layer**; LN bwd ~0.6 ms/layer (native,
   cuc nho); gelu bwd ~2.8 ms/layer (ATen, nho).
@@ -4295,7 +4295,7 @@ lai PyTorch dam bao mot phien cung.
 Xin user waiver che do bit-exact ("lam pha 3"). Ket qua THAT:
 **1) Flash-attention-class trong production - DA CO.** Production attention bwd qua ATen
 SDPA autograd (`at::scaled_dot_product_attention is_causal=true`). Do truc tiep
-(`tv/tests/_glue.tkv` v3): ATen path **~94 ms/layer** vs native PAR12 fallback
+(`src/tests/_glue.tkv` v3): ATen path **~94 ms/layer** vs native PAR12 fallback
 **~190 ms/layer** (bench gate mode 0/1 dung ATen khi gflat co data). Phan fwd qua
 ATen addmm/gelu/sdpa tu s0.105+. Plan §5.3 muc "flash" da loi thoi - da co, khong phai
 việc chưa làm. Loss EXACT o ca 3 seq + mode 1 bit-ident `10.764943 -> 12.684581`.
@@ -4322,7 +4322,7 @@ dat; neu user EXACT waive hand, con la 2 muc cuoi: seq8 anomaly + thread scaling
 
 ## §0.123 Pha 2 - simd_add list wrapper: pin _items, bo ToArray/AddRange (2026-11-09)
 Pha 2 (PLAN §5.2) - do managed glue that, tim thay do thi lon, sua chua.
-**Probe `tv/tests/_glue.tkv`** (mode 0, seq1024 shapes): glue-floor ~0.75 us/call (ổn);
+**Probe `src/tests/_glue.tkv`** (mode 0, seq1024 shapes): glue-floor ~0.75 us/call (ổn);
 LN obuf ~0.86 ms/call (LayernormFwd da pin _items; chua tim duoc diem san voi dang so sanh 1:1);
 `simd_add` **5.2 ms/call** tren [1024,768] - 786K phan tu moi call.
 **Nguyen nhan:** wrapper `AddLF32/SubLF32/MulLF32` (`_mang_khoi_list` - il_features/
@@ -4334,7 +4334,7 @@ unmanaged stdcall void(native int x3, int32 n) voi kernel id = ma (Add=2, Sub=3,
 f64 +7); fallback gom managed `TkvSimd::AddF32(p0,p1,p2)` neu Kern()==0; n==0 -> ret.
 Bit-exact (cung kernel, cung thu tu, khong doi 1 phep tinh).
 **Verify:**
-- `tv/tests/_glue.tkv`: simd_add **5.2 ms -> 0.328 ms/call (~16x)**.
+- `src/tests/_glue.tkv`: simd_add **5.2 ms -> 0.328 ms/call (~16x)**.
 - Bench game moi tinh tao (tkvc rebuild, IL_IDENTICAL vong selfhost 2 vong):
   seq1024 fwd **1203 -> 1078** bwd 3422->3547 total 4625; loss EXACT 10.760399
   (bwd rong rdn +155ms la dao dong may, khong do IL change - so sanh trong boi).
@@ -4468,7 +4468,7 @@ attention fwd (out, ctxT) va bwd (ctxT, dctxT, dx ATen). Slot layout:
 - `gpt2_attention`, `gpt2_attention_bwd`: nhan `abuf`; goi tu
   `gpt2_block_saved` (fwd) va `gpt2_block_bwd` (bwd); `gpt2_block_bwd`,
   `gpt2_backward`, `gpt2_forward_saved` thread abuf xuong.
-- Sua ca 2 ban mirror (`tv/tests/` + `tv/training/tv.training.gpt2_ref124.tkv`).
+- Sua ca 2 ban mirror (`src/tests/` + `src/training/src.training.gpt2_ref124.tkv`).
 - Bench: `_mk_abuf(seq, pool)` (pool=0 -> list rong -> callee tu cap nhu cu,
   A/B cung binary); line 4 `_seq_cfg.txt` = pool giu nguyen nhu §0.117.
 **A/B (cung binary, mode 0, xen ke 1/0, best-of-3):**
@@ -4484,7 +4484,7 @@ Mode 1 (full step, seq512, 1 lan/ben): 4562 (pool=1) vs 3985 (pool=0) —
 Gate (`out/run_gates_n10.ps1`): 9/10 — simd_matmul, gpt2, gpt2_scope,
 gpt2_train, grad, parity, inplace, gpt2_full **PASS**; `pack_tests` +
 `gap_tests` FAIL (pre-existing, §0.117). trainer_tests 15/15.
-**Cach chay lai:** `tkvc-tv.exe tv/tests/simd_bench_124m_seq.tkv out/bseq_atn.exe main`
+**Cach chay lai:** `tkvc-tv.exe src/tests/simd_bench_124m_seq.tkv out/bseq_atn.exe main`
 -> copy `out/bseq_atn.exe` thanh `out/bseq_atn_n10.dll` +
 `out/bseq_atn_n10.runtimeconfig.json` (net10.0) -> `dotnet out/bseq_atn_n10.dll`.
 
@@ -4506,9 +4506,9 @@ phan dang cat, khong phai phep tinh. Do lai: `t_zeros([1024,3072])` = 12,5 MB
   `op_gelu_erf_bwd`), `rc != 0` → `op_gelu_erf_bwd` nhu cu.
 - Thread `ibuf`/`dbuf` qua `gpt2_block_bwd` + `gpt2_backward` (ca 3 nhanh saves
   5N/4N/3N; nhanh cu truyen `None`).
-- Sua ca 2 ban: `tv/tests/tv.training.gpt2_ref124.tkv` (ban bench/test resolve)
-  va `tv/training/tv.training.gpt2_ref124.tkv`.
-- Bench `tv/tests/simd_bench_124m_seq.tkv`: dong 4 cua `_seq_cfg.txt` = co
+- Sua ca 2 ban: `src/tests/src.training.gpt2_ref124.tkv` (ban bench/test resolve)
+  va `src/training/src.training.gpt2_ref124.tkv`.
+- Bench `src/tests/simd_bench_124m_seq.tkv`: dong 4 cua `_seq_cfg.txt` = co
   `pool` (1 = dung buffer, 0 = `t_zeros` nhu cu) → A/B **cung binary cung
   phien**; helper `_mk_sa_bufs` / `_mk_b4h` / `_sc5_arg`. pool=0 tra tensor
   [1]/list rong (kich thuoc sai) de callee tu cap lai y nhu truoc.
@@ -4581,8 +4581,8 @@ model — moi ket luan "99.6% UNMANAGED" tu file do la khong hieu luc):
   `TorchGeluBwdM(gy, x, y, n)` + `compile_torch_gelu_bwd` + dang ky builtin;
   `file_io.tkv`: them `torch_gelu_bwd` vao danh sach builtin.
 - `.tkv`: `op_gelu_erf_bwd` goi ATen truoc, `rc != 0` → duong cu nguyen van.
-  Sua ca 3 ban: `tv/training/ops.tkv`, `tv/training/tv.training.ops.tkv`,
-  `tv/tests/tv.training.ops.tkv` (ban thu 3 moi la ban test/bench resolve).
+  Sua ca 3 ban: `src/training/ops.tkv`, `src/training/src.training.ops.tkv`,
+  `src/tests/src.training.ops.tkv` (ban thu 3 moi la ban test/bench resolve).
 - `build_torch_fused.ps1` (moi): script build bridge (truoc do khong co
   script, DLL duoc build thu cong).
 **A/B cung binary, cung phien (fallback tat/bat chi 1 dong):**
@@ -4731,7 +4731,7 @@ Sự cố chặn và fix:
 - `ldarg.4`/`ldloc...` bare-toàn số trong wrapper mới -> ilasm "syntax error at token 'ldarg'"
   (chỉ ldarg.0..3 hợp lệ bare; ≥4 phải `.s`); sửa 30 token trong vùng wrapper, rebuild vong.exe OK.
 - dist compiler stale sau edit IL -> `vong.exe` rebuild (IL_IDENTICAL) mới dùng được builtin.
-- Probe `tv/tests/_p6g10.tkv`/`_v3`: xác nhận `attn_bwd rc=0`; đối chiếu Python bitwise (torch
+- Probe `src/tests/_p6g10.tkv`/`_v3`: xác nhận `attn_bwd rc=0`; đối chiếu Python bitwise (torch
   autograd same graph): dx/dw_qkv/db_qkv/dw_proj/db_proj max|diff| ≤ 1.5e-08 (~1 ulp),
   mismatch ~1e-3 element (sdpa dispatch cùng họ, không bit-exact tuyệt đối — cần ghi nhận).
 Kết quả bench (seq: fwd §0.106 -> §0.107; bwd §0.106 -> §0.107):
@@ -4793,7 +4793,7 @@ scalar-path drift vs HF fixture giữ nguyên (~2-6e-07, TOL_HID=1e-4, chưa đ�
 
 ## §0.104 Bỏ gelu/lin recompute trong mlp bwd — sao lưu gelu output vào saves (2026-11-08)
 User goal phiên này: "bwd bằng fwd" (PyTorch cùng máy: bwd:fwd ≈ 2.2×, ta ~2.8×).
-Thay đổi (chỉ 2 file .tkv, cả 2 copies `tv/tests` + `tv/training`):
+Thay đổi (chỉ 2 file .tkv, cả 2 copies `src/tests` + `src/training`):
 - `gpt2_block_saved`: giữ fused `onednn_linear_bias_gelu` (1 ATen call addmm+gelu, như §0.103). Tách output gelu ra buffer riêng `_save_a` ([n, 4h]) và **lưu** nó vào `res` (slot mới). Fallback (rc != 0): `gpt2_linear` + `_gelu_fwd_par` ghi vào `_save_a` (bit-cùng-phần-tử, loss EXACT vẫn giữ nếu rơi về fallback).
 - `gpt2_forward_saved`: `saves` mở rộng **3 + 5·NLayers** = `[logits, xf, xf_in, xins[N], rs[N], a_ln[N], m_ln[N], a_gelu[N]]` (slot cuối = gelu output mỗi layer).
 - `gpt2_block_bwd`: nhận thêm `save_inner` + `save_a_gelu` (cả 2 optional). `gpt2_backward`: `len(saves) >= 3 + 5·NLayers` → truyền `saves[3 + 4·NLayers + li]` làm `save_a_gelu` (`save_inner = None`); `3 + 4·NLayers` → đường cũ.
@@ -4870,7 +4870,7 @@ Trạng thái TRIZ D1-ish: hai thủ phủ interpreted trong hot path đã nativ
 1) **residual add loops** (`r = x + a`, `out = r + m`, block_bwd `drl2/dl1`):
    dùng builtin `simd_add(a, b, o)` (vectorized native, HopAddL<T> wrapper)
    — bỏ các vòng interpreted `n*h` trong `gpt2_block*`/`gpt2_block_bwd` của
-   cả 2 copy (`tv/tests`, `tv/training`). elementwise add, kết quả bit-identic.
+   cả 2 copy (`src/tests`, `src/training`). elementwise add, kết quả bit-identic.
 2) **bias broadcast add trong `gpt2_linear`** (simd==1 path): calls 48/step;
    vong interpreted bị thay bằng native `BiasAddRows` mới
    (`tkv_bwd_ops.c`, AVX2, /fp:precise, bit-exact elementwise, cùng thứ tự c).
@@ -4883,8 +4883,8 @@ Pitfall / bài học (đồng nghĩa với attention_fwd_fused trước đó):
 - IL assembly syntax: `ldc.i4` có suffix `.0` nhưng `ldc.i8` không có
   (`ldc.i8 0` đúng, `ldc.i8.0` sai) -> ilasm error ở line 4308 (BiasAddRowsM);
   fixed + vong.exe IL_IDENTICAL rebuild SUCCESS.
-- Module resolution: `simd_bench_124m_seq.tkv` resolve `tv.training.gpt2_ref124`
-  sang `tv/tests/tv.training.gpt2_ref124.tkv` (cùng thư mục) — LUÔN sửa cả 2 copies.
+- Module resolution: `simd_bench_124m_seq.tkv` resolve `src.training.gpt2_ref124`
+  sang `src/tests/src.training.gpt2_ref124.tkv` (cùng thư mục) — LUÔN sửa cả 2 copies.
 Verification (máy này):
 - ILL: BiasAddRowsM call có mặt trong out/bseq_gp.il (1 call site shared by
   toàn bộ `gpt2_linear`, 48 lần gọi/bước runtime).
@@ -4941,9 +4941,9 @@ Compiler (Release 1d1df0d): builtin moi `attention_fwd_fused(qkv, ctxo, n, h, hd
 Production .tkv wiring (ca 2 copies, production va tests module search deu bat buoc):
 `_attn_f_one` goi `attention_fwd_fused(ql, cel, n, h, hd, head, inv)`, rc==0 continue,
 ELIF fallback duong cu NGUYEN VAN (gQ/gK/gV extraction + smm_dot + softmax_causal_fwd + smm_fwd).
-Module resolution quan trong: bseq_gp compile tu `tv/tests/simd_bench_124m_seq.tkv`, nen import
-`tv.training.gpt2_ref124` resolve vao `tv/tests/tv.training.gpt2_ref124.tkv` (cung thu muc),
-KHONG phai `tv/training/...` - 2 copies deu phai dong bo (QUAN TRONG).
+Module resolution quan trong: bseq_gp compile tu `src/tests/simd_bench_124m_seq.tkv`, nen import
+`src.training.gpt2_ref124` resolve vao `src/tests/src.training.gpt2_ref124.tkv` (cung thu muc),
+KHONG phai `src/training/...` - 2 copies deu phai dong bo (QUAN TRONG).
 Verification (may nay):
 - module intercept xac nhan: 144 call sites rc=0 (12 layer x 12 head) sau khi sua module copies.
 - loss mode0: seq8/256/1024 EXACT `10.572291 / 10.756927 / 10.760399`
@@ -5098,7 +5098,7 @@ mode 1 `13.442915`; gate 9/10 (chi gap_tests pre-existing); trainer 15/15; self-
 mode 2 seq1024 mode=2 (best-of-4): bwd ~7500-7550 ms, opt ~906-922 (flat do may ram-bound).
 bench PAR12 best ~111-115 ms/layer (baseline ~142 ms) -> ~27 ms/layer * 12 tang.
 ## §0.87 attention_bwd - probe phan ra vung, khac voi HANDOFF §0.84
-Probe `tv/tests/_ab1024.tkv` (cong khai, khong chuyen private function) da
+Probe `src/tests/_ab1024.tkv` (cong khai, khong chuyen private function) da
 compile duoc va cho so do thu tu:
 seq1024, 1 tang (`li = NLayers-1 = 11`), simd=1, no TKV_GEMM_THREADS:
   qkv_fwd    (`gpt2_linear`)                       ~16 ms
@@ -5113,7 +5113,7 @@ seq1024, 1 tang (`li = NLayers-1 = 11`), simd=1, no TKV_GEMM_THREADS:
 Chay: _seq_cfg.txt -> 1024
 0
 1; tkvc-tv.exe COMPILE: tkvc-tv.exe
-`tv/tests/_ab1024.tkv out/ab2_new.exe main`; copy runtimeconfig + .exe ->
+`src/tests/_ab1024.tkv out/ab2_new.exe main`; copy runtimeconfig + .exe ->
 .dll; `dotnet out/ab2_new.dll`. KHONG can TKV_GEMM_THREADS.
 BEST _seq_cfg.txt luc commit la `8
 0
@@ -5173,7 +5173,7 @@ khong con C4013.
 Edge case sach: n = 64/96/128/192/256/320/512/1024 (ke ca n le).
 
 ### 3. PHAT HIEN QUAN TRONG: production KHONG di flash
-Do `tv/tests/_glue.tkv` (attn_bwd NATIVE 12 iters, seq1024):
+Do `src/tests/_glue.tkv` (attn_bwd NATIVE 12 iters, seq1024):
 | cau hinh | ms/12 iters | ms/layer |
 |---|---|---|
 | flash ON (Phase 2b) | 1672 | **139** |
@@ -5299,11 +5299,11 @@ hoac bo sung ngoai le .gitignore. Chua lam vi can xac nhan build.ps1 doc tu dau.
 - Wire `attention_bwd_merge_multi` vao `gpt2_attention_bwd` (fast path `n >= 128`,
   soft-fail `rc != 0` -> duong cu nguyen van).
 - Sua 2 bug chan:
-  1. `tv/training/...` goi `merge_hb_head` - ham KHONG TON TAI. Ban nay khong dich duoc.
+  1. `src/training/...` goi `merge_hb_head` - ham KHONG TON TAI. Ban nay khong dich duoc.
      Thay lai bang vong inline.
-  2. **Bay thu muc shadow:** compiler resolve `import tv.training.gpt2_ref124` theo
-     thu muc cua file dang dich. `tv/tests/simd_bench_124m_seq.tkv` nap
-     `tv/tests/tv.training.gpt2_ref124.tkv`, KHONG phai `tv/training/...`. Sua ban
+  2. **Bay thu muc shadow:** compiler resolve `import src.training.gpt2_ref124` theo
+     thu muc cua file dang dich. `src/tests/simd_bench_124m_seq.tkv` nap
+     `src/tests/src.training.gpt2_ref124.tkv`, KHONG phai `src/training/...`. Sua ban
      training roi build bench = build ban cu, im lang. Da dong bo hai ban.
 - Them `tools/_rungate.sh`: WSL khong co `dotnet` -> 8/10 suite bao FAIL gia
   (fallback .NET 10 khong chay). Script cai shim + xu ly CRLF cua `gate_f32.sh`.
@@ -5337,7 +5337,7 @@ kernel. Ung vien: MLP bwd, LN fwd (Phase 5), va phan linear trong attention bwd.
 ## §0.131 Profile lai toan bo bwd (2026-11-10) — so cu bi thoi phong, attention khong phai nut that
 
 **Chua commit code nao.** Day la do lai + dinh chinh. Probe moi:
-`tv/tests/_attn_split.tkv`, `tv/tests/_block_split.tkv`, `tv/tests/_bwd_outer.tkv`.
+`src/tests/_attn_split.tkv`, `src/tests/_block_split.tkv`, `src/tests/_bwd_outer.tkv`.
 
 ### 1. So cu trong §0.130 SAI vi thieu pool
 
@@ -5419,7 +5419,7 @@ embed (522 ms), (c) `opt.step` (891 ms). Ba cho nay ~2400 ms — du de dong gap
 ## §0.132 Pool hoa scratch trong gpt2_mlp_bwd — 5312 -> 4968 ms/step (-6.5%)
 
 Theo §0.131 muc 5 uu tien (a): profile `gpt2_mlp_bwd` ben trong.
-Probe moi: `tv/tests/_mlp_split.tkv`, `tv/tests/_mlp_pool.tkv`.
+Probe moi: `src/tests/_mlp_split.tkv`, `src/tests/_mlp_pool.tkv`.
 
 ### 1. So 82 ms/layer trong §0.131 cung bi thoi phong
 
@@ -5464,7 +5464,7 @@ A/B do `_mlp_pool.tkv` (cung phep tinh, chi khac cho cap phat):
 - `gpt2_mlp_bwd`: them tham so `abuf`; `dxs2 = _ab_pool_k(abuf, 8, n, ih)`,
   `dxs1 = _ab_pool(abuf, 9, n, h)`. Thieu pool / sai kich thuoc -> `t_zeros` nhu cu.
 - `gpt2_block_bwd`: truyen `abuf` xuong `gpt2_mlp_bwd`
-- Sua CA HAI ban `tv/training/` va `tv/tests/` (bay shadow §0.130)
+- Sua CA HAI ban `src/training/` va `src/tests/` (bay shadow §0.130)
 
 **Vi sao BIT-EXACT:** `onednn_linear_bwd_off` ghi DE toan bo dxs2/dxs1, khong
 cong don. Khong doc gia tri cu -> khong can zero lai -> cung ket qua tung bit.
@@ -5611,7 +5611,7 @@ Hai dieu mau thuan:
 => **~83 ms/layer khong nam trong kernel.** Do la chi phi khac trong
 `gpt2_attention_bwd` khi di duong native. Day moi la thu can tim.
 
-Comment trong `tv.training.gpt2_ref124.tkv` L1498-1504 noi work-queue trong C
+Comment trong `src.training.gpt2_ref124.tkv` L1498-1504 noi work-queue trong C
 dat **5.5x = 33 ms/layer** (so 198 ms tuan tu). Con so do KHONG khop voi 119.1
 do duoc. Can xac dinh: comment sai, hay co regression, hay hai duong do khac nhau.
 
@@ -5639,7 +5639,7 @@ ra DLL khac voi DLL dang chay. Phai dong bo source TRUOC.
 
 ### 3. Duong production dang di (da verify)
 
-`tv.training.gpt2_ref124.tkv` L1506-1512:
+`src.training.gpt2_ref124.tkv` L1506-1512:
 
 ```
 _amm_rc = -1
@@ -5706,7 +5706,7 @@ ms/buoc**. Do la mieng lon nhat con lai trong 1270 ms gap (hien gap 1.22x,
   `gpt2_full_tests` 33/33 phai PASS.
 - `gap_tests` exit=82 la loi co san (`System.InvalidProgramException` trong
   `ConstantFoldingPass.run`), KHONG lien quan, dung sua o day.
-- Sua CA HAI ban `tv/training/` va `tv/tests/` (bay shadow §0.130).
+- Sua CA HAI ban `src/training/` va `src/tests/` (bay shadow §0.130).
 - Do bang chinh bench (`simd_bench_124m_seq.tkv` mode 2), khong chi probe roi
   rac — bai hoc tu §0.133.
 
@@ -5862,7 +5862,7 @@ kiến trúc, không phải tối ưu cục bộ.
 ## §0.136 KẾT QUẢ §0.135 §6 — điều tra opt.step: 437 ms `grad_norm` KHÔNG nằm trên đường chạy, và `F32GradNorm` native bị bỏ không
 
 **Ngày:** 2026-11-10. Probe mới: `tools/simd_native/probe_gradnorm.c` +
-`build_probe_gradnorm.ps1`, `tv/tests/_opt_clip.tkv`.
+`build_probe_gradnorm.ps1`, `src/tests/_opt_clip.tkv`.
 
 ### 0. Kết luận trước
 
@@ -6022,7 +6022,7 @@ cho con số bench.
 
 Giá trị thật: training có bật clip → 390 ms/step → 390 giây/1000 step.
 
-Đừng verify bằng bench. Verify bằng `tv/tests/_gn_final.tkv` (đã có).
+Đừng verify bằng bench. Verify bằng `src/tests/_gn_final.tkv` (đã có).
 
 ### 4. Rủi ro đáng lo nhất
 
@@ -6085,7 +6085,7 @@ Test chặn: `tests/zeros_list_scale_test.tkv`, 29 assert, n = 0/1/7/1000/385973
 ### 2. CẢNH BÁO PHƯƠNG PHÁP — con số "0.0 ms" là SAI
 
 Sau khi sửa, `_zeros_scale.tkv` báo `zeros_list(38597376)` = **0.0 ms** cho 147 MB.
-Không tin được. Viết `tv/tests/_zeros_verify.tkv` để kiểm:
+Không tin được. Viết `src/tests/_zeros_verify.tkv` để kiểm:
 
 | bước | ms |
 |---|---:|
@@ -6163,10 +6163,10 @@ ms-tuyệt-đối ở seq1024 sẽ **không** kéo hai seq nhỏ xuống.
   33/33. Con số "84/84" trong đề bài chưa được xác nhận lại đầy đủ. Phải chạy
   `tools/testkit_gate.ps1` trước khi tin.
 - Chưa đo lại phase split (mode 2) sau khi sửa — `BPHASE` bị dừng giữa lúc chạy.
-- Chưa commit gì. Working tree: `M benchmark/BENCHMARKS.md`, `M tv/tests/tv.training.ops.tkv`,
-  `M tv/tests/tv.training.trainer.tkv`, `?? docs/COMPILER_TEAM_REQUEST13.md` +
+- Chưa commit gì. Working tree: `M benchmark/BENCHMARKS.md`, `M src/tests/src.training.ops.tkv`,
+  `M src/tests/src.training.trainer.tkv`, `?? docs/COMPILER_TEAM_REQUEST13.md` +
   các probe `_zeros_*.tkv`, `_zeros_iso.tkv`, `_zeros_verify.tkv`.
-- `tv/tests/_seq_cfg.txt` đang để `1024 / 2 / 1 / 1` (mode 2) — **phải trả về
+- `src/tests/_seq_cfg.txt` đang để `1024 / 2 / 1 / 1` (mode 2) — **phải trả về
   `1024 / 1 / 1 / 1`** trước khi chạy bench khác.
 
 ### 6. Việc tiếp theo, theo thứ tự
@@ -6358,12 +6358,12 @@ trong bất kỳ phiên nào.
 
 ### 5. Cảnh báo công cụ (quan trọng, đọc trước khi instrument lần sau)
 
-- Chèn `now_ms()` vào `tv/tests/tv.training.gpt2_ref124.tkv` **làm compiler sinh IL
+- Chèn `now_ms()` vào `src/tests/src.training.gpt2_ref124.tkv` **làm compiler sinh IL
   hỏng không ổn định**: cùng một bản sửa, build lần 1 chạy được, build lần 2 ném
   `ArgumentException: Field '_items' ... not a field on the target object which is of
   type 'Tensor'` tại `TkvSimd.TorchMmTM`. Đây là bug slot-merge đã biết (biến cùng
   tên/cùng hàm bị gộp slot).
-- **Luôn backup trước khi instrument:** `Copy-Item ...tv.training.gpt2_ref124.tkv
+- **Luôn backup trước khi instrument:** `Copy-Item ...src.training.gpt2_ref124.tkv
   ..._ref124_backup.tkv`, xong thì copy ngược lại và verify
   `Select-String -Pattern "\[BW\]|\[BLK\]"` phải ra 0.
 - Chèn timing phải kiểm tra **vị trí so với khối `if`/`for`**: lần đầu chèn `_tb3`
@@ -6385,7 +6385,7 @@ hay dang roi ve `smm_*`?
 ### Duong di (da truy den tan cung)
 
 ```
-gpt2_mlp_bwd (L1897, tv.training.gpt2_ref124.tkv)
+gpt2_mlp_bwd (L1897, src.training.gpt2_ref124.tkv)
   -> onednn_linear_bwd_off(...)                  [compiler builtin]
   -> TkvSimd::OnednnLinearBwdOffM (IL L4079)     [managed wrapper]
        - reflection: List<float>._items -> float[] -> pin -> conv.i
@@ -6466,7 +6466,7 @@ Con lai hai huong that:
 
 ## §0.143 KẾT QUẢ §0.142 HƯỚNG 2 — `attention_bwd`: đường native CHẬM HƠN ATen 1.21–1.35x, work order §0.135 §6 KHÔNG đáng làm
 
-**Ngày:** 2026-11-10. Probe: `tv/tests/_attn_ab.tkv`, `_attn_path.tkv`, `_attn_scale.tkv`,
+**Ngày:** 2026-11-10. Probe: `src/tests/_attn_ab.tkv`, `_attn_path.tkv`, `_attn_scale.tkv`,
 `_attn_pieces.tkv`, `_attn_parity.tkv`, `_attn_ab3.tkv` (exe `out/attnab.exe`, `attnpath`,
 `attnsc`, `attnpcs`, `attnpar`, `attnab3`).
 
@@ -6593,13 +6593,13 @@ Yeu cau: benchmark lai voi PyTorch, lay ket qua moi.
 
 ### 2. Viec phai lam truoc khi do: shadow dir
 
-Bench `tv/tests/simd_bench_124m_seq.tkv` import `tv.training.trainer` va
-`tv.training.ops`. Compiler resolve import **theo thu muc cua file nguon**
-(`tv/tests/`), nen no doc `tv/tests/tv.training.*.tkv` — KHONG phai
-`tv/training/`. Hai cap lech:
+Bench `src/tests/simd_bench_124m_seq.tkv` import `src.training.trainer` va
+`src.training.ops`. Compiler resolve import **theo thu muc cua file nguon**
+(`src/tests/`), nen no doc `src/tests/src.training.*.tkv` — KHONG phai
+`src/training/`. Hai cap lech:
 
-- `tv.training.trainer.tkv`: `tv/training/` di truoc (`fee82b1`), `tv/tests/` cu
-- `tv.training.ops.tkv`: `tv/training/` di truoc (`04f8e6f`), `tv/tests/` cu
+- `src.training.trainer.tkv`: `src/training/` di truoc (`fee82b1`), `src/tests/` cu
+- `src.training.ops.tkv`: `src/training/` di truoc (`04f8e6f`), `src/tests/` cu
 
 Da sync ca hai tu canonical sang shadow, verify 13/13 cap KHOP truoc khi do.
 
@@ -6622,7 +6622,7 @@ Nguyen nhan: `fee82b1` dat
         gn = self.grad_norm()
 
 voi gia dinh `clip == 1.0` nghia la **tat** clip. Sai. `clip` la **MAX_NORM**.
-Fixture PyTorch `tv/tests/fixtures/train_cases.txt` ghi `clip=1`, va case
+Fixture PyTorch `src/tests/fixtures/train_cases.txt` ghi `clip=1`, va case
 `clip: grad lon bi scale (norm=8.185352)` chung minh clip=1.0 **van phai cat**.
 Voi guard do, `coef` luon 1.0 -> grad khong duoc scale.
 
@@ -6636,8 +6636,8 @@ native khi groups phu kin mang), KHONG phai o viec bo grad_norm. Goi
 ### 4. Sua
 
 Khoi phuc `gn = self.grad_norm()` vo dieu kien trong `AdamW.step()`, ca 4
-mirror (`tv/training/trainer.tkv`, `tv/training/tv.training.trainer.tkv`,
-`tv/tests/`, `tv/tools/`). Commit `6146d37`.
+mirror (`src/training/trainer.tkv`, `src/training/src.training.trainer.tkv`,
+`src/tests/`, `src/tools/`). Commit `6146d37`.
 
 ### 5. Ket qua do lai (cung may, cung phien)
 
@@ -6685,7 +6685,7 @@ Ca hai la work order, chua lam.
 **Ngày:** 2026-11-11. Probe: `tools/simd_native/probe_attn_save.cpp` (DLL),
 `probe_attn_save_run.c` (harness), `build_probe_attn_save.ps1`,
 `build_probe_attn_save_run.ps1`; exe `out/probe_attn_save_run.exe`;
-`.tkv` `tv/tests/_attn_fwdshare.tkv`, `_attn_wrap.tkv`, `_attn_ab4.tkv`.
+`.tkv` `src/tests/_attn_fwdshare.tkv`, `_attn_wrap.tkv`, `_attn_ab4.tkv`.
 
 ### 0. Kết luận trước
 
@@ -6861,7 +6861,7 @@ lớn không tốn thêm so với pin mảng nhỏ — GC chỉ ghi nhận handl
 
 ## §0.147 ĐO LẠI BLOCK BẰNG BEST-OF-N (sửa §0.141), VÀ `lmhead` PHA3 KHÔNG PHẢI TRANSPOSE-BOUND — `addmm_out` GỘP PHA3+PHA4 TIẾT KIỆM 103 ms
 
-Ngày 2026-11-11. Probe: `tv/tests/_blk_best.tkv` (block), `tools/simd_native/probe_lmhead_pha3.cpp`
+Ngày 2026-11-11. Probe: `src/tests/_blk_best.tkv` (block), `tools/simd_native/probe_lmhead_pha3.cpp`
 (lmhead). Không sửa code production.
 
 ### 1. Bảng phân bổ `bwd` của §0.141 SAI — và nó còn tự mâu thuẫn
@@ -6976,7 +6976,7 @@ Ngày 2026-11-11. Làm theo work order §0.147 §6 mục 1. **Có sửa code pro
 ### 1. Chỗ sửa thật ra không nằm ở `.tkv`
 
 §0.147 §3 nói "pha3 262.3 + pha4 36.5" như thể là code `.tkv`. Không phải. Production gọi
-`lmhead_bwd_fused_list` (`tv.training.gpt2_ref124.tkv` L2183), và **cả 4 pha nằm trong C**:
+`lmhead_bwd_fused_list` (`src.training.gpt2_ref124.tkv` L2183), và **cả 4 pha nằm trong C**:
 `lmhead_bwd_fused` ở `tkv_simd_native.c` L1690. Pha 3+4+5 là:
 
     run_rect_ta_shaped(dl, V, xf, E, tmp, E, V, E, T);   /* tmp = dlT @ xf, openblas */
@@ -7049,7 +7049,7 @@ Soft-fail, cùng pattern với mọi chỗ khác.
 
 ### 5. Numerics — lệch 5.3e-9, đúng dự đoán waiver
 
-Probe `tv/tests/_a148.tkv` (mới), gọi thẳng `lmhead_bwd_fused_list`, n=1024 h=768 V=50257,
+Probe `src/tests/_a148.tkv` (mới), gọi thẳng `lmhead_bwd_fused_list`, n=1024 h=768 V=50257,
 best-of-5, A/B bằng cách đổi `out/tkv_torch_fused.dll`:
 
 | | NEW (addmm_out) | OLD (openblas) |
@@ -7127,7 +7127,7 @@ với DLL CŨ** (`_bak_simd_20261110.dll` + `_bak_torch_20261109.dll`): vẫn
 - `D:\TokenVector\Release\tools\simd_native\tkv_simd_native.c` (+5 chỗ, pha3+4+5)
 - `D:\TokenVector\Release\runtime\tkv_torch_fused.dll` (119808 B), `tkv_simd_native.dll` (388608 B)
 - Backup: `D:\TokenVector\Release\tools\simd_native\_bak_20261111_addmm\` (5 file)
-- Probe mới: `tv/tests/_a148.tkv`
+- Probe mới: `src/tests/_a148.tkv`
 - Log: `out/bseq_a148_20261111.log`, `out/ab_a148_20261111.log`, `out/ab3_a148_20261111.log`,
   `out/ab6_a148_20261111.log`
 - `out/` DLL cũ backup: `_bak_simd_20261110.dll`, `_bak_torch_20261109.dll`
@@ -7136,8 +7136,8 @@ với DLL CŨ** (`_bak_simd_20261110.dll` + `_bak_torch_20261109.dll`): vẫn
 
 ## §0.149 BỎ GEMM `qkv` TRÙNG Ở NHÁNH ATEN — −125 ms/step; VÀ MỐC "1.03x" KHÔNG TÁI LẬP ĐƯỢC
 
-**Ngày:** 2026-11-11. Sửa: `tv/training/tv.training.gpt2_ref124.tkv` và
-`tv/tests/tv.training.gpt2_ref124.tkv` (2 bản, cùng 2497 dòng, patch y hệt).
+**Ngày:** 2026-11-11. Sửa: `src/training/src.training.gpt2_ref124.tkv` và
+`src/tests/src.training.gpt2_ref124.tkv` (2 bản, cùng 2497 dòng, patch y hệt).
 Bench: `out/bseq_q149_n10.dll` (base = `out/bseq_a148_n10.dll`). Log:
 `out/ab_q149_20261111.log`, `out/ab_q149b_20261111.log`, `out/ab_q149c_20261111.log`.
 
@@ -7199,7 +7199,7 @@ Bài học: bench A/B xanh **không** chứng minh đúng. Phải chạy `gpt2_f
 
 Cũng ghi lại: lần chạy gate đầu tiên báo `gpt2_full_tests : FAIL(rc=-1073741819)`
 (access violation) nhưng đó là **DLL cũ** — `run_gates_n10.ps1` build lại từ
-`tv/tests/*.tkv`, còn tôi chạy tay `out/g_gpt2_full_tests_n10.dll` chưa rebuild.
+`src/tests/*.tkv`, còn tôi chạy tay `out/g_gpt2_full_tests_n10.dll` chưa rebuild.
 Sau khi build lại: `cases=33 fails=0`.
 
 ### 3. Đo — A/B xen kẽ, cùng phiên, 2 exe
@@ -7356,8 +7356,8 @@ tại chính chỗ X sống. Đã thêm vào quy trình.
 ## §0.151 HAI GATE ĐỎ ĐÃ XANH — bug compiler thật, không phải "pre-existing không đụng được"
 
 **Ngày:** 2026-11-11. Gate: **11/11 PASS** (lần đầu tiên trong chuỗi §0.1xx).
-Sửa: `tv/runtime/session.tkv` + 13 bản `tv/**/tv.runtime.session.tkv`,
-`tv/tests/pack_tests.tkv`, `out/run_gates_n10.ps1`.
+Sửa: `src/runtime/session.tkv` + 13 bản `src/**/src.runtime.session.tkv`,
+`src/tests/pack_tests.tkv`, `out/run_gates_n10.ps1`.
 
 ### 0. Kết luận trước, chi tiết sau
 
@@ -7369,7 +7369,7 @@ bug compiler cụ thể, tìm ra trong ~1 giờ và sửa được.** Nguyên nh
 > số (`i64`/`i32`/`f32`) → compiler KHÔNG báo lỗi, sinh IL sai, JIT ném
 > `InvalidProgramException`.**
 
-Repro tối giản (đã kiểm, `tv/tests/_bz_A_list_to_i64.tkv`):
+Repro tối giản (đã kiểm, `src/tests/_bz_A_list_to_i64.tkv`):
 ```
 def _f(n: 'i64') -> 'list[f32]':
     out = []
@@ -7429,15 +7429,15 @@ Cùng mẫu ở L144-145 (`_td.append(_shift([1,2,3]))`) — sửa tương tự.
 `append` với giá trị scalar hoặc record thì **không** lỗi (đã test: `int(x)`,
 `_mk_node(...)`, `StrAcc(1)` đều OK) — nên bug chỉ ở nhánh list.
 
-### 3. Bẫy lớn nhất: 14 bản sao `tv.runtime.session.tkv`
+### 3. Bẫy lớn nhất: 14 bản sao `src.runtime.session.tkv`
 
-`tv/runtime/session.tkv` **không phải** file `gap_tests` biên dịch. Có **14 bản**
-`tv.runtime.session.tkv` (một ở `tv/runtime/`, 12 ở các thư mục khác, cộng bản
-trong `tv/tests/`), nội dung giống nhau. Import resolve **theo vị trí file nguồn**,
-nên `tv/tests/gap_tests.tkv` đọc `tv/tests/tv.runtime.session.tkv`.
+`src/runtime/session.tkv` **không phải** file `gap_tests` biên dịch. Có **14 bản**
+`src.runtime.session.tkv` (một ở `src/runtime/`, 12 ở các thư mục khác, cộng bản
+trong `src/tests/`), nội dung giống nhau. Import resolve **theo vị trí file nguồn**,
+nên `src/tests/gap_tests.tkv` đọc `src/tests/src.runtime.session.tkv`.
 
-Tôi đã sửa `tv/runtime/session.tkv` ba lần liên tiếp và cả ba lần JIT vẫn báo
-`.run(` — vì nó không đọc file đó. Chỉ khi sửa bản trong `tv/tests/` thì mới đổi.
+Tôi đã sửa `src/runtime/session.tkv` ba lần liên tiếp và cả ba lần JIT vẫn báo
+`.run(` — vì nó không đọc file đó. Chỉ khi sửa bản trong `src/tests/` thì mới đổi.
 **Đã sửa cả 14 bản** để khỏi lệch.
 
 Bài học: trước khi kết luận "sửa không có tác dụng", phải xác định file nào thật sự
@@ -7483,7 +7483,7 @@ A/B 4 cặp xen kẽ, `out/ab_q151_20261111.log`:
   1.21–1.35x (§0.143 đo, chưa tìm được nguyên nhân).
 - Bug compiler nên báo cho nhóm compiler: (a) list literal vào tham số kiểu số,
   (b) `append(<hàm trả về list>)`. Cả hai đều **im lặng lúc build**, chỉ chết ở JIT.
-- 14 bản `tv.runtime.session.tkv` là nợ cấu trúc: sửa một chỗ phải sửa 14 nơi.
+- 14 bản `src.runtime.session.tkv` là nợ cấu trúc: sửa một chỗ phải sửa 14 nơi.
 
 
 ### 8. Đính chính §0.151 — commit `b6d3016` mang theo một lỗi của chính tôi
@@ -7493,9 +7493,9 @@ trong repo có code hỏng do tôi tạo ra.
 
 Trong lúc bisect bug `InvalidProgramException`, tôi đổi `def run` → `def run_x`
 ở `IGraphPass` và `ConstantFoldingPass` để kiểm giả thuyết trùng tên method.
-Bước khôi phục sau đó chỉ trả lại bản `tv/tests/tv.runtime.session.tkv` — **bỏ sót
-2 bản trong `tv/runtime/`**. Commit `b6d3016` vì thế chứa `tv/runtime/session.tkv`
-và `tv/runtime/tv.runtime.session.tkv` với method tên `run_x`, không còn `run`.
+Bước khôi phục sau đó chỉ trả lại bản `src/tests/src.runtime.session.tkv` — **bỏ sót
+2 bản trong `src/runtime/`**. Commit `b6d3016` vì thế chứa `src/runtime/session.tkv`
+và `src/runtime/src.runtime.session.tkv` với method tên `run_x`, không còn `run`.
 
 Gate vẫn 11/11 PASS vì không ai import từ hai file đó (import resolve theo vị trí
 file — chính cái bẫy ở §3). Nhưng đó đúng là loại nợ §0.150 vừa trả xong: code
@@ -7506,7 +7506,7 @@ hỏng nằm trong repo, che sau một gate xanh.
 - chuẩn hóa line ending: script Python của tôi sinh 2 dòng LF-only trong 2 file
   đó, sửa về CRLF cho khớp 11 bản còn lại
 
-Kiểm chứng: **13/13 bản `tv.runtime.session.tkv` cùng MD5**, 0 `run_x` còn lại,
+Kiểm chứng: **13/13 bản `src.runtime.session.tkv` cùng MD5**, 0 `run_x` còn lại,
 gate chạy lại **11/11 PASS**.
 
 Bài học ghi lại: bisect bằng cách sửa file thật rồi khôi phục là cách nhanh nhưng
@@ -7685,7 +7685,7 @@ thua +126: forward là compute-bound (BLAS thắng), còn `opt` là memory-bound
   (7.4 GB WS ↔ +249 ms). Muốn chắc thì chạy cùng phép đo `opt.step()` trong một
   tiến trình giữ thêm ~6 GB rác để đẩy WS lên 7.4 GB — nếu `opt.step()` nhảy lên
   ~780 thì H4 được xác nhận.
-- `tv/tests/_seq_cfg.txt` đã trả về `1024/1/1/1`.
+- `src/tests/_seq_cfg.txt` đã trả về `1024/1/1/1`.
 ---
 
 ## §0.153 TÌM RA `opt` 781 ms = ĐƯỜNG CLIP — và năm lần tôi đo sai
@@ -7765,7 +7765,7 @@ cho seq8/seq256 vì `opt` cố định 781 ms ở cả ba seq.
 - `copyback` 125 ms vẫn còn: `f32_copy_from_buf` đo 203 ms, ngang vòng `.tkv`
   203 ms, nên đổi builtin không thắng. Muốn cắt phải bỏ hẳn vòng copy và dùng
   `sync_p()` lazy — việc riêng, sau #14.
-- `tv/tests/_seq_cfg.txt` = `1024/1/1/1`.
+- `src/tests/_seq_cfg.txt` = `1024/1/1/1`.
 
 ### 5. Request #14 — XONG (2026-11-11): `opt` 781 → 438-469 ms, loss EXACT
 
@@ -7773,8 +7773,8 @@ cho seq8/seq256 vì `opt` cố định 781 ms ở cả ba seq.
 (`adamw_step_glm` 13 tham số, export native mới `AdamwStepF32C`, DLL hash
 `1E49BCE2…` 389,120 B; `tkvc-tv.exe` `71270415…`). Inference commit `ae2dc7a`.
 
-**Wiring:** cả 4 bản `trainer.tkv` (`tv/training/` canonical + `tv/training/`,
-`tv/tests/`, `tv/tools/` mirror) đổi khối clip 3 bước thành **một** call
+**Wiring:** cả 4 bản `trainer.tkv` (`src/training/` canonical + `src/training/`,
+`src/tests/`, `src/tools/` mirror) đổi khối clip 3 bước thành **một** call
 `adamw_step_glm(ppl,pml,pvl,gl,self.n,step_size,b1,b2,eps,wde,bc1,bc2s,coef)`;
 bỏ `r1`/`rzp`/`rax`/`gsrc` và cả `if coef != 1.0`. `pt`/`pone` **vẫn cấp phát**
 (các probe `_cj7/_cj8/_cy5/_det/_field_read/_opt_inline/_opt_split` đọc
@@ -7831,7 +7831,7 @@ Loss EXACT cả 3 seq ở mọi run. Mode 1 seq1024 dao động mạnh (4016/407
 - **Archive:** 10 kế hoạch/spec đã xong chuyển vào `(archive cũ đã xoá) ` (+ `README.md (da xoa)` giải thích); tham chiếu trong 13 file được cập nhật đường dẫn (`(archive cũ đã xoá) <name>`).
 - **Viết lại docs:** README(-VI), `benchmark/BENCHMARKS.md` §1–3 (recipe mới, pointer §9.22), `benchmark/BENCHMARKS_VI.md` (tóm tắt VI), `docs/SIMD_NOTES.md` (trạng thái hiện tại), `RELEASE_NOTES(-VI)` (2026-11-11 status + v1.0.0 historical), `TEST_REPORT(-VI)` (gate hiện tại + đường compiler đúng), `USER_GUIDE(-VI)` (quickstart mới; các claim stub verified còn đúng — giữ), `COMPETITOR_COMPARISON(-VI)` (các claim lỗi thời: training GPT-2 124M 0.989×, native DLL P/Invoke, CPU row), `PLAN_BEAT_PYTORCH.md` (banner WIN CONDITION ĐÃ ĐẠT + sửa mojibake §6), REQUEST11/12 (banner trạng thái), REQUEST13/14 (banner delivered), ROADMAP_TRAIN / TODO_M9 / COMPILER-NOTES-2026-10-16 (banner `TRẠNG THÁI 2026-11-11` ở đầu; giữ nội dung lịch sử).
 - **Giữ nguyên:** `_flash_work/`, `_fw2/`, `_fw3/` (gitignored, giữ theo yêu cầu), `release/`, `out/`, `fixtures-124m/`, BENCHMARKS §4+, `TOKENVECTOR_SYNTAX_SPEC*`, HANDOFF (append-only).
-- **12 probe `tv/tests/_*.tkv`** (bằng chứng request #14): được commit theo yêu cầu.
+- **12 probe `src/tests/_*.tkv`** (bằng chứng request #14): được commit theo yêu cầu.
 
 ### 3. Ghi chú phương pháp
 
@@ -7843,9 +7843,9 @@ Loss EXACT cả 3 seq ở mọi run. Mode 1 seq1024 dao động mạnh (4016/407
 
 **Ngày:** 2026-11-11. Sau khi bench §9.22 xong, dọn nốt phần "bằng chứng đo" còn lại:
 
-xóa **291 file** probe/scratch — toàn bộ `tv/tests/simd_probe_*`, `tv/tests/_*.tkv`
+xóa **291 file** probe/scratch — toàn bộ `src/tests/simd_probe_*`, `src/tests/_*.tkv`
 (kể cả `_clip_m1..m5`, `_clip_real`, `_opt_*`, `_zeros_*`, P6/P14 family),
-`tv/tests/_p6v/`, `tv/training/_probe_fla.tkv`, `_probe_il.tkv`,
+`src/tests/_p6v/`, `src/training/_probe_fla.tkv`, `_probe_il.tkv`,
 `simd_probe_{aa,ae,af,b,c,n,w}.tkv` ở root, và `tools/simd_native/*.{obj,exp,lib}`
 (build artifacts bị commit nhầm từ trước).
 
@@ -7864,7 +7864,7 @@ xóa 4 nhóm, tất cả đều nằm trong git history:
 | Nhóm | Số file | Lý do |
 |---|---|---|
 | `TODO_M9.md` | 1 | Mốc M9 đã xong; nội dung lỗi thời (không phải gate nào trỏ tới) |
-| `stdlib/` | 33 | Mirror của các module trong `tv/` (identical); `tv/inference.tkv` chỉ có ở đây nhưng stdlib-only và không ai import; `stdlib/tv/inference/tv.runtime.session.tkv` **stale, thiếu fix §0.151**, không có gì trong repo reference |
+| `stdlib/` | 33 | Mirror của các module trong `src/` (identical); `src/inference.tkv` chỉ có ở đây nhưng stdlib-only và không ai import; `stdlib/src/inference/src.runtime.session.tkv` **stale, thiếu fix §0.151**, không có gì trong repo reference |
 | `tools/simd_native/` | 36 | Toàn bộ là probe/scratch C+ps1 của các thí nghiệm M1 OpenBLAS / AVX-512 / CPUID / flash-attn; production dùng `tkv_simd_native.dll` từ repo compiler D:\TokenVector; `tools/simd_native/*.{obj,exp,lib}` đã xóa ở §0.155 |
 | `_gen_bench.py` | 1 | Orphan, không nơi nào reference |
 
@@ -7872,7 +7872,7 @@ xóa 4 nhóm, tất cả đều nằm trong git history:
 `tools/*.py` diagnostics, README(-VI) (đã bỏ mục stdlib + TODO_M9), BENCHMARKS §5.1b
 chú thích các probe đã xóa (số đo lịch sử giữ nguyên).
 
-Không có thay đổi nào trong `tv/` — gate 135/135 (§9.21) vẫn nguyên giá trị.
+Không có thay đổi nào trong `src/` — gate 135/135 (§9.21) vẫn nguyên giá trị.
 
 ## §0.157 ĐỔI TÊN `out/` THÀNH `benchmark/` + VIẾT HƯỚNG DẪN BENCHMARK (2026-11-11)
 
@@ -7940,7 +7940,7 @@ Root hiện còn: README(-VI), RELEASE_NOTES(-VI), USER_GUIDE(-VI), LICENSE, `.g
 **Ngày:** 2026-11-11. Đăng ký phát hành NuGet + cập nhật logo mới (`D:\TokenVector\Release\assets\`, 2026-10-18).
 
 - **Logo mới**: `assets/icon.png` (128×128, NuGet icon) + `assets/tokenvector-logo.png` (512×512, README) — cả hai copy từ assets repo compiler (cùng bộ logo với package TokenVector). README(-VI) tham chiếu `assets/tokenvector-logo.png` (trước đây trỏ tới file .svg đã bị xóa).
-- **Package**: `packaging/TokenVector.Inference.nuspec` (id `TokenVector.Inference`, version **1.0.1**, source-only: `src/tv/`, `src/tools/`, `src/docs/`, + README/RELEASE_NOTES/USER_GUIDE/icon/release-notes; loại `tv/tests/fixtures-124m/` và `(archive cũ đã xoá) `). `packaging/pack.ps1` tải `nuget.exe` và build package, in sẵn lệnh push.
+- **Package**: `packaging/TokenVector.Inference.nuspec` (id `TokenVector.Inference`, version **1.0.1**, source-only: `src/src/`, `src/tools/`, `src/docs/`, + README/RELEASE_NOTES/USER_GUIDE/icon/release-notes; loại `src/tests/fixtures-124m/` và `(archive cũ đã xoá) `). `packaging/pack.ps1` tải `nuget.exe` và build package, in sẵn lệnh push.
 - **Build thử**: `TokenVector.Inference.1.0.1.nupkg` tạo thành công (3.24 MB, 531 entries, fixtures/archive đã loại). NU5110/NU5111 chỉ là cảnh báo vô hại (.ps1 trong `src/tools/` không phải install script).
 - **Release notes**: `RELEASE_NOTES.md`/`RELEASE_NOTES_VI.md` đổi thành mục **v1.0.1 — 2026-11-11** (source package, logo mới, nội dung 2026-11-11); v1.0.0 (2026-09-28) giữ làm historical.
 - **`.gitignore`**: `/packaging/*.nupkg` (artifact tái tạo được).
@@ -7951,7 +7951,7 @@ Root hiện còn: README(-VI), RELEASE_NOTES(-VI), USER_GUIDE(-VI), LICENSE, `.g
 **Ngày:** 2026-11-11. Nâng package từ source-only lên package kép theo lựa chọn của user:
 
 **Managed assembly** `TokenVector.Inference.dll` (net10.0) build từ chính nguồn `.tkv`:
-- Root `tv/tests/_lib_root.tkv` import các module engine chính (runtime/optimization/quantization/numerics/onnx/text/vision/server/training/format/data) — compile ra `TokenVector.Inference.il` (5.38 MB) rồi `ilasm /DLL` thành `TokenVector.Inference.dll`.
+- Root `src/tests/_lib_root.tkv` import các module engine chính (runtime/optimization/quantization/numerics/onnx/text/vision/server/training/format/data) — compile ra `TokenVector.Inference.il` (5.38 MB) rồi `ilasm /DLL` thành `TokenVector.Inference.dll`.
 - IL được patch `.assembly TKVApp {}` → `.assembly TokenVector.Inference { .ver 1:0:1:0 }` và `.module TKVApp.exe` → `.module TokenVector.Inference.dll` để assembly có tên/version chuẩn.
 - **124+ public types** (`ExecutionGraph`, `InferenceSession`, `AdamW`, `Sampler`, `Tensor`, `PagedKVPool`, `ConstantFoldingPass`…), load được qua reflection, `TokenVector.Inference v1.0.1.0`.
 - ILasm v4.0 cảnh báo `System.Runtime.Intrinsics`/`System.Numerics.Vectors` không tự detect được (net10.0) — vô hại: assembly vẫn load đúng (ghi nhận, không block).
@@ -7999,7 +7999,7 @@ Root hiện còn: README(-VI), RELEASE_NOTES(-VI), USER_GUIDE(-VI), LICENSE, `.g
 1. Cai .NET 10 runtime (`dotnet-install.sh`).
 2. `git clone` repo (public).
 3. `dotnet demo/trainer_tests.dll` — chay MLP 4→8→3, 400 buoc AdamW, 20 mau
-   fixture `tv/tests/fixtures/train_cases.txt`.
+   fixture `src/tests/fixtures/train_cases.txt`.
 
 **Ket qua (re-verify WSL Linux .NET 10):**
 ```

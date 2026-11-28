@@ -84,7 +84,7 @@ if ($SkipRegen) {
                 $tail = (($out1 + $out2) -split "`n" | Select-Object -Last 15) -join "`n"
                 $lines += ($FO + $tail + $FC)
             } else {
-                $cmp = (& $Python (Join-Path $root "tools\compare_fixtures.py") (Join-Path $root "tv\tests\fixtures") $tmp 2>&1 | Out-String)
+                $cmp = (& $Python (Join-Path $root "tools\compare_fixtures.py") (Join-Path $root "src\tests\fixtures") $tmp 2>&1 | Out-String)
                 $e3 = $LASTEXITCODE
                 $lines += ($FO + $cmp.Trim() + $FC)
                 Write-Host ($cmp -replace "\s+", " ").Trim()

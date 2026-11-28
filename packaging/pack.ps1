@@ -1,4 +1,4 @@
-# Script dong goi TokenVector.Inference thanh .nupkg.
+﻿# Script dong goi TokenVector.Inference thanh .nupkg.
 # Bao gom: (a) source (.tkv), (b) managed assembly TokenVector.Inference.dll
 # build tu source bang compiler tu-host (bundle dependency TokenVector 1.0.12).
 # Cach dung:
@@ -23,7 +23,7 @@ $dll = Join-Path $libDir "TokenVector.Inference.dll"
 $il = Join-Path $work "TokenVector.Inference.il"
 $nugetCli = Join-Path $env:TEMP "tkv_pack\nuget.exe"
 
-& $tkvc tv/tests/_lib_root.tkv $dll main 2>&1 | Out-Null
+& $tkvc src/tests/_lib_root.tkv $dll main 2>&1 | Out-Null
 if ($LASTEXITCODE -ne $null -and $LASTEXITCODE -ne 0) {
     Write-Host "[FAIL] tkvc build that bai." -ForegroundColor Red
     exit 1

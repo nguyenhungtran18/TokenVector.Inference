@@ -137,7 +137,7 @@ Mục tiêu: Yêu cầu compiler team cung cấp builtin/ABI f32 mới trong `tk
 
 Compiler đã giao `f32(x)` builtin (handoff `2026-10-26-f32-builtin-compiler-reply.md`).
 Repo này smoke 6/6 PASS, gate 135/135 + trainer 15/15 xanh, rồi **đo A/B thật**
-(trước khi wire — probe `tv/tests/_f32p.tkv`, best-of-3 × 4 lần chạy):
+(trước khi wire — probe `src/tests/_f32p.tkv`, best-of-3 × 4 lần chạy):
 
 | Case | So sánh | Speedup | BIT_MAXDIFF |
 |---|---|---|---|

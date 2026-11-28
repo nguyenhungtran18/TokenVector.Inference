@@ -22,9 +22,9 @@ enqueue-time-only.
 
 - Notebook: `demo/KAGGLE_ILGPT2_TRAIN_N_CLEAN_2026-11-26.ipynb` (xem `benchmark/README.md`).
 
-- Config: `tv/tests/_seq_cfg.txt`, four lines: `seq`, `mode`, `steps`, `fullstep_flag`.
+- Config: `src/tests/_seq_cfg.txt`, four lines: `seq`, `mode`, `steps`, `fullstep_flag`.
   Line 4 = `1` routes mode 2 to `_step124_gpu()` -> one `TkvFullStep124m` call.
-- Bench source: `tv/tests/simd_bench_124m_seq.tkv`.
+- Bench source: `src/tests/simd_bench_124m_seq.tkv`.
 - Native bridge: `Release/tools/simd_native/torch_fused.cpp` (`TkvFullStep124m`)
   and `tkv_simd_native.c` (P/Invoke forwarders).
 

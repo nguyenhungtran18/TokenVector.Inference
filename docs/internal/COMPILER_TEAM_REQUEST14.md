@@ -1,4 +1,4 @@
-**TRẠNG THÁI 2026-11-11: ĐÃ DONE** — `adamw_step_glm` nhận `coef` (13 tham số), loss EXACT, gate 135/135, trainer 15/15; opt 781 → 438–469 ms; seq1024 0.989× torch (`benchmark/BENCHMARKS.md` §9.21–§9.22).
+﻿**TRẠNG THÁI 2026-11-11: ĐÃ DONE** — `adamw_step_glm` nhận `coef` (13 tham số), loss EXACT, gate 135/135, trainer 15/15; opt 781 → 438–469 ms; seq1024 0.989× torch (`benchmark/BENCHMARKS.md` §9.21–§9.22).
 
 # YÊU CẦU COMPILER TEAM #14 — `adamw_step_glm` nhận thêm `coef`: bỏ 3 bước phụ khi clip hoạt động
 
@@ -12,7 +12,7 @@
 
 ## 1. Bối cảnh — chỗ tiền nằm
 
-`AdamW.step()` (`tv/training/trainer.tkv` L192–276) có **hai đường**, chọn theo `coef`:
+`AdamW.step()` (`src/training/trainer.tkv` L192–276) có **hai đường**, chọn theo `coef`:
 
 ```
 gn = self.grad_norm()          # ~11.155 với gradient thật
@@ -44,7 +44,7 @@ chạm 474 MB.
 
 ## 2. Số đo (n = 124,439,808 = 474.7 MB mỗi buffer, Xeon E5-2695 v3)
 
-Đo từng mảnh bằng probe riêng (`tv/tests/_clip_m1..m5.tkv`):
+Đo từng mảnh bằng probe riêng (`src/tests/_clip_m1..m5.tkv`):
 
 | mảnh | ms |
 |---|---:|
@@ -57,7 +57,7 @@ chạm 474 MB.
 Đường chậm tổng: 156 + 125 + 172 + 343 = **796 ms**.
 Đường nhanh tổng: 343 ms (+ `grad_norm` 203 ms cho cả hai đường).
 
-**Đo end-to-end `opt.step()` với gradient thật** (`tv/tests/_clip_real.tkv`,
+**Đo end-to-end `opt.step()` với gradient thật** (`src/tests/_clip_real.tkv`,
 `g[i] = 0.001` → `gn = 11.155`):
 
 | lần chạy | `clip=1.0` (chậm) | `clip=1e9` (nhanh) | chênh |
@@ -160,12 +160,12 @@ mặc định của hầu hết recipe GPT.
 
 ```powershell
 # 1) bit-identical cua coef=1.0 (phai 0.0)
-D:\TokenVector\Release\dist\tkvc-tv.exe tv/tests/_clip_real.tkv benchmark/clipreal.exe
+D:\TokenVector\Release\dist\tkvc-tv.exe src/tests/_clip_real.tkv benchmark/clipreal.exe
 Set-Content benchmark/clipreal.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/clipreal.exe
 
 # 2) full step 3 seq
-#    tv/tests/_seq_cfg.txt = "<seq> / 1 / 1 / 1"
+#    src/tests/_seq_cfg.txt = "<seq> / 1 / 1 / 1"
 dotnet benchmark/bseq_new.exe
 
 # 3) parity

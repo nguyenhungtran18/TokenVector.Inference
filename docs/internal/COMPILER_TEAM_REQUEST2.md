@@ -138,7 +138,7 @@ này thay nó.
 
 - `spec-m4-m7-compiler-team.md (da xoa)` §1 (bảng CG) + §3 (ràng buộc cứng)
 - `docs/HANDOFF.md` §0.36 (CG), §0.49 (f32 BUST), §0.47 (M4+M6 wire), §0.48 (M5-opt + PyTorch)
-- Probe: `tv/tests/simd_probe_cg.tkv` (phân rã wrapper), `tv/tests/_f32p.tkv` (f32 locals BUST)
+- Probe: `src/tests/simd_probe_cg.tkv` (phân rã wrapper), `src/tests/_f32p.tkv` (f32 locals BUST)
 - `docs/COMPILER_TEAM_REQUEST.md` §10 (kết quả đo yêu cầu #1)
 - Handoff compiler: `D:\TokenVector\Release\docs\e_handoff\2026-10-26-f32-builtin-compiler-reply.md`
 
@@ -150,7 +150,7 @@ repo wire ngay và đo theo §5.
 ## §6. PHẢN HỒI ĐO TỪ REPO (2026-10-26) — WIRE THÀNH CÔNG m≤256, CẦN v2 CHO m=1024
 
 Đã nhận `simd_gemm_full` (reply `2026-10-26-simd-gemm-full-compiler-reply.md`), smoke +
-gate + A/B đo tại repo này (probe `tv/tests/_gf0.tkv`, `_gf1.tkv`, HANDOFF §0.50):
+gate + A/B đo tại repo này (probe `src/tests/_gf0.tkv`, `_gf1.tkv`, HANDOFF §0.50):
 
 **Đạt:**
 - Smoke 5/5 PASS (mode 0/1, tb 0/1, edge) — **BIT=0.0 vs `_smm_pk`** ở shape đơn lẻ.

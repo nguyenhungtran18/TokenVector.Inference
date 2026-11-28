@@ -1,0 +1,591 @@
+﻿# TokenVector Training â€” op forward/backward (G1)
+#
+# Moi op tach than 2 ham: `op_X_fwd` va `op_X_bwd`. Backward nhan `gy`
+# (gradient tai dau ra) va tra ve list[Tensor] gradient theo thu tu tham so
+# vao cua forward â€” thu tu nay la HOP DONG, khong duoc doi.
+#
+# Tap numerical: tat ca phep tich LUY tuAN TU (khong song song hoa) va tinh
+# trong f32 â€” xem docs/numerics-contract.md muc 4. Do do ket qua khop BIT-EXACT
+# voi PyTorch tren CPU (da do: gelu 0.0, cross_entropy 0.0).
+
+import src.training.tensor
+
+# ---- elementwise: cong/nhan co broadcast scalar ---------------------------
+
+def op_add_fwd(a: "Tensor", b: "Tensor") -> "Tensor":
+    n = len(a.data)
+    y = t_zeros([n])
+    nb = len(b.data)
+    for i in range(n):
+        bi = i % nb
+        y.data[i] = a.data[i] + b.data[bi]
+    return y
+
+def op_add_bwd(gy: "Tensor", n: 'i64', nb: 'i64') -> 'list[Tensor]':
+    d = []
+    ga = t_zeros([n])
+    gb = t_zeros([nb])
+    for i in range(n):
+        g = gy.data[i]
+        ga.data[i] = g
+        gb.data[i % nb] = gb.data[i % nb] + g
+    d.append(ga)
+    d.append(gb)
+    return d
+
+def op_mul_fwd(a: "Tensor", b: "Tensor") -> "Tensor":
+    n = len(a.data)
+    y = t_zeros([n])
+    nb = len(b.data)
+    for i in range(n):
+        y.data[i] = a.data[i] * b.data[i % nb]
+    return y
+
+def op_mul_bwd(a: "Tensor", b: "Tensor", gy: "Tensor", n: 'i64', nb: 'i64') -> 'list[Tensor]':
+    ga = t_zeros([n])
+    gb = t_zeros([nb])
+    for i in range(n):
+        bi = i % nb
+        ga.data[i] = gy.data[i] * b.data[bi]
+        gb.data[bi] = gb.data[bi] + gy.data[i] * a.data[i]
+    d = []
+    d.append(ga)
+    d.append(gb)
+    return d
+
+# ---- matmul: A(m,k) x B(k,n) -> C(m,n) -------------------------------------
+# Luu y: B luon lay theo HANG (n hang, moi hang k phan tu) â€” dung layout
+# `trans_b` cu fused_matmul_bias_act trong repo inference.
+
+def op_matmul_fwd(a: "Tensor", b: "Tensor", m: 'i64', n: 'i64', k: 'i64') -> "Tensor":
+    c = t_zeros([m, n])
+    for i in range(m):
+        for j in range(n):
+            acc = 0.0
+            base_b = j * k
+            base_a = i * k
+            for p in range(k):
+                acc = acc + a.data[base_a + p] * b.data[base_b + p]
+            c.data[i * n + j] = acc
+    return c
+
+def op_matmul_bwd(a: "Tensor", b: "Tensor", gy: "Tensor", m: 'i64', n: 'i64', k: 'i64') -> 'list[Tensor]':
+    da = t_zeros([m, k])
+    db = t_zeros([n, k])
+    for i in range(m):
+        for j in range(n):
+            g = gy.data[i * n + j]
+            base_a = i * k
+            base_b = j * k
+            for p in range(k):
+                da.data[base_a + p] = da.data[base_a + p] + g * b.data[base_b + p]
+                db.data[base_b + p] = db.data[base_b + p] + g * a.data[base_a + p]
+    d = []
+    d.append(da)
+    d.append(db)
+    return d
+
+# ---- RMSNorm: x -> x * rsqrt(mean(x^2) + eps) ------------------------------
+
+def op_rmsnorm_fwd(x: "Tensor", eps: 'f32') -> "Tensor":
+    n = len(x.data)
+    ss = 0.0
+    for i in range(n):
+        ss = ss + x.data[i] * x.data[i]
+    rs = 1.0 / sqrt(ss / float(n) + eps)
+    y = t_zeros([n])
+    for i in range(n):
+        y.data[i] = x.data[i] * rs
+    return y
+
+def op_rmsnorm_bwd(x: "Tensor", gy: "Tensor", eps: 'f32') -> "Tensor":
+    n = len(x.data)
+    ss = 0.0
+    for i in range(n):
+        ss = ss + x.data[i] * x.data[i]
+    inv = 1.0 / (ss + float(n) * eps)
+    rs = 1.0 / sqrt(ss / float(n) + eps)
+    gx = t_zeros([n])
+    dot = 0.0
+    for j in range(n):
+        dot = dot + gy.data[j] * x.data[j]
+    mean_dot = dot / float(n)
+    for i in range(n):
+        # gx_i = gy_i*rs - x_i*rs^3*mean_j(gy_j*x_j)
+        gx.data[i] = gy.data[i] * rs - x.data[i] * rs * rs * rs * mean_dot
+    return gx
+
+# ---- LayerNorm: (x - mean) / sqrt(var + eps) -------------------------------
+
+def op_layernorm_fwd(x: "Tensor", eps: 'f32') -> "Tensor":
+    n = len(x.data)
+    s = 0.0
+    for i in range(n):
+        s = s + x.data[i]
+    mu = s / float(n)
+    v = 0.0
+    for i in range(n):
+        d = x.data[i] - mu
+        v = v + d * d
+    var = v / float(n)
+    rstd = 1.0 / sqrt(var + eps)
+    y = t_zeros([n])
+    for i in range(n):
+        y.data[i] = (x.data[i] - mu) * rstd
+    return y
+
+def op_layernorm_bwd(x: "Tensor", gy: "Tensor", eps: 'f32') -> "Tensor":
+    n = len(x.data)
+    s = 0.0
+    for i in range(n):
+        s = s + x.data[i]
+    mu = s / float(n)
+    v = 0.0
+    for i in range(n):
+        d = x.data[i] - mu
+        v = v + d * d
+    var = v / float(n)
+    rstd = 1.0 / sqrt(var + eps)
+    gx = t_zeros([n])
+    dot1 = 0.0
+    dot2 = 0.0
+    for i in range(n):
+        xh = x.data[i] - mu
+        dot1 = dot1 + gy.data[i] * xh
+        dot2 = dot2 + gy.data[i]
+    inv_n = 1.0 / float(n)
+    # Chuoi day du (da doi chieu finite-difference va PyTorch):
+    #   gx_i = rstd*dy_i - (rstd/n)*sum(dy) - xhat_i*(rstd^3/n)*sum(dy*xhat)
+    rs3 = rstd * rstd * rstd
+    mean_dy = dot2 * inv_n
+    for i in range(n):
+        xh = x.data[i] - mu
+        gx.data[i] = gy.data[i] * rstd - rstd * mean_dy - xh * rs3 * dot1 * inv_n
+    return gx
+
+# ---- activation ------------------------------------------------------------
+
+def op_gelu_erf_fwd(x: "Tensor") -> "Tensor":
+    n = len(x.data)
+    y = t_zeros([n])
+    for i in range(n):
+        y.data[i] = gelu_erf(x.data[i])
+    return y
+
+# ==== P6 GĐ4 (2026-10-21): op_gelu_erf_bwd PARALLEL 12 WORKER =============
+# Do probe BM[4] (BIT=0.0): 3.14M serial 156ms -> PAR12 31ms (5.0x); 786K
+# break-even -> guard 2M, duoi do serial nguyen ban (autograd/tape nho khong
+# doi hanh vi). Worker doc x/gy, ghi seg RIENG; main merge vao g.data DUNG
+# thu tu ptu. Ten helper rieng _ogb_* (khong trung _gf_* cua gpt2_ref).
+class _OpGbJob:
+    xl: "list[f32]"
+    gyl: "list[f32]"
+    seg: "list[f32]"
+    lo: 'i64'
+    hi: 'i64'
+    def __init__(self, xl: "list[f32]", gyl: "list[f32]", seg: "list[f32]",
+                  lo: 'i64', hi: 'i64'):
+        self.xl = xl
+        self.gyl = gyl
+        self.seg = seg
+        self.lo = lo
+        self.hi = hi
+
+def _ogb_div(a: 'i64', b: 'i64') -> 'i64':
+    # chia nhi phan (khong dung '/' cua i64)
+    if a < b:
+        return 0
+    q = 0
+    r = a
+    while r >= b:
+        step = b
+        add = 1
+        while (step + step) <= r:
+            step = step + step
+            add = add + add
+        r = r - step
+        q = q + add
+    return q
+
+def _ogb_zeros(n: 'i64') -> 'list[f32]':
+    out = []
+    for i in range(n):
+        out.append(0.0)
+    return out
+
+def _ogb_one(j: "_OpGbJob") -> 'i64':
+    # YEU CAU #12 Ask A2 (2026-11-05): native `gelu_erf_bwd` tren doan [lo, hi)
+    # (out[i-lo] = gy[i]*dgelu) — TU /fp:precise, probe _nt5: 401/401 bit-giong.
+    # rc != 0 -> vong interpreted NGUYEN VAN.
+    xl = j.xl
+
+    gyl = j.gyl
+
+    segl = j.seg
+
+    lo = j.lo
+
+    hi = j.hi
+
+    l12g = gelu_erf_bwd(xl, gyl, segl, lo, hi)
+    if l12g == 0:
+        return 0
+    s = 1.4142135623730951
+    k = 0
+    i = j.lo
+    while i < j.hi:
+        v = j.xl[i]
+        dgelu = 0.5 * (1.0 + erf(v / s)) + v * 0.3989422804014327 * exp(-0.5 * v * v)
+        j.seg[k] = j.gyl[i] * dgelu
+        k = k + 1
+        i = i + 1
+    return 0
+
+def _ogb_mcopy(dst: 'list[f32]', sg: 'list[f32]', lo: 'i64', cnt: 'i64') -> 'i32':
+    for i in range(cnt):
+        dst[lo + i] = sg[i]
+    return 0
+
+def op_gelu_erf_bwd(x: "Tensor", gy: "Tensor") -> "Tensor":
+    n = len(x.data)
+    g = t_zeros([n])
+    # ATen gelu_backward (cung cong thuc erf, vectorized + multithread):
+    # ~2 ms/3.1M so voi ~47 ms vong native scalar. rc != 0 -> duong cu.
+    _xl_gb = x.data
+    _gyl_gb = gy.data
+    _gl_gb = g.data
+    _r14 = torch_gelu_bwd(_gyl_gb, _xl_gb, _gl_gb, n)
+    if _r14 == 0:
+        return g
+    if n < 2000000:
+        # YEU CAU #12 Ask A2: native `gelu_erf_bwd` 1 entry (erf + exp f64
+        # giong IL, JIT ep f64->f32 nhu probe _nt5) -> bo vong interpreted.
+        # rc != 0 -> vong cu NGUYEN VAN.
+        xl = x.data
+
+        gyl = gy.data
+
+        gl = g.data
+
+        l12g = gelu_erf_bwd(xl, gyl, gl, 0, n)
+        if l12g == 0:
+            return g
+        s = 1.4142135623730951
+        for i in range(n):
+            v = x.data[i]
+            dgelu = 0.5 * (1.0 + erf(v / s)) + v * 0.3989422804014327 * exp(-0.5 * v * v)
+            g.data[i] = gy.data[i] * dgelu
+        return g
+    # P6 GĐ4: parallel 12 worker own-seg + merge (probe BM[4]: 5.0x, BIT=0.0)
+    xl = x.data
+    gyl = gy.data
+    sz = _ogb_div(n, 12)
+    t0 = _ogb_zeros(sz)
+    t1 = _ogb_zeros(sz)
+    t2 = _ogb_zeros(sz)
+    t3 = _ogb_zeros(sz)
+    t4 = _ogb_zeros(sz)
+    t5 = _ogb_zeros(sz)
+    t6 = _ogb_zeros(sz)
+    t7 = _ogb_zeros(sz)
+    t8 = _ogb_zeros(sz)
+    t9 = _ogb_zeros(sz)
+    t10 = _ogb_zeros(sz)
+    t11 = _ogb_zeros(n - 11 * sz)
+    h0 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t0, 0, sz))
+    h1 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t1, sz, 2 * sz))
+    h2 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t2, 2 * sz, 3 * sz))
+    h3 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t3, 3 * sz, 4 * sz))
+    h4 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t4, 4 * sz, 5 * sz))
+    h5 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t5, 5 * sz, 6 * sz))
+    h6 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t6, 6 * sz, 7 * sz))
+    h7 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t7, 7 * sz, 8 * sz))
+    h8 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t8, 8 * sz, 9 * sz))
+    h9 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t9, 9 * sz, 10 * sz))
+    h10 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t10, 10 * sz, 11 * sz))
+    h11 = thread_spawn(_ogb_one, _OpGbJob(xl, gyl, t11, 11 * sz, n))
+    j0 = thread_join(h0)
+    j1 = thread_join(h1)
+    j2 = thread_join(h2)
+    j3 = thread_join(h3)
+    j4 = thread_join(h4)
+    j5 = thread_join(h5)
+    j6 = thread_join(h6)
+    j7 = thread_join(h7)
+    j8 = thread_join(h8)
+    j9 = thread_join(h9)
+    j10 = thread_join(h10)
+    j11 = thread_join(h11)
+    gd = g.data
+    m0 = _ogb_mcopy(gd, t0, 0, sz)
+    m1 = _ogb_mcopy(gd, t1, sz, sz)
+    m2 = _ogb_mcopy(gd, t2, 2 * sz, sz)
+    m3 = _ogb_mcopy(gd, t3, 3 * sz, sz)
+    m4 = _ogb_mcopy(gd, t4, 4 * sz, sz)
+    m5 = _ogb_mcopy(gd, t5, 5 * sz, sz)
+    m6 = _ogb_mcopy(gd, t6, 6 * sz, sz)
+    m7 = _ogb_mcopy(gd, t7, 7 * sz, sz)
+    m8 = _ogb_mcopy(gd, t8, 8 * sz, sz)
+    m9 = _ogb_mcopy(gd, t9, 9 * sz, sz)
+    m10 = _ogb_mcopy(gd, t10, 10 * sz, sz)
+    m11 = _ogb_mcopy(gd, t11, 11 * sz, n - 11 * sz)
+    return g
+
+def op_gelu_tanh_fwd(x: "Tensor") -> "Tensor":
+    n = len(x.data)
+    y = t_zeros([n])
+    for i in range(n):
+        y.data[i] = gelu_tanh(x.data[i])
+    return y
+
+def op_gelu_tanh_bwd(x: "Tensor", gy: "Tensor") -> "Tensor":
+    n = len(x.data)
+    g = t_zeros([n])
+    c = 0.7978845608028654
+    c05 = 0.044715
+    for i in range(n):
+        v = x.data[i]
+        inner = c * (v + c05 * v * v * v)
+        t = tanh(inner)
+        dinner = c * (1.0 + 3.0 * c05 * v * v)
+        dgelu = 0.5 * (1.0 + t) + 0.5 * v * (1.0 - t * t) * dinner
+        g.data[i] = gy.data[i] * dgelu
+    return g
+
+def op_silu_fwd(x: "Tensor") -> "Tensor":
+    n = len(x.data)
+    y = t_zeros([n])
+    for i in range(n):
+        y.data[i] = silu(x.data[i])
+    return y
+
+def op_silu_bwd(x: "Tensor", gy: "Tensor") -> "Tensor":
+    n = len(x.data)
+    g = t_zeros([n])
+    for i in range(n):
+        v = x.data[i]
+        s = 1.0 / (1.0 + exp(-v))
+        g.data[i] = gy.data[i] * (s + v * s * (1.0 - s))
+    return g
+
+# ---- SwiGLU (G1: swiglu fwd/bwd) ------------------------------------------
+# Input [n, 2d]: nua dau la GATE (qua silu), nua sau la VALUE (tuyen tinh).
+#   y[i,j] = silu(x[i,j]) * x[i, d+j]
+#   dx[i,j]      = gy * value * silu'(gate)
+#   dx[i, d+j]   = gy * silu(gate)
+# Dung cho GPT-2 o ban MLP kieu LLaMA; khong nam trong parity 124M (G2 dung
+# GELU) nhung G1 liet ke ro trong ROADMAP.
+
+def op_swiglu_fwd(x: "Tensor", n: 'i64', d: 'i64') -> "Tensor":
+    y = t_zeros([n, d])
+    for i in range(n):
+        for j in range(d):
+            gv = x.data[i * 2 * d + j]
+            vv = x.data[i * 2 * d + d + j]
+            s = 1.0 / (1.0 + exp(-gv))
+            y.data[i * d + j] = gv * s * vv
+    return y
+
+def op_swiglu_bwd(x: "Tensor", gy: "Tensor", n: 'i64', d: 'i64') -> "Tensor":
+    gx = t_zeros([n, 2 * d])
+    for i in range(n):
+        for j in range(d):
+            gv = x.data[i * 2 * d + j]
+            vv = x.data[i * 2 * d + d + j]
+            s = 1.0 / (1.0 + exp(-gv))
+            sg = gv * s
+            gg = gy.data[i * d + j]
+            gx.data[i * 2 * d + j] = gg * vv * (s + gv * s * (1.0 - s))
+            gx.data[i * 2 * d + d + j] = gg * sg
+    return gx
+
+# In-place guard: gate (first half) consumed for silu derivative in backward
+# value (second half) not consumed
+def guard_swiglu_bwd(g: "InplaceGuard", name: 'str', x: "Tensor", gy: "Tensor", n: 'i64', d: 'i64') -> "Tensor":
+    guard_consume(g, name + "_gate")  # gate half consumed for silu'
+    # Call original backward
+    gx = t_zeros([n, 2 * d])
+    for i in range(n):
+        for j in range(d):
+            gv = x.data[i * 2 * d + j]
+            vv = x.data[i * 2 * d + d + j]
+            s = 1.0 / (1.0 + exp(-gv))
+            gg = gy.data[i * d + j]
+            gx.data[i * 2 * d + j] = gg * vv * (s + gv * s * (1.0 - s))
+            gx.data[i * 2 * d + d + j] = gg * sg
+    guard_release(g, name + "_gate")  # release after backward
+    return gx
+
+# In-place guard: gate (first half) consumed for silu derivative in backward
+    # value (second half) not consumed
+def guard_swiglu_bwd(g: "InplaceGuard", name: 'str', x: "Tensor", gy: "Tensor", n: 'i64', d: 'i64') -> "Tensor":
+    guard_consume(g, name + "_gate")  # gate half consumed for silu'
+    # Call original backward
+    gx = t_zeros([n, 2 * d])
+    for i in range(n):
+        for j in range(d):
+            gv = x.data[i * 2 * d + j]
+            vv = x.data[i * 2 * d + d + j]
+            s = 1.0 / (1.0 + exp(-gv))
+            gg = gy.data[i * d + j]
+            gx.data[i * 2 * d + j] = gg * vv * (s + gv * s * (1.0 - s))
+            gx.data[i * 2 * d + d + j] = gg * sg
+    guard_release(g, name + "_gate")  # release after backward
+    return gx
+
+def op_relu_fwd(x: "Tensor") -> "Tensor":
+    n = len(x.data)
+    y = t_zeros([n])
+    for i in range(n):
+        if x.data[i] > 0.0:
+            y.data[i] = x.data[i]
+    return y
+
+def op_relu_bwd(x: "Tensor", gy: "Tensor") -> "Tensor":
+    n = len(x.data)
+    g = t_zeros([n])
+    for i in range(n):
+        if x.data[i] > 0.0:
+            g.data[i] = gy.data[i]
+    return g
+
+# ---- softmax hang ----------------------------------------------------------
+
+def op_softmax_fwd(x: "Tensor", rows: 'i64', cols: 'i64') -> "Tensor":
+    y = t_zeros([rows, cols])
+    for r in range(rows):
+        base = r * cols
+        mx = x.data[base]
+        for j in range(1, cols):
+            if x.data[base + j] > mx:
+                mx = x.data[base + j]
+        s = 0.0
+        for j in range(cols):
+            e = exp(x.data[base + j] - mx)
+            y.data[base + j] = e
+            s = s + e
+        inv = 1.0 / s
+        for j in range(cols):
+            y.data[base + j] = y.data[base + j] * inv
+    return y
+
+def op_softmax_bwd(y: "Tensor", gy: "Tensor", rows: 'i64', cols: 'i64') -> "Tensor":
+    g = t_zeros([rows, cols])
+    for r in range(rows):
+        base = r * cols
+        dot = 0.0
+        for j in range(cols):
+            dot = dot + gy.data[base + j] * y.data[base + j]
+        for j in range(cols):
+            g.data[base + j] = y.data[base + j] * (gy.data[base + j] - dot)
+    return g
+
+# ---- cross entropy (1 hang, co mask) --------------------------------------
+
+def op_ce_fwd(logits: "Tensor", target: 'i64', mask_l: 'list[i64]') -> 'f32':
+    n = len(logits.data)
+    mx = logits.data[0]
+    for i in range(1, n):
+        if mask_l[i] == 0:
+            continue
+        if logits.data[i] > mx:
+            mx = logits.data[i]
+    s = 0.0
+    cnt = 0.0
+    for i in range(n):
+        if mask_l[i] == 0:
+            continue
+        s = s + exp(logits.data[i] - mx)
+        cnt = cnt + 1.0
+    lse = mx + log(s)
+    # CrossEntropy = mean_tren_ky_token_hop_le cua (-log p[target]).
+    # KHONG phai trung binh CE tren MOI vi tri — do la cong thuc cua
+    # "logit nghiep chuan hoa toan cuc", sai so voi PyTorch.
+    if mask_l[target] == 0:
+        raise ValueError("cross_entropy: target bi mask - mau so = 0")
+    return (lse - logits.data[target]) / cnt
+
+def op_ce_bwd(logits: "Tensor", gy: 'f32', target: 'i64', mask_l: 'list[i64]') -> "Tensor":
+    n = len(logits.data)
+    g = t_zeros([n])
+    mx = logits.data[0]
+    for i in range(1, n):
+        if mask_l[i] == 0:
+            continue
+        if logits.data[i] > mx:
+            mx = logits.data[i]
+    s = 0.0
+    cnt = 0.0
+    for i in range(n):
+        if mask_l[i] == 0:
+            continue
+        s = s + exp(logits.data[i] - mx)
+        cnt = cnt + 1.0
+    scale = gy / cnt
+    for i in range(n):
+        if mask_l[i] == 0:
+            g.data[i] = 0.0
+            continue
+        p = exp(logits.data[i] - mx) / s
+        # dL/dlogit_i = (p_i - [i==target]) / cnt   (gy=1)
+        v = scale * p
+        if i == target:
+            v = v - scale
+        g.data[i] = v
+    return g
+
+# ---- embedding: tra theo chi so, backward cong theo chi so ----------------
+# Token trung chi so se cong nhieu lan â€” ta cong theo THU TU CHI SO TANG DAN
+# de ket qua khong phu thuoc thu tu ghi vao (xem numerics-contract muc 3).
+
+def op_embed_fwd(w: "Tensor", idx: 'list[i64]', d: 'i64') -> "Tensor":
+    n = len(idx)
+    y = t_zeros([n, d])
+    for t in range(n):
+        r = idx[t]
+        for j in range(d):
+            y.data[t * d + j] = w.data[r * d + j]
+    return y
+
+def op_embed_bwd(w: "Tensor", idx: 'list[i64]', d: 'i64', gy: "Tensor") -> "Tensor":
+    n = len(idx)
+    rows = len(w.data) // d
+    gw = t_zeros([rows * d])
+    # YEU CAU #16 (2026-11-06): native scatter-add bit-exact (counts/starts/pos/
+    # cursor + main loop — thu tu cong theo q tang dan giong .tkv). rc != 0 ->
+    # fallback duong interpreted cu.
+    idxl = idx
+    gyl = gy.data
+    gwl = gw.data
+    rc = embed_bwd_fused(idxl, rows, d, gyl, gwl)
+    if rc != 0:
+        counts = []
+        for r in range(rows):
+            counts.append(0)
+        for t in range(n):
+            counts[idx[t]] = counts[idx[t]] + 1
+        starts = []
+        s = 0
+        for r in range(rows):
+            starts.append(s)
+            s = s + counts[r]
+        pos = []
+        for t in range(n):
+            pos.append(0)
+        cursor = []
+        for r in range(rows):
+            cursor.append(starts[r])
+        for t in range(n):
+            r = idx[t]
+            pos[cursor[r]] = t
+            cursor[r] = cursor[r] + 1
+        for q in range(n):
+            t = pos[q]
+            r = idx[t]
+            for j in range(d):
+                gw.data[r * d + j] = gw.data[r * d + j] + gy.data[t * d + j]
+    return gw
+
+
+
+

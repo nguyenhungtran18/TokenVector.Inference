@@ -1,4 +1,4 @@
-# Full-step GPU session notes â€” 2026-11-19
+ï»¿# Full-step GPU session notes â€” 2026-11-19
 
 ## Standing context
 - TokenVector main: `1768eb1` (clean). Inference: `9091d5f` (clean except stray file, see below).
@@ -162,7 +162,7 @@ Edit `D:\TokenVector\Release\tools\simd_native\torch_fused.cpp`, function `TkvFu
 
 ### 2026-11-20 (cont.) â€” make the REAL repo bench path fast (user request: "bang va vuot")
 - Research (subagent) found the one-call wiring already exists inside the shipped `demo/bseq.dll`:
-  `tv/tests/simd_bench_124m_seq.tkv` `_step124_gpu()` lines 196-229 populates registry and calls
+  `src/tests/simd_bench_124m_seq.tkv` `_step124_gpu()` lines 196-229 populates registry and calls
   `tkv_full_step(0)` once; gate for mode 2 at lines 342-346 requires cfg line 4 == 1.
   Cell 6 wrote only 3 lines (`1024\n2\n1\n`) => gate off => 148-op bridge (TONG 3286 ms, loss 17.11).
 - No native/compiler/DLL change needed. Notebook commit `cf4852c`:
@@ -295,7 +295,7 @@ Edit `D:\TokenVector\Release\tools\simd_native\torch_fused.cpp`, function `TkvFu
   native EXACT path untouched (loss 25.454).
 
 ### 2026-11-21 - "Test moi kha nang": CUDA kernels viet bang TokenVector
-- User: "moi kh? nang di?u có, TokenVector có th? nhanh hon C thì không gì là không th?".
+- User: "moi kh? nang di?u cï¿½, TokenVector cï¿½ th? nhanh hon C thï¿½ khï¿½ng gï¿½ lï¿½ khï¿½ng th?".
 - Mo rong DSL compiler (cuda_feature.tkv, self-host rebuild vong.exe IL_IDENTICAL moi lan):
   sqrtf/erff/expf, for-loop, ltid() (threadIdx.x), __shared__ (shared_array),
   __syncthreads (syncthreads()), wreduce() (__shfl_down_sync), int/float inference.
@@ -385,7 +385,7 @@ Edit `D:\TokenVector\Release\tools\simd_native\torch_fused.cpp`, function `TkvFu
 - Ket luan: du sinh C voi fmaf cung flags /fp:precise van LECH ~54% so voi _mm256_fmadd_ps
   cua tkv_linear_dw.c. Ly do: native tich luy 4 row x 8 col bang 4 accumulator AVX2,
   scalar fmaf khong tai tao duoc cung chuoi FMA. Theo tieu chi dung cua plan: KHONG thay
-  native C. Gi? nguyên 8 file .c (loss EXACT 25.454).
+  native C. Gi? nguyï¿½n 8 file .c (loss EXACT 25.454).
 - Branch prototype/cuda-backend gi? cac STEP1-4 lam bang chung compiler co the sinh CPU C
   tu .tkv, nhung KHONG bit-exact -> khong ap dung cho native path.
 

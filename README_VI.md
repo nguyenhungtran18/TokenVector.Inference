@@ -64,7 +64,7 @@ engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đ
 ## Bố cục repo
 
 ```
-tv/            Nguồn .tkv (engine)
+src/            Nguồn .tkv (engine)
   runtime/     graph runtime, session, arena, SIMD matmul (.tkv)
   training/    autograd, AdamW/clip, GPT-2 124M reference (.tkv)
   tests/       gate suites (fixtures không commit; xem dưới)
@@ -89,12 +89,12 @@ Fixture parity GPT-2 124M (~2.3 GB) **không nằm trong git**; sinh lại bằn
 $tkvc = "D:\TokenVector\Release\dist\tkvc-tv.exe"
 
 # Inference quickstart (graph -> session -> một forward pass)
-& $tkvc tv/examples/quickstart.tkv benchmark/quickstart.exe main
+& $tkvc src/examples/quickstart.tkv benchmark/quickstart.exe main
 Set-Content benchmark/quickstart.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/quickstart.exe      # in ra: Y[0] = 2.25  /  quickstart: OK
 ```
 
-API theo dạng graph; không có `tv.inference.load_onnx()` cũng như `NDArray`.
+API theo dạng graph; không có `src.inference.load_onnx()` cũng như `NDArray`.
 Xem `USER_GUIDE_VI.md` cho hướng dẫn API và `docs/TOKENVECTOR_SYNTAX_SPEC_VI.md`
 cho các quy tắc ngôn ngữ hay cắn (hằng số cấp module không import được;
 `__init__` của record bị bỏ qua; `TkvInt` …).
@@ -111,7 +111,7 @@ powershell -File tools\run_cases.ps1 -Compiler $tkvc
 bash tools/gate_f32.sh
 
 # Cổng trainer (MLP, AdamW vs reference PyTorch): kỳ vọng 15/15
-& $tkvc tv/tests/trainer_tests.tkv benchmark\trainer_tests.exe main
+& $tkvc src/tests/trainer_tests.tkv benchmark\trainer_tests.exe main
 dotnet benchmark\trainer_tests.exe
 ```
 

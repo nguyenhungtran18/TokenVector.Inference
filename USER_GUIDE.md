@@ -8,17 +8,17 @@ INT8/INT4/FP8 quantization, and an in-process micro-batcher. Everything below is
 ## 2. Build and run the quickstart
 ```powershell
 $tkvc = "D:\TokenVector\Release\dist\tkvc-tv.exe"
-& $tkvc tv/examples/quickstart.tkv benchmark/quickstart.exe main
+& $tkvc src/examples/quickstart.tkv benchmark/quickstart.exe main
 Set-Content benchmark/quickstart.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/quickstart.exe      # Y[0] = 2.25 / quickstart: OK
 ```
 
 ## 3. Constructing and running a graph
-There is no `NDArray` and no `tv.inference.load_onnx()`. Tensors are flat `list[f32]`,
+There is no `NDArray` and no `src.inference.load_onnx()`. Tensors are flat `list[f32]`,
 and a session comes from an `ExecutionGraph`.
 
 ```tokenvector
-import tv.runtime.session
+import src.runtime.session
 
 # Module-level constants cannot be imported across modules; redeclare them.
 OperatorType_FusedLinear = 2
@@ -54,9 +54,9 @@ session.close()
 because `parser_read_bytes` is a stub returning `""`.
 
 ```tokenvector
-import tv.onnx.parser
-import tv.onnx.translator
-import tv.runtime.session
+import src.onnx.parser
+import src.onnx.translator
+import src.runtime.session
 
 model = parse_bytes(buf)      # buf: the ONNX file contents
 g = translate(model)
@@ -65,13 +65,13 @@ session = session_from_graph(g, 1)
 
 ## 5. Post-Training Quantization (PTQ)
 ```tokenvector
-import tv.quantization.engine
-import tv.quantization.types
+import src.quantization.engine
+import src.quantization.types
 
 p = calibrate_minmax(x, 1)
 xi = _nd_i8(len(x))
 quantize_int8_symmetric(x, xi, p.scale)
-# INT4 / FP8 E4M3+E5M2 / FP16: see tv/quantization/*.tkv
+# INT4 / FP8 E4M3+E5M2 / FP16: see src/quantization/*.tkv
 ```
 
 ## 6. Micro-batching
@@ -79,7 +79,7 @@ The batcher's synchronous path runs inference on the calling thread; there is no
 worker thread yet, so micro-batching does not actually batch.
 
 ```tokenvector
-import tv.server.batcher
+import src.server.batcher
 # __init__ of a record is SKIPPED at compile time, so the session must be
 # appended to pool by hand - that is what this factory does.
 b = new_dynamic_batcher_with_session(session, 32, 200, 10000)

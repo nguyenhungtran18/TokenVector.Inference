@@ -1,8 +1,8 @@
-# Báo cáo Kiểm thử TokenVector.Inference (Tiếng Việt)
+﻿# Báo cáo Kiểm thử TokenVector.Inference (Tiếng Việt)
 
 > **Trạng thái 2026-11-11:** các cổng quan trọng hiện nay là `tools/gate_f32.sh`
-> (**135/135**, 10 suite f32), `tv/tests/trainer_tests.tkv` (**15/15**),
-> `tv/tests/gpt2_full_tests.tkv` (**33/33**, cần fixture 124M ngoài repo —
+> (**135/135**, 10 suite f32), `src/tests/trainer_tests.tkv` (**15/15**),
+> `src/tests/gpt2_full_tests.tkv` (**33/33**, cần fixture 124M ngoài repo —
 > `python tools/gen_gpt2_fixture.py --full`), và `tools/run_cases.ps1`
 > (**22 pass / 4 fail — giống hệt baseline**; 4 fail do thiếu
 > `System.Runtime.Intrinsics` trên .NET Framework; `gap_tests` PASS khi chạy
@@ -12,7 +12,7 @@
 > được nhưng số lượng của nó có trước cuộc chuyển .NET 10 — đừng trích dẫn làm số hiện tại.
 
 ## 1. Tổng kết (lịch sử, 2026-09-28)
-- **Hai suite:** `tv/tests/inference_tests.tkv` (26 case) và `tv/tests/gap_tests.tkv` (16 case)
+- **Hai suite:** `src/tests/inference_tests.tkv` (26 case) và `src/tests/gap_tests.tkv` (16 case)
 - **Ngôn ngữ đích:** TokenVector (`.tkv`)
 - **Runner:** `powershell -File tools\run_cases.ps1`
 - **Kiểm chứng gần nhất:** 2026-09-28 — 26/26 PASS, 16/16 PASS, 0 crash
@@ -49,7 +49,7 @@ hồi quy cho lỗi treo và cho các pass tối ưu hóa.
   test C# đã xoá và chưa được port.
 - Chưa có case concurrency, endurance hay cấp phát zero-GC: `spawn()` không tạo worker
   nên batcher chạy inline, không thể stress đa luồng.
-- Chưa có test cho đường giải mã `raw_data` trong `tv/onnx/models.tkv`.
+- Chưa có test cho đường giải mã `raw_data` trong `src/onnx/models.tkv`.
 
 ## 5. Cách chạy
 
@@ -59,12 +59,12 @@ powershell -File tools\run_cases.ps1 -Compiler $tkvc
 # cổng f32 (số phải giữ 135/135):
 bash tools/gate_f32.sh
 # cổng trainer (15/15):
-& $tkvc tv/tests/trainer_tests.tkv out\trainer_tests.exe main
+& $tkvc src/tests/trainer_tests.tkv out\trainer_tests.exe main
 Set-Content benchmark/trainer_tests.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/trainer_tests.exe
 # hoặc build trực tiếp
-& $tkvc build tv/tests/inference_tests.tkv --out inference_tests.exe
-& $tkvc build tv/tests/gap_tests.tkv        --out gap_tests.exe
+& $tkvc build src/tests/inference_tests.tkv --out inference_tests.exe
+& $tkvc build src/tests/gap_tests.tkv        --out gap_tests.exe
 ```
 
 Dán kết quả có ngày tháng (số case, thời gian, commit) vào đây khi chạy đủ. Không bịa số pass.

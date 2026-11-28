@@ -1,6 +1,6 @@
-# verify_train_parity.ps1 - MOT LENH: bao cao ti le khop cua backend (G5).
+﻿# verify_train_parity.ps1 - MOT LENH: bao cao ti le khop cua backend (G5).
 #
-# Chay harness `tv/tests/harness_tests.tkv`:
+# Chay harness `src/tests/harness_tests.tkv`:
 #   [1] backend cpu  -> "N/N khop (100%)"
 #   [2] backend GIA sai co chu y -> harness phai BAT DUOC (va bat dung case)
 #
@@ -18,7 +18,7 @@ param(
 
 $ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
-$src = Join-Path $root "tv\tests\harness_tests.tkv"
+$src = Join-Path $root "src\tests\harness_tests.tkv"
 $exe = Join-Path $WorkDir "harness_tests.exe"
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 
@@ -66,7 +66,7 @@ $lines += '```'
 $lines += ($out -split '\r?\n')
 $lines += '```'
 $lines += ""
-$lines += "Fixture: tv\tests\fixtures (PyTorch, sinh boi tools\gen_fixtures.py)."
+$lines += "Fixture: src\tests\fixtures (PyTorch, sinh boi tools\gen_fixtures.py)."
 Set-Content -LiteralPath $reportPath -Value ($lines -join "`n") -Encoding UTF8
 
 Write-Host ""

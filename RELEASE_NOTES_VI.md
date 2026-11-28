@@ -6,11 +6,11 @@
 > như ghi cuối trang. Các claim "Chưa có SIMD", "không DLL kèm theo", "`argv()` stub",
 > "`http_listen()` stub" trong phần v1.0.0 bên dưới là **ảnh chụp 2026-09-28, đã lỗi thời**.
 
-**Đóng gói:** package kép: (1) nguồn `.tkv` đầy đủ (`src/tv/`, `src/tools/`,
+**Đóng gói:** package kép: (1) nguồn `.tkv` đầy đủ (`src/src/`, `src/tools/`,
 `src/docs/`, benchmark-docs) + (2) managed assembly `lib/net10.0/TokenVector.Inference.dll`
 (build từ `.tkv` bằng compiler tu-host). **Dependency:** `TokenVector` ≥ 1.0.12
 (compiler tu-host + native runtime `tkv_simd_native.dll`). Package gồm: nguồn `.tkv`
-(`tv/`), công cụ verify (`tools/`), tài liệu kỹ thuật (`docs/`), hướng dẫn benchmark,
+(`src/`), công cụ verify (`tools/`), tài liệu kỹ thuật (`docs/`), hướng dẫn benchmark,
 hướng dẫn sử dụng. Logo mới (2026-10-18).
 
 
@@ -62,12 +62,12 @@ và micro-batcher trong process.
 - **Chưa đọc được file ONNX.** `parser_read_bytes` là stub nên `parse_file` không trả
   gì. `parse_bytes` trên buffer trong bộ nhớ thì chạy được.
 - **Chưa có HTTP server.** `http_listen()` là stub trả `0`.
-- **Chưa nhận được tham số CLI.** `argv()` trả `[]`, nên `tv/tools/cli.tkv` luôn chỉ in usage.
+- **Chưa nhận được tham số CLI.** `argv()` trả `[]`, nên `src/tools/cli.tkv` luôn chỉ in usage.
 - **Chưa có worker thread.** `spawn()` không tạo worker, nên `DynamicBatcher.enqueue`
   chạy inline và thực chất không gộp batch.
 - **Chưa có backend GPU/NPU.** CUDA, OpenCL và OpenVINO được báo là unavailable.
 
 ## Xác minh
-`tv/tests/inference_tests.tkv` 26/26 và `tv/tests/gap_tests.tkv` 16/16 tại 2026-09-28, chạy
+`src/tests/inference_tests.tkv` 26/26 và `src/tests/gap_tests.tkv` 16/16 tại 2026-09-28, chạy
 bằng `powershell -File tools\run_cases.ps1`. Các lỗ hổng phủ biết liệt kê trong
 `docs/TEST_REPORT_VI.md`.

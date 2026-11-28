@@ -20,7 +20,7 @@ param(
 
 $ErrorActionPreference = "Continue"
 $root = Split-Path -Parent $PSScriptRoot
-$src = Join-Path $root "tv\tests\inference_tests.tkv"
+$src = Join-Path $root "src\tests\inference_tests.tkv"
 $exe = Join-Path $WorkDir "inference_cases.exe"
 
 Write-Host "[1/3] Bien dich $src ..."
@@ -80,7 +80,7 @@ $rows | Where-Object { $_.Status -ne "PASS" } |
 
 # [3/3] gap_tests: mirror xUnit (protobuf, calibrate, quantize, fp8, batcher).
 # Chay rieng 1 process (giong main suite) de crash khong lan.
-$gapSrc = Join-Path $root "tv\tests\gap_tests.tkv"
+$gapSrc = Join-Path $root "src\tests\gap_tests.tkv"
 $gapExe = Join-Path $WorkDir "gap_cases.exe"
 Write-Host ""
 Write-Host "[3/3] Bien dich + chay gap_tests ..."
@@ -100,8 +100,8 @@ if ($gapOut -match "gap tests: PASS") {
 
 # [4/4] parity_tests: doi chieu thuat toan voi PyTorch bang fixture tinh san.
 # Fixture sinh boi tools\gen_fixtures.py (chay tren may co torch), check-in san
-# vao tv\tests\fixtures\ nen test khong can torch. Xem docs/internal/ROADMAP_TRAIN.md muc 5.
-$parSrc = Join-Path $root "tv\tests\parity_tests.tkv"
+# vao src\tests\fixtures\ nen test khong can torch. Xem docs/internal/ROADMAP_TRAIN.md muc 5.
+$parSrc = Join-Path $root "src\tests\parity_tests.tkv"
 $parExe = Join-Path $WorkDir "parity_cases.exe"
 Write-Host ""
 Write-Host "[4/4] Bien dich + chay parity_tests (doi chieu PyTorch) ..."
@@ -119,7 +119,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # [5/5] grad_tests: doi chieu BACKWARD tung op voi PyTorch autograd (fixture
 # tinh san). Xem docs/internal/ROADMAP_TRAIN.md G1.
-$grSrc = Join-Path $root "tv\tests\grad_tests.tkv"
+$grSrc = Join-Path $root "src\tests\grad_tests.tkv"
 $grExe = Join-Path $WorkDir "grad_cases.exe"
 Write-Host ""
 Write-Host "[5/5] Bien dich + chay grad_tests (gradient vs PyTorch) ..."
@@ -136,7 +136,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 # [6/6] tape_tests: backward TONG HOP qua chuoi op nhieu tang.
-$tpSrc = Join-Path $root "tv\tests\tape_tests.tkv"
+$tpSrc = Join-Path $root "src\tests\tape_tests.tkv"
 $tpExe = Join-Path $WorkDir "tape_cases.exe"
 Write-Host ""
 Write-Host "[6/6] Bien dich + chay tape_tests (backward tong hop) ..."
@@ -154,7 +154,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # [7/7] gc_tests: gradcheck bang SAI PHAY — kiem chung backward doc lap
 # voi PyTorch (so voi dao phan cua chinh ham forward).
-$gcSrc = Join-Path $root "tv\tests\gc_tests.tkv"
+$gcSrc = Join-Path $root "src\tests\gc_tests.tkv"
 $gcExe = Join-Path $WorkDir "gc_cases.exe"
 Write-Host ""
 Write-Host "[7/7] Bien dich + chay gc_tests (gradcheck sai phay) ..."
@@ -172,7 +172,7 @@ if ($LASTEXITCODE -ne 0) {
 
 # [8/8] gpt2_tests: doi chieu KIEN TRUC GPT-2 (forward + hidden tung tang +
 # loss) voi fixture sinh boi tools\gen_gpt2_fixture.py tu HF `gpt2` (G2).
-$g2Src = Join-Path $root "tv\tests\gpt2_tests.tkv"
+$g2Src = Join-Path $root "src\tests\gpt2_tests.tkv"
 $g2Exe = Join-Path $WorkDir "gpt2_cases.exe"
 Write-Host ""
 Write-Host "[8/8] Bien dich + chay gpt2_tests (GPT-2 vs HF) ..."

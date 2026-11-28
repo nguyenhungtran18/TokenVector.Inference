@@ -1,4 +1,4 @@
-# docs/COMPILER-NOTES-2026-10-16.md — TRANG THAI 2026-11-11
+﻿# docs/COMPILER-NOTES-2026-10-16.md — TRANG THAI 2026-11-11
 
 > Banner (2026-11-11): ghi chú gửi compiler team, 2026-10-16. Các mục "chưa chạy được" bên dưới (simd_* chưa nhận list[f32], argv() là stub, v.v.) **đều đã được xử lý**: compiler self-host hiện hành chạy lại pipeline thật (`tkvc-tv.exe`); SIMD production đi qua `tkv_simd_native.dll` (xem `docs/SIMD_NOTES.md` và `benchmark/BENCHMARKS.md` Mục 9). Giữ file làm lịch sử giao tiếp giữa hai team; đường dẫn đúng hiện nay là `D:\TokenVector\Release\dist\tkvc-tv.exe`.
 
@@ -20,12 +20,12 @@ duoc repo nay. Tom tat nhung gi da doi, viec repo can lam, va gioi han con lai.
 
 ## 2. Phat hien quan trong: file `tv.*.tkv` colocated phai dong bo
 
-`import tv.runtime.session` tu `tv/quantization/x.tkv` resolve ve
-`tv/quantization/tv.runtime.session.tkv` (cung thu muc), KHONG phai
-`tv/runtime/session.tkv`. Repo co 13 ban copy `tv.runtime.session.tkv`
-(+12 ban `tv.onnx.models.tkv`, 7 ban `tv.text.generate.tkv`).
+`import src.runtime.session` tu `src/quantization/x.tkv` resolve ve
+`src/quantization/src.runtime.session.tkv` (cung thu muc), KHONG phai
+`src/runtime/session.tkv`. Repo co 13 ban copy `src.runtime.session.tkv`
+(+12 ban `src.onnx.models.tkv`, 7 ban `src.text.generate.tkv`).
 
-**Quy tac: moi lan sua file canonical (`tv/<mod>/<name>.tkv`) thi copy de
+**Quy tac: moi lan sua file canonical (`src/<mod>/<name>.tkv`) thi copy de
 len TAT CA ban `tv.*.tkv` cung ten trong moi thu muc.** Da dong bo:
 13 session + 12 models + 7 generate (khi sua `sizes[red[i]]`, `.pop(i+1)`,
 `b""`, `params: 'inferred'`). Neu them file moi, kiem tra lai toan bo.
@@ -83,9 +83,9 @@ len TAT CA ban `tv.*.tkv` cung ten trong moi thu muc.** Da dong bo:
 ```powershell
 cd D:\TokenVector.Inference
 # bien dich 1 module + dependency cua no (qua import probe)
-$v = "import tv.text.generate`n`ndef main() -> `"i32`":`n    print(`"OK`")`n    return 0"
-[System.IO.File]::WriteAllText("tv\text\_probe.tkv", $v)
-& D:\TokenVector\Release\dist\tkvc-tv.exe tv\text\_probe.tkv "$env:TEMP\p.exe" main
-Remove-Item tv\text\_probe.tkv
+$v = "import src.text.generate`n`ndef main() -> `"i32`":`n    print(`"OK`")`n    return 0"
+[System.IO.File]::WriteAllText("src\text\_probe.tkv", $v)
+& D:\TokenVector\Release\dist\tkvc-tv.exe src\text\_probe.tkv "$env:TEMP\p.exe" main
+Remove-Item src\text\_probe.tkv
 # nho: import resolve ban colocated CUNG THU MUC - sua file canonical thi copy sang cac ban tv.*.tkv
 ```

@@ -1,27 +1,27 @@
-# TokenVector Language Syntax Specification: Inference Module
+﻿# TokenVector Language Syntax Specification: Inference Module
 
 This file documents the syntax that `TokenVector.Inference` actually uses. The
 previous version of this file showed an API that does not exist
-(`tv.inference.load_onnx`, `tensor.zeros`, `NDArray`); it had been reduced to
+(`src.inference.load_onnx`, `tensor.zeros`, `NDArray`); it had been reduced to
 whitespace by an accidental overwrite.
 
 ## 1. Imports
 ```tokenvector
-import tv.runtime.session
-import tv.onnx.parser
-import tv.onnx.translator
+import src.runtime.session
+import src.onnx.parser
+import src.onnx.translator
 ```
 
 **Two rules that bite everyone:**
 
 - **Module-level constants are NOT importable.** Only functions and records cross
   module boundaries. Redeclare `OperatorType_*` and `ActivationFunction_*` in every
-  file that uses them; take the values from `tv/runtime/session.tkv` and
-  `tv/optimization/kernels.tkv`.
+  file that uses them; take the values from `src/runtime/session.tkv` and
+  `src/optimization/kernels.tkv`.
 - **A record's `__init__` is skipped at compile time.** Construct records positionally
   in field order, one argument per non-container field, and finish initialization in a
   factory that assigns the container fields by hand (see
-  `new_embedded_server` in `tv/server/embedded_server.tkv`).
+  `new_embedded_server` in `src/server/embedded_server.tkv`).
 
 ## 2. Tensor buffers
 There is no `NDArray` and no `tensor.zeros`. A tensor is a flat `list[f32]`.
@@ -69,4 +69,4 @@ def scale(a: "list[f32]", n: "i64") -> "f32":
 Doubles are the only string delimiters in expressions. `len()` returns `TkvInt`, so
 cast it before using it as a `while` bound or you get an infinite loop.
 
-Runnable reference: `tv/examples/quickstart.tkv`.
+Runnable reference: `src/examples/quickstart.tkv`.

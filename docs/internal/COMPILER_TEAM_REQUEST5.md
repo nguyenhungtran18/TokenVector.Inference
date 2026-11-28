@@ -82,11 +82,11 @@ không thêm builtin bắt buộc.
    khi có annotation riêng; nếu thêm opt-in reduction nhanh thì phải expose kiểu
    contract rõ để repo chọn tolerance.
 4. Mẫu ngữ cảnh production (dùng để test tự nhiên, không cần viết lại):
-   - `_b64`/`_b32` + `_a64`/`_a32` trong [tv/tests/_f32p.tkv](../tv/tests/_f32p.tkv)
+   - `_b64`/`_b32` + `_a64`/`_a32` trong [src/tests/_f32p.tkv](../src/tests/_f32p.tkv)
      (BUILD copy + zero-fill + ACC — đã có sẵn harness A/B 3 case);
-   - `gpt2_unflatten` ([tv/training/gpt2_train.tkv](../tv/training/gpt2_train.tkv)),
-     `_zr_one`/`zero_grad`, `_norm_groups` ([tv/training/trainer.tkv](../tv/training/trainer.tkv)),
-     vòng `gflat[o_wpe + k]` ([tv/training/gpt2_ref.tkv](../tv/training/gpt2_ref.tkv)).
+   - `gpt2_unflatten` ([src/training/gpt2_train.tkv](../src/training/gpt2_train.tkv)),
+     `_zr_one`/`zero_grad`, `_norm_groups` ([src/training/trainer.tkv](../src/training/trainer.tkv)),
+     vòng `gflat[o_wpe + k]` ([src/training/gpt2_ref.tkv](../src/training/gpt2_ref.tkv)).
 
 ## 4. Acceptance (theo plan — chốt số, không nhận chung chung)
 

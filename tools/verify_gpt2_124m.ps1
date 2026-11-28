@@ -8,12 +8,12 @@
 #   powershell -NoProfile -File tools\verify_gpt2_124m.ps1 -Regen         # sinh lai fixture
 #   powershell -NoProfile -File tools\verify_gpt2_124m.ps1 -FixDir D:\tv124m
 #
-# Fixture mac dinh: tv\tests\fixtures-124m (trong repo, .gitignore — khong
+# Fixture mac dinh: src\tests\fixtures-124m (trong repo, .gitignore — khong
 # push len GitHub duoc vi file 119-231MB vuot gioi han 100MB khong co LFS).
 #
 # - Fixture ~2.3 GB text (shard 15M gia tri/man - file >~594MB bi .NET
 #   OutOfMemoryException luc split, da do 19-10-2026) nam NGOAI repo.
-# - Gate doc duong dan qua pointer tv\tests\g2_full_dir.txt (argv() khong
+# - Gate doc duong dan qua pointer src\tests\g2_full_dir.txt (argv() khong
 #   hoat dong tren build tkvc hien tai - da probe: argc=0).
 # - Khong co python/torch/transformers va chua co fixture -> SKIP (exit 0).
 # - Exit: 0 = khong FAIL (SKIP duoc phep), 1 = co FAIL.
@@ -29,12 +29,12 @@ $root = Split-Path -Parent $PSScriptRoot
 # Mac dinh: thu muc 124m trong repo (da .gitignore) — khong dung %TEMP% nua
 # (TEMP hay bi don boi he dieu hanh -> gate SKIP bat ngo). -FixDir van cho
 # phep chi vao thu muc khac.
-if ($FixDir -eq "") { $FixDir = Join-Path $root "tv\tests\fixtures-124m" }
+if ($FixDir -eq "") { $FixDir = Join-Path $root "src\tests\fixtures-124m" }
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
 $reports = Join-Path $root "reports"
 if (-not (Test-Path -LiteralPath $reports)) { New-Item -ItemType Directory -Path $reports | Out-Null }
 $reportPath = Join-Path $reports ("gpt2-124m-" + $stamp + ".md")
-$pointer = Join-Path $root "tv\tests\g2_full_dir.txt"
+$pointer = Join-Path $root "src\tests\g2_full_dir.txt"
 $compiler = "D:\TokenVector\Release\dist\tkvc-tv.exe"
 
 $NL = "`n"
@@ -98,7 +98,7 @@ if (-not (Test-Path -LiteralPath $compiler)) {
     Add-Result "3-gate" "SKIP" ("khong tim thay compiler: " + $compiler)
 } else {
     $exe = Join-Path $env:TEMP ("gpt2_full_tests_" + $stamp + ".exe")
-    $cLog = (& $compiler "tv\tests\gpt2_full_tests.tkv" $exe "main" 2>&1 | Out-String)
+    $cLog = (& $compiler "src\tests\gpt2_full_tests.tkv" $exe "main" 2>&1 | Out-String)
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $exe)) {
         Add-Result "3-gate" "FAIL" "compile loi"
         $lines += ($FO + $cLog.Trim() + $FC)
@@ -123,7 +123,7 @@ if (-not (Test-Path -LiteralPath $compiler)) {
 # ==== [4/4] GATE NHO KHONG HOI QUY =====================================
 Write-Host "[4/4] Gate nho (gpt2_tests) khong hoi quy ..."
 $exe2 = Join-Path $env:TEMP ("gpt2_small_" + $stamp + ".exe")
-$c2 = (& $compiler "tv\tests\gpt2_tests.tkv" $exe2 "main" 2>&1 | Out-String)
+$c2 = (& $compiler "src\tests\gpt2_tests.tkv" $exe2 "main" 2>&1 | Out-String)
 if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $exe2)) {
     Add-Result "4-small" "FAIL" "compile loi"
 } else {

@@ -1,4 +1,4 @@
-# TRACKED PLAN — TokenVector.Inference vs PyTorch (2026-11-14)
+﻿# TRACKED PLAN — TokenVector.Inference vs PyTorch (2026-11-14)
 
 > **Nguyên tắc đo:** mọi con số đều từ protocol công bằng — cùng VM, cùng input, seed 7,
 > 2 thread CPU, xen kẽ x3, median. Loss ≠ torch (init khác; FLOPs giống). Không so sánh
@@ -119,7 +119,7 @@ Giải nghĩa: LMHead + attention backward (= reshape + 3-4 GEMM) chiếm >60% b
       chưa ghi → gradient sai im lặng (dw_qkv lệch 6.3e-3, dw_proj 4.6e-2;
       tái hiện local 2026-11-14). Fix: fallback tính bù qkv ngay ở nhánh fail
       (chỉ khi ATen rc≠0, đường ATen thành công không tốn phí). Test hồi quy
-      `tv/tests/gpt2_attn_bwd_gflat_fallback.tkv` — 5 case, FAIL 3 case trên
+      `src/tests/gpt2_attn_bwd_gflat_fallback.tkv` — 5 case, FAIL 3 case trên
       code cũ, PASS sau fix; C vs A lệch 6.3e-3 → 5.96e-07. **Chưa gate Colab.**
 - [x] **[A4b]** Rebuild `demo/bseq.dll` từ source đã fix (2026-11-14):
       `out/bseq_new.exe` rc=0 (IL có thêm `gpt2_linear` bù qkv ở nhánh ATen-fail,
@@ -216,4 +216,4 @@ Giải nghĩa: LMHead + attention backward (= reshape + 3-4 GEMM) chiếm >60% b
 | `docs/HANDOFF.md` | Nhật ký mọi bước; không xóa |
 | `Notebook` = `demo/colab_bench_ai_gpu.ipynb` | Single source of truth cho bench (Colab) |
 | `docs/PLAN_FWD_BWD_TORCH_PARITY.md` | Giải thích gap vs torch (threads), kế hoạch đóng gap |
-| `tv/tests/simd_bench_124m_seq.tkv` + `demo/bseq.dll` | Bench native/Windows dev; đọc `_seq_cfg.txt` (seq, threads) |
+| `src/tests/simd_bench_124m_seq.tkv` + `demo/bseq.dll` | Bench native/Windows dev; đọc `_seq_cfg.txt` (seq, threads) |

@@ -1,4 +1,4 @@
-# YÊU CẦU COMPILER TEAM #7 — BỎ TkvInt CEREMONY TRONG THÂN VÒNG VECTOR (TYPED-LOCAL/LICM)
+﻿# YÊU CẦU COMPILER TEAM #7 — BỎ TkvInt CEREMONY TRONG THÂN VÒNG VECTOR (TYPED-LOCAL/LICM)
 
 **Ngày:** 2026-10-28 · **Nguồn:** HANDOFF §0.55 (verify request #6) + probe `_p6kv`/`_p6off`
 **Đối tượng:** Compiler team (tkvc codegen P6) · **Ưu tiên:** cao — đây là nút thắt
@@ -115,9 +115,9 @@ từng chỗ** (`off: "i64"`) như stopgap — nhưng đó là việc phía repo
 
 ### Mẫu ngữ cảnh để test (đo trên chính cái này)
 - `_step124` copy-back (`d[j] = opt.p[off+j]` — 124M ptu/bước, `off` hiện là TkvInt);
-- `gpt2_unflatten` 148-slice ([tv/training/gpt2_train.tkv](../tv/training/gpt2_train.tkv));
-- `_p6kv` 2 arm + `_p6off` 3 arm ([tv/tests/_p6kv.tkv](../tv/tests/_p6kv.tkv),
-  [tv/tests/_p6off.tkv](../tv/tests/_p6off.tkv)) — đã có sẵn harness best-of-3 + bit check.
+- `gpt2_unflatten` 148-slice ([src/training/gpt2_train.tkv](../src/training/gpt2_train.tkv));
+- `_p6kv` 2 arm + `_p6off` 3 arm ([src/tests/_p6kv.tkv](../src/tests/_p6kv.tkv),
+  [src/tests/_p6off.tkv](../src/tests/_p6off.tkv)) — đã có sẵn harness best-of-3 + bit check.
 
 ## 4. Acceptance (chốt số, 2 mức micro/production)
 

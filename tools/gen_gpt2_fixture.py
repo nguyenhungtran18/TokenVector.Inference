@@ -17,12 +17,12 @@ Thu nho chi de fixture nho (duoc check-in), con thuat toan thi y nguyen.
 
 Che do 124M (KHONG check-in git, xem docs/internal/HANDOFF.md 0.6 + 0.9):
 
-    python tools/gen_gpt2_fixture.py --full          # mac dinh: tv/tests/fixtures-124m (da gitignore)
+    python tools/gen_gpt2_fixture.py --full          # mac dinh: src/tests/fixtures-124m (da gitignore)
     python tools/gen_gpt2_fixture.py --full --out D:/tv-gpt2-124m   # cho phep ngoai repo
 
 --full: VOCAB=50257, n_embd=768, n_head=12, n_layer=12, max_pos=1024 (config
 GPT-2 124M that), shard 15M gia tri/man. GUARD: tu choi exit 2 neu --out nam
-TRONG repo NHUNG khac tv/tests/fixtures-124m (khong de fixture 2.3 GB lo vao
+TRONG repo NHUNG khac src/tests/fixtures-124m (khong de fixture 2.3 GB lo vao
 git). Khong co --full -> van la ban thu nho, khong doi hanh vi cua
 verify_parity.ps1.
 """

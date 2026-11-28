@@ -1,6 +1,6 @@
-# YÊU CẦU COMPILER TEAM #10 — cắt 117 ms/lớp trong `gpt2_attention_bwd` + `gpt2_mlp_bwd` (native true-k + fused dw)
+﻿# YÊU CẦU COMPILER TEAM #10 — cắt 117 ms/lớp trong `gpt2_attention_bwd` + `gpt2_mlp_bwd` (native true-k + fused dw)
 
-**Ngày:** 2026-11-01 · **Nguồn:** HANDOFF §0.60 + probe `tv/tests/_am4.tkv` (mới) + PLAN_TO_LE_1X §H2/H5
+**Ngày:** 2026-11-01 · **Nguồn:** HANDOFF §0.60 + probe `src/tests/_am4.tkv` (mới) + PLAN_TO_LE_1X §H2/H5
 **Đối tượng:** Compiler team (native runtime + builtin/ABI) · **Ưu tiên:** cao — bucket lớn nhất còn lại
 **KHÁC #7/#8/#9:** lần này **KHÔNG phải việc của matcher P6**. Vector hoá đã xong (0 `TkvInt::` trong
 mọi thân vòng của `block_bwd`/`attention_bwd`/`mlp_bwd`). Tiền còn lại nằm ở **kernel native + ABI**.
@@ -67,7 +67,7 @@ gọi lồng trong cùng hàm — chênh lệch là do đo đứng riêng vs đo
 
 ## 2. Bằng chứng — phân rã pha (seq8: n=8, h=768, hd=64, ih=3072, 12 head)
 
-`tv/tests/_am4.tkv` — mỗi pha đo riêng với **shape thật**, best-of-3, `now_us` + batching;
+`src/tests/_am4.tkv` — mỗi pha đo riêng với **shape thật**, best-of-3, `now_us` + batching;
 cột "khớp" = tổng các pha so với hàm tổng (chênh = phần chưa phân bổ: softmax loop, packing,
 writeback trong head loop, overhead gọi hàm).
 
@@ -216,7 +216,7 @@ với Ask A. Nếu phải chọn 1, chọn **Ask A** (rủi ro thấp hơn, cùn
 
 ```bash
 cd D:/TokenVector.Inference
-/D/TokenVector/Release/dist/tkvc-tv.exe tv/tests/_am4.tkv out/r9_am4.exe main
+/D/TokenVector/Release/dist/tkvc-tv.exe src/tests/_am4.tkv out/r9_am4.exe main
 cp out/r9_am4.exe out/r9_am4_n10.dll
 cp out/_am.runtimeconfig.json out/r9_am4_n10.runtimeconfig.json
 dotnet out/r9_am4_n10.dll          # in ra từng pha của 2 hàm + tổng 2 hàm

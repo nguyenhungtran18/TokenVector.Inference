@@ -1,6 +1,6 @@
-# YÊU CẦU COMPILER TEAM #4 — ĐIỀU TRA `adamw_step_glm` (n=124M) + ĐÍNH CHỈNH SỐ COPY-BACK
+﻿# YÊU CẦU COMPILER TEAM #4 — ĐIỀU TRA `adamw_step_glm` (n=124M) + ĐÍNH CHỈNH SỐ COPY-BACK
 
-**Ngày:** 2026-10-27 · **Nguồn:** HANDOFF §0.53 (Phase B) · **Repro:** `tv/tests/_gl1.tkv`
+**Ngày:** 2026-10-27 · **Nguồn:** HANDOFF §0.53 (Phase B) · **Repro:** `src/tests/_gl1.tkv`
 **Ghép với:** đơn #3 §2.2 (số copy-back) — đơn Phase C tách thành **#5**
 
 Hai mục: **(A)** `adamw_step_glm` chậm trong production bench nhưng KHÔNG chậm khi đo
@@ -50,7 +50,7 @@ Cùng input, xen kẽ 3 vòng best-of, warmup trước — `adamw_step_glm` **nh
 
 ### A4. Repro cho team
 
-- **Call trực tiếp:** `tkvc-tv.exe tv/tests/_gl1.tkv out/gl1.exe main && ./out/gl1.exe`
+- **Call trực tiếp:** `tkvc-tv.exe src/tests/_gl1.tkv out/gl1.exe main && ./out/gl1.exe`
   (máy này — source đầy đủ trong `_gl1.tkv`, tự chứa, 0 thay đổi code train).
 - **Production bench:** `powershell out/ab_bench_pb.ps1 -Seq 1024 -Reps 3
   -ExeA out/bseq_pb0.exe -ExeB out/bseq_pb1.exe` (pb1 = có glm).

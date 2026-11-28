@@ -1,4 +1,4 @@
-# PLAN BEAT PYTORCH — TRẠNG THÁI 2026-11-11: WIN CONDITION ĐÃ ĐẠT
+﻿# PLAN BEAT PYTORCH — TRẠNG THÁI 2026-11-11: WIN CONDITION ĐÃ ĐẠT
 
 > Banner (2026-11-11): mục tiêu "full step seq1024 ≤ torch" **đã đạt**:
 > **4016 ms** vs torch 4061.1 (cùng phiên, `benchmark/BENCHMARKS.md` §9.22); loss EXACT;
@@ -118,7 +118,7 @@ Con thieu ~415 ms de dat win condition seq1024 (muc 3) ma KHONG dung bit-exact.
 Neu dua seq1024 ve < 4600 ma PyTorch re-measure van ~4190 thi con thieu ~400 ms -> Pha 2.
 
 ### 5.2 Pha 2 - Managed glue: simd_add list wrapper - DA LAM (HANDOFF s0.123)
-- Probe tv/tests/_glue.tkv: glue-floor ~0.75 us/call; LN obuf ~0.86 ms/call;
+- Probe src/tests/_glue.tkv: glue-floor ~0.75 us/call; LN obuf ~0.86 ms/call;
   simd_add 5.2 ms -> 0.328 ms/call (~16x): wrapper AddLF32/SubLF32/MulLF32 doi sang
   pin _items + n=min(get_Count()) + calli unmanaged (kem managed AddF32 fallback).
 - Compiler selfhost (vong) IL_IDENTICAL; trainer 15/15; gate 9/10 (pack/gap pre-existing);
@@ -198,7 +198,7 @@ Mục tiêu: viết/cải thiện native SDPA backward trên AVX2+FMA đủ nhan
 ### 6.5 Phạm vi công việc (giấy tờ)
 Các file sẽ chạm:
 - `Release/tools/simd_native/tkv_flash_attn.c` — sẽ fill exp_sum_row_fast selection + mask blending; có thể tách pass-2 thành 2-pass fused khi nhảy sàn.
-- `tv/training/tv.training.gpt2_ref124.tkv` + `tv/tests/tv.training.gpt2_ref124.tkv` (mirror) — chỉ Phase 3.
+- `src/training/src.training.gpt2_ref124.tkv` + `src/tests/src.training.gpt2_ref124.tkv` (mirror) — chỉ Phase 3.
 - `Release/runtime/tkv_simd_native.dll` — rebuild theo mỗi commit.
 - Commit series theo phase cho phép revert clean nếu Phase 2 fails quality gate.
 

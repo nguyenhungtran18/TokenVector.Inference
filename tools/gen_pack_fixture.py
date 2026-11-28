@@ -1,8 +1,8 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Sinh fixture PACKING + SHARD cho G3 (data pipeline).
 
-Day la IMPLEMENTATION THAM CHIEU cua spec trong tv/data/dataset.tkv —
+Day la IMPLEMENTATION THAM CHIEU cua spec trong src/data/dataset.tkv —
 file nay va .tkv phai doi xung CHINH XAC tung buoc (cung hang so):
 
   Packing:  concat cac doc theo thu tu; moi doc ket thuc bang eos_id
@@ -167,7 +167,7 @@ def main():
 
     lines = []
     lines.append("# G3 packing+shard fixture - sinh boi tools\\gen_pack_fixture.py")
-    lines.append("# (reference impl, doi xung voi tv/data/dataset.tkv - cung hang so)")
+    lines.append("# (reference impl, doi xung voi src/data/dataset.tkv - cung hang so)")
     lines.append("#sec params")
     lines.append("seq_len=%d eos=%d shard_size=%d n_shards=%d seed_a=%d seed_b=%d "
                  "sample_seq_len=%d n_docs=%d"

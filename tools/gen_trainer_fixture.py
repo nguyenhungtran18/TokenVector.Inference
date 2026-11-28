@@ -1,9 +1,9 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Sinh fixture G4 TRAINER: AdamW + warmup/cosine + clip norm + grad accumulation.
 
 Implementation THAM CHIEU (PyTorch) — phai doi xung CHINH XAC tung buoc voi
-`tv/training/trainer.tkv`:
+`src/training/trainer.tkv`:
 
   Model:  MLP 4 -> 8 (ReLU) -> 3, cross-entropy mean.
           W1 [8,4] row-major, b1 [8], W2 [3,8] row-major, b2 [3]  (67 tham so)
@@ -210,7 +210,7 @@ def main():
 
     lines = []
     lines.append("# G4 trainer fixture - sinh boi tools\\gen_trainer_fixture.py")
-    lines.append("# (PyTorch reference, doi xung voi tv/training/trainer.tkv)")
+    lines.append("# (PyTorch reference, doi xung voi src/training/trainer.tkv)")
     lines.append("#sec params")
     lines.append("in=%d hid=%d out=%d n_param=%d warmup=%d total=%d lr_max=%.9g "
                  "lr_min=%.9g wd=%.9g b1=%.9g b2=%.9g eps=%.9g clip=%.9g "

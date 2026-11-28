@@ -1,10 +1,10 @@
-# PLAN — .tkv fwd+bwd tiến gần tốc độ torch (2026-11-16)
+﻿# PLAN — .tkv fwd+bwd tiến gần tốc độ torch (2026-11-16)
 
 **Mục tiêu:** đo lại và đóng gap .tkv vs torch CPU trên cùng máy/thread; verify rằng
 ".tkv chậm hơn torch" trên Colab không phải do code, mà do (hoặc không phải chỉ)
 thread mismatch và GPU bridge research.
 
-**Đối tượng:** GPT-2 124M, seq=1024, `tv/tests/simd_bench_124m_seq.tkv`, loss EXACT mode 0.
+**Đối tượng:** GPT-2 124M, seq=1024, `src/tests/simd_bench_124m_seq.tkv`, loss EXACT mode 0.
 
 **Không làm:** rewrite runtime; đổi compiler / native layer trừ khi phép trừ ROI lớn hơn 5%.
 

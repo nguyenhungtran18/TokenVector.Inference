@@ -11,7 +11,7 @@
 
 ## 2. Ask A — H2: dọn `TkvInt::` trong `gpt2_block_bwd`
 
-- File: `tv/training/gpt2_ref.tkv` / `gpt2_ref124` mirrors, hàm `gpt2_block_bwd`.
+- File: `src/training/gpt2_ref.tkv` / `gpt2_ref124` mirrors, hàm `gpt2_block_bwd`.
 - Baseline: **48 lệnh `TkvInt::`** còn sót (§0.58 mục 5).
 - Yêu cầu:
   1. Dọn nốt ceremony #7 trong `gpt2_block_bwd`.

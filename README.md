@@ -54,7 +54,7 @@ a GPT-2 124M training engine whose GPU full-step is now **faster than PyTorch**
 ## Repository layout
 
 ```
-tv/            TokenVector sources (engine)
+src/            TokenVector sources (engine)
   runtime/     graph runtime, session, arena, SIMD matmul (.tkv)
   training/    autograd, AdamW/clip, GPT-2 124M reference (.tkv)
   tests/       gate suites (fixtures not committed; see below)
@@ -78,12 +78,12 @@ GPT-2 124M parity fixtures (~2.3 GB) are **not in git**; regenerate with
 $tkvc = "D:\TokenVector\Release\dist\tkvc-tv.exe"
 
 # Inference quickstart (graph -> session -> one forward pass)
-& $tkvc tv/examples/quickstart.tkv benchmark/quickstart.exe main
+& $tkvc src/examples/quickstart.tkv benchmark/quickstart.exe main
 Set-Content benchmark/quickstart.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/quickstart.exe      # prints: Y[0] = 2.25  /  quickstart: OK
 ```
 
-The API is graph-based; there is no `tv.inference.load_onnx()` and no
+The API is graph-based; there is no `src.inference.load_onnx()` and no
 `NDArray`. See `USER_GUIDE.md` for the API walkthrough and
 `docs/TOKENVECTOR_SYNTAX_SPEC.md` for the language rules that bite (module-level
 constants are not importable; record `__init__` is skipped; `TkvInt` …).
@@ -100,7 +100,7 @@ powershell -File tools\run_cases.ps1 -Compiler $tkvc
 bash tools/gate_f32.sh
 
 # Trainer gate (MLP, AdamW vs PyTorch reference): 15/15 expected
-& $tkvc tv/tests/trainer_tests.tkv benchmark\trainer_tests.exe main
+& $tkvc src/tests/trainer_tests.tkv benchmark\trainer_tests.exe main
 dotnet benchmark\trainer_tests.exe
 ```
 

@@ -1,4 +1,4 @@
-# YÊU CẦU COMPILER TEAM #6 — MỞ RỘNG C1: OFFSET / CONST-FILL / COUNTER RIÊNG
+﻿# YÊU CẦU COMPILER TEAM #6 — MỞ RỘNG C1: OFFSET / CONST-FILL / COUNTER RIÊNG
 
 **Ngày:** 2026-10-27 · **Nguồn:** `docs/COMPILER_TEAM_REQUEST5.md` (Phase C1) + HANDOFF §0.54
 **Đối tượng:** Compiler team (tkvc codegen) · **Ưu tiên:** cao — tiếp nối C1 đã giao, chỉ mở rộng matcher
@@ -32,11 +32,11 @@ C1**, không phải yêu cầu mới.
 **chính là `iv`** (`_p6_chi_so_la_iv`) nên mọi vòng có offset đều tuột:
 
 ```tkv
-# tv/training/gpt2_train.tkv — gpt2_unflatten (copy-back)
+# src/training/gpt2_train.tkv — gpt2_unflatten (copy-back)
 for j in range(len(d)):      d[j] = flat[off + j]        # ← src có offset
-# tv/training/gpt2_ref.tkv — gộp grad embedding
+# src/training/gpt2_ref.tkv — gộp grad embedding
 for k in range(VocabSize*h): gflat[o_wte + k] = ... + dwte.data[k]   # ← dst có offset
-# tv/tests/simd_bench_124m_seq.tkv — _step124 copy-back
+# src/tests/simd_bench_124m_seq.tkv — _step124 copy-back
 for j in range(len(d)):      d[j] = opt.p[off + j]       # ← src có offset
 ```
 
@@ -52,9 +52,9 @@ Hiện bị `len(loads) == 0` **từ chối thẳng** (`_p6_viet_lai_rhs` trả 
 có `f[i]`):
 
 ```tkv
-# tv/training/trainer.tkv — zero_grad / _zr_one (124M ptu/bước, §0.53 bucket)
+# src/training/trainer.tkv — zero_grad / _zr_one (124M ptu/bước, §0.53 bucket)
 for i in range(self.n): self.g[i] = 0.0
-# tv/tests/_f32p.tkv — _b64 zero-fill đuôi tile (nửa thời gian của shape [1] BUILD)
+# src/tests/_f32p.tkv — _b64 zero-fill đuôi tile (nửa thời gian của shape [1] BUILD)
 while j < T: out[dst] = z; dst = dst + 1
 ```
 

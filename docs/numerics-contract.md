@@ -92,4 +92,4 @@ so voi kernel AVX2 noi bo truoc day. Do la **ly do duy nhat** thay doi hop dong:
 | rmsnorm | 1.19e-07 | dat |
 | gelu vs erf | 4.12e-04 | sai — da co `gelu_erf` |
 
-Nguon: fixture `tv/tests/fixtures/` (torch 2.14.0+cpu, fp32, seed 0) va doi chieu `parity_tests.tkv`, `grad_tests.tkv`.
+Nguon: fixture `src/tests/fixtures/` (torch 2.14.0+cpu, fp32, seed 0) va doi chieu `parity_tests.tkv`, `grad_tests.tkv`.

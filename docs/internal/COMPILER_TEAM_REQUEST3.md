@@ -117,7 +117,7 @@ Phase C/D, không thuộc ask này). Target torch 14T: 1190 ms.
 ### Bug C1 — local variable shadowing module global
 
 ```text
-import tv.training.gpt2_ref
+import src.training.gpt2_ref
 
 def main() -> 'i32':
     MaxPos = 1024        # gpt2_ref có global `MaxPos = 1024` — trùng tên local

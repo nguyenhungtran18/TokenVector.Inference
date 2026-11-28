@@ -1,8 +1,8 @@
-# TokenVector.Inference Test Suite Report
+﻿# TokenVector.Inference Test Suite Report
 
 > **2026-11-11 status:** gates that matter today are `tools/gate_f32.sh`
-> (**135/135**, 10 f32 suites), `tv/tests/trainer_tests.tkv` (**15/15**),
-> `tv/tests/gpt2_full_tests.tkv` (**33/33**, needs the out-of-repo 124M
+> (**135/135**, 10 f32 suites), `src/tests/trainer_tests.tkv` (**15/15**),
+> `src/tests/gpt2_full_tests.tkv` (**33/33**, needs the out-of-repo 124M
 > fixture — `python tools/gen_gpt2_fixture.py --full`), and
 > `tools/run_cases.ps1` (**22 pass / 4 fail — identical to baseline**; the
 > 4 failures are `System.Runtime.Intrinsics` missing under .NET Framework;
@@ -14,7 +14,7 @@
 
 ## 1. Summary (historical, 2026-09-28)
 
-- **Suites:** `tv/tests/inference_tests.tkv` (26 cases) and `tv/tests/gap_tests.tkv` (16 cases)
+- **Suites:** `src/tests/inference_tests.tkv` (26 cases) and `src/tests/gap_tests.tkv` (16 cases)
 - **Target language:** TokenVector (`.tkv`)
 - **Runner:** `powershell -File tools\run_cases.ps1`
 - **Last verified:** 2026-09-28 — 26/26 pass, 16/16 pass, 0 crash
@@ -51,7 +51,7 @@ clipping, plus four regression tests for hangs and for the optimization passes.
   C# suite and have not been ported.
 - No concurrency, endurance or zero-GC allocation case: `spawn()` creates no worker, so
   the batcher runs inline and cannot be stressed across threads.
-- No test for the `raw_data` decoding path in `tv/onnx/models.tkv`.
+- No test for the `raw_data` decoding path in `src/onnx/models.tkv`.
 
 ## 5. How to run
 
@@ -61,7 +61,7 @@ powershell -File tools\run_cases.ps1 -Compiler $tkvc
 # f32 gate (the number that must stay 135/135):
 bash tools/gate_f32.sh
 # trainer gate (15/15):
-& $tkvc tv/tests/trainer_tests.tkv out\trainer_tests.exe main
+& $tkvc src/tests/trainer_tests.tkv out\trainer_tests.exe main
 Set-Content benchmark/trainer_tests.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/trainer_tests.exe
 ```

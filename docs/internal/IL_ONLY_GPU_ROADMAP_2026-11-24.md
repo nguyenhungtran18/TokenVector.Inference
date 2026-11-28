@@ -1,4 +1,4 @@
-# Đường GPU IL-only — quyết định và lộ trình (2026-11-24)
+﻿# Đường GPU IL-only — quyết định và lộ trình (2026-11-24)
 
 ## Quyết định của người dùng
 - **Bỏ hoàn toàn artifact C++**: không sinh `.torch.cpp`, không sinh `.cuda.cu`, không viết tay `.cpp/.c` ở lớp bridge lẫn kernel.
@@ -9,7 +9,7 @@
 - Compiler chỉ có 2 đường: `.tkv → IL → ilasm → .NET PE`, hoặc `.tkv → C/C++/CUDA source → gcc/nvcc → .so`.
 - Không có backend sinh PTX/cubin, không có interpreter/VM `.tkv`, không có binding Python↔.NET có sẵn.
 - Autograd GPU hiện **chỉ có trong C++ sinh** (`torch_feature.tkv`: backward/grad/put_grad/zero_grad/fp16 sync).
-  Autograd thuần TokenVector chỉ có trên CPU (`tv/training/{tensor,autograd,tape,ops}.tkv`).
+  Autograd thuần TokenVector chỉ có trên CPU (`src/training/{tensor,autograd,tape,ops}.tkv`).
 - Điểm tựa đã chứng minh: chương trình `.tkv` biên dịch trên Windows **chạy được trên Linux bằng mono** (`docs/linux-portability-spike.md`, 2026-10-17).
   Compiler tự thân thì mono chạy không được (IL `stloc.s 63`) — chỉ cần chạy PE sản phẩm, không cần compiler trên Colab.
 - Mốc hiện tại cần bảo vệ: `TokenVector@9ccc17b`, `TokenVector.CudaBackend@92a2349`,

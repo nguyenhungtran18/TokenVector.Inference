@@ -1,4 +1,4 @@
-# Build and Output Folders
+﻿# Build and Output Folders
 bin/
 obj/
 TestResults/
@@ -22,18 +22,18 @@ $RECYCLE.BIN/
 *~
 
 # Generated dotted import copies emitted next to a root-level build target
-# (e.g. tv.runtime.session.tkv). These are STALE duplicates of the canonical
-# sources under tv/ and stdlib/ - several had already drifted. Never edit or
+# (e.g. src.runtime.session.tkv). These are STALE duplicates of the canonical
+# sources under src/ and stdlib/ - several had already drifted. Never edit or
 # commit them; sync the canonical file instead.
-/tv.*.tkv
+/src.*.tkv
 
 # Scratch output cua test (pack_tests.tkv ghi shard vao day)
-/tv/tests/_tmp_*/
+/src/tests/_tmp_*/
 
 # Cau hinh runtime cho bench/probe theo seq va probe do luong (ghi de khi
 # chay — khong commit; xem header cua file .tkv de biet cach tao)
-/tv/tests/_seq_cfg.txt
-/tv/tests/_thr_cfg.txt
+/src/tests/_seq_cfg.txt
+/src/tests/_thr_cfg.txt
 
 # Build output cua probe/bench (exe + IL + log), 25 MB
 # Benchmark scratch — tracked: scripts (.py/.ps1) + committed logs; everything else ignored
@@ -52,10 +52,10 @@ $RECYCLE.BIN/
 .freebuff/
 
 # Gate 124M: pointer duong dan fixture ngoai repo (runtime file)
-tv/tests/g2_full_dir.txt
+src/tests/g2_full_dir.txt
 
 # Fixture GPT-2 124M (~2.3 GB, sinh bang gen_gpt2_fixture.py --full) — NGOAI git
-tv/tests/fixtures-124m/
+src/tests/fixtures-124m/
 # Perch session metadata (khong phai source)
 .perch/
 

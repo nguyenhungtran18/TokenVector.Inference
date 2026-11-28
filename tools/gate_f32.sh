@@ -1,4 +1,4 @@
-#!/bin/bash
+﻿#!/bin/bash
 # Gate 135/135 — 9 suite nho (102) + gpt2_full (33), compiler tkvc-tv.exe
 # Cach dung: bash tools/gate_f32.sh
 #
@@ -64,7 +64,7 @@ run_bin() {
 run_suite() {
   local name="$1" src="$2" expect="$3"
   echo "== $name =="
-  if ! "$TKVC" "tv/tests/$src" "out/g_$name.exe" main > "out/gate_$name.build.log" 2>&1; then
+  if ! "$TKVC" "src/tests/$src" "out/g_$name.exe" main > "out/gate_$name.build.log" 2>&1; then
     SUMMARY+=("$name: BUILD FAIL")
     fails_total=$((fails_total + 1))
     tail -3 "out/gate_$name.build.log"

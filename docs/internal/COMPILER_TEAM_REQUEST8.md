@@ -1,10 +1,10 @@
-# YÊU CẦU COMPILER TEAM #8 — MỞ MATCHER P6 CHO THÂN NÊN NHIỀU CÂU (block_bwd)
+﻿# YÊU CẦU COMPILER TEAM #8 — MỞ MATCHER P6 CHO THÂN NÊN NHIỀU CÂU (block_bwd)
 
 **Ngày:** 2026-10-28 · **Nguồn:** HANDOFF §0.52 (phân rã BWD) + §0.55 (IL sau #6)
 **Đối tượng:** Compiler team (tkvc codegen P6) · **Ưu tiên:** cao — bucket lớn nhất
 còn lại của BWD (≈2244 ms/bước seq8, §0.52)
 **Bằng chứng chính:** phân rã BWD 4922 ms (§0.52) · IL `bseq_c6` (§0.55) · shape
-thật trong [gpt2_ref.tkv](../tv/training/gpt2_ref.tkv) (`gpt2_layernorm_bwd`,
+thật trong [gpt2_ref.tkv](../src/training/gpt2_ref.tkv) (`gpt2_layernorm_bwd`,
 `gpt2_linear_bwd`)
 
 ---

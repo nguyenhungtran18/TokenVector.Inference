@@ -1,4 +1,4 @@
-# Feature Comparison: TokenVector.Inference vs ONNX Runtime vs llama.cpp vs PyTorch
+﻿# Feature Comparison: TokenVector.Inference vs ONNX Runtime vs llama.cpp vs PyTorch
 
 > Phạm vi: so sánh **chức năng** (làm được gì), không phải tốc độ. Toàn bộ nguồn trong repo là
 > TokenVector (`.tkv`, 640+ file kể cả bản mirror sinh tự động, ~205 nghìn dòng); binary đã biên dịch P/Invoke
@@ -7,7 +7,7 @@
 > Host intrinsics chỉ còn cho cấp phát thô, OS/HTTP/JSON/time-threads, file/network IO, và
 > byte codec (protobuf/utf8/FP8/FP16-bitcast).
 > Chỉ đo tốc độ theo recipe ở `benchmark/BENCHMARKS.md` §1 (124M fwd/bwd/step; torch cùng phiên) —
-> `tv/benchmarks/compare_rivals.tkv` là smoke suite legacy, không phải nguồn đo.
+> `src/benchmarks/compare_rivals.tkv` là smoke suite legacy, không phải nguồn đo.
 
 Chú thích: (✅) có · (giới hạn) một phần · (thiếu) chưa có
 
@@ -78,7 +78,7 @@ Số đo tốc độ nằm ở `benchmark/BENCHMARKS.md` §9 (hiện tại: §9.
 
 **Đã đóng trong đợt TRIZ này:** (1) LoRA + CheckpointArena, (2) HAL + kernel lane-abstract, (3) string-as-bytes + Scan driver/unroll tĩnh, (4) gated Q2_K/Q3_K/Q6_K + graph ViT, (5) tree-speculative + prefix-skip + beam. Op phủ thêm: `StringConcat`/`StringEqual`/`StringLength` (bảng `str_values`), `Scan` unroll tĩnh (trip ≤ 128); GGUF đọc Q2_K/Q3_K/Q6_K theo layout ggml + structural check + roundtrip self-gate.
 
-**Bốn gap đã có regression runner** (`tv/tests/gap_tests.tkv`): SIMT matmul, dynamic-shape specialization, remap tên weight ViT SafeTensors, pretrain gradient clipping, và backend dispatch; build và chạy thực tế đều PASS.
+**Bốn gap đã có regression runner** (`src/tests/gap_tests.tkv`): SIMT matmul, dynamic-shape specialization, remap tên weight ViT SafeTensors, pretrain gradient clipping, và backend dispatch; build và chạy thực tế đều PASS.
 
 - **Seam backend TokenVector** (`runtime/backend.tkv`): chọn provider và dispatch CPU/SIMT trên kernel thuần `.tkv`. `backend_status()` phân biệt `available`, `simulated` và `unavailable`. CUDA và OpenCL được báo **unavailable** — không có backend GPU trong runtime này.
 
@@ -87,7 +87,7 @@ Số đo tốc độ nằm ở `benchmark/BENCHMARKS.md` §9 (hiện tại: §9.
 2. **Compute GPU/NPU.** `.tkv` không có cấu trúc GPU (thread block, shared memory, MMA, launch kernel). Backend GPU = mở rộng **compiler** tv (repo chính) + shim CUDA/TensorRT/QNN. `device.tkv`/`hal.tkv` fail loud; `HalDispatch` là seam đăng ký khi có backend.
 3. **Sequence container + image ops + Scan động.** String đã chạy trên `str_values` + UTF-8 (`string_tensor.tkv`); Scan tĩnh unroll khi trip ≤ 128. Còn thiếu: kiểu sequence độ dài biến đổi cho Sequence*, codec image, Scan trip phụ thuộc runtime (cần primitive loop thật hoặc compiler).
 4. **IQ/TQ + weight vision + mmap shard.** Q2_K/Q3_K/Q6_K decode theo layout ggml bit-exact sau self-gate; IQ/TQ chưa có vector tham chiếu trong repo (vẫn raise loud — đúng). Vision graph builder đã có, thiếu weight thật. mmap shard cần intrinsic memory-map + index đa shard.
-5. **Đo lại benchmark.** Số đo latency training nằm ở `benchmark/BENCHMARKS.md` §9 (hiện tại: §9.21–§9.22 — `benchmark/bseq_post14.exe` build bằng `D:\TokenVector\Release\dist\tkvc-tv.exe`, torch đo cùng phiên). `tv/benchmarks/compare_rivals.tkv` vẫn là smoke suite legacy — các hằng số ORT/TORCH trong đó là literal, không phải phép đo.
+5. **Đo lại benchmark.** Số đo latency training nằm ở `benchmark/BENCHMARKS.md` §9 (hiện tại: §9.21–§9.22 — `benchmark/bseq_post14.exe` build bằng `D:\TokenVector\Release\dist\tkvc-tv.exe`, torch đo cùng phiên). `src/benchmarks/compare_rivals.tkv` vẫn là smoke suite legacy — các hằng số ORT/TORCH trong đó là literal, không phải phép đo.
 
 ## 8. Khi nào chọn ai
 
@@ -100,14 +100,14 @@ Số đo tốc độ nằm ở `benchmark/BENCHMARKS.md` §9 (hiện tại: §9.
 
 ```powershell
 $tkvc = "D:\TokenVector\Release\dist\tkvc-tv.exe"
-& $tkvc tv/examples/quickstart.tkv benchmark/quickstart.exe main
+& $tkvc src/examples/quickstart.tkv benchmark/quickstart.exe main
 Set-Content benchmark/quickstart.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/quickstart.exe     # Y[0] = 2.25 / quickstart: OK
 ```
 
-API làm việc trên **graph** — không có `tv.inference.load_onnx()`, không `NDArray`, không
+API làm việc trên **graph** — không có `src.inference.load_onnx()`, không `NDArray`, không
 `tensor.zeros`. Dựng `ExecutionGraph`, rồi `session_from_graph(g, 1)` và
-`session.run_single(x, "X", "Y")`. Xem `USER_GUIDE_VI.md` và `tv/examples/quickstart.tkv`
+`session.run_single(x, "X", "Y")`. Xem `USER_GUIDE_VI.md` và `src/examples/quickstart.tkv`
 cho snippet đầy đủ, và `docs/HANDOFF.md` cho các stub chưa nối.
 
 Dòng CPU mô tả cái mà mã *đang là* (kernel native AVX2/FMA qua DLL đồng hành; fallback scalar `.tkv` làm tham chiếu ngữ nghĩa; arena chưa zero-GC). Số đo xem `benchmark/BENCHMARKS.md` §9.22 (cùng phiên với torch; full step 0.989× @seq1024).

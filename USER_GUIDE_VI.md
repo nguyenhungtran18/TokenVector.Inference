@@ -8,17 +8,17 @@ lượng tử hóa INT8/INT4/FP8, và micro-batcher trong process. Mọi thứ d
 ## 2. Build và chạy ví dụ nhanh
 ```powershell
 $tkvc = "D:\TokenVector\Release\dist\tkvc-tv.exe"
-& $tkvc tv/examples/quickstart.tkv benchmark/quickstart.exe main
+& $tkvc src/examples/quickstart.tkv benchmark/quickstart.exe main
 Set-Content benchmark/quickstart.runtimeconfig.json '{"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}'
 dotnet benchmark/quickstart.exe      # Y[0] = 2.25 / quickstart: OK
 ```
 
 ## 3. Dựng và chạy graph
-Không có `NDArray` và không có `tv.inference.load_onnx()`. Tensor là `list[f32]` phẳng,
+Không có `NDArray` và không có `src.inference.load_onnx()`. Tensor là `list[f32]` phẳng,
 session đến từ một `ExecutionGraph`.
 
 ```tokenvector
-import tv.runtime.session
+import src.runtime.session
 
 # Hằng số cấp module không import được giữa module; phải khai báo lại.
 OperatorType_FusedLinear = 2
@@ -54,9 +54,9 @@ cho tên thì tự lấy input/output đầu tiên của graph.
 được vì `parser_read_bytes` là stub trả `""`.
 
 ```tokenvector
-import tv.onnx.parser
-import tv.onnx.translator
-import tv.runtime.session
+import src.onnx.parser
+import src.onnx.translator
+import src.runtime.session
 
 model = parse_bytes(buf)      # buf: nội dung file ONNX
 g = translate(model)
@@ -65,13 +65,13 @@ session = session_from_graph(g, 1)
 
 ## 5. Lượng tử hóa Mô hình (PTQ)
 ```tokenvector
-import tv.quantization.engine
-import tv.quantization.types
+import src.quantization.engine
+import src.quantization.types
 
 p = calibrate_minmax(x, 1)
 xi = _nd_i8(len(x))
 quantize_int8_symmetric(x, xi, p.scale)
-# INT4 / FP8 E4M3+E5M2 / FP16: xem tv/quantization/*.tkv
+# INT4 / FP8 E4M3+E5M2 / FP16: xem src/quantization/*.tkv
 ```
 
 ## 6. Micro-batching
@@ -79,7 +79,7 @@ quantize_int8_symmetric(x, xi, p.scale)
 nên micro-batching thực chất chưa gộp batch.
 
 ```tokenvector
-import tv.server.batcher
+import src.server.batcher
 # __init__ của record BỊ BỎ QUA lúc biên dịch, nên session phải được thêm vào
 # pool bằng tay - đó là điều factory này làm.
 b = new_dynamic_batcher_with_session(session, 32, 200, 10000)

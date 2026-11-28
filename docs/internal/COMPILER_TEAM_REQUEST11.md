@@ -1,8 +1,8 @@
-**TRẠNG THÁI 2026-11-11:** Giả thuyết khóa (lock hypothesis §8.1) **đã bị bác** — 328 → 312 ms, trong nhiễu. Các Ask A′/B′/C′ chưa ghi nhận delivered. Hướng xử lý hiện nay xem `benchmark/BENCHMARKS.md` §9.22 (backward 2328 vs 2357.0 ms — ngang torch). Giữ file làm hồ sơ; không thực thi.
+﻿**TRẠNG THÁI 2026-11-11:** Giả thuyết khóa (lock hypothesis §8.1) **đã bị bác** — 328 → 312 ms, trong nhiễu. Các Ask A′/B′/C′ chưa ghi nhận delivered. Hướng xử lý hiện nay xem `benchmark/BENCHMARKS.md` §9.22 (backward 2328 vs 2357.0 ms — ngang torch). Giữ file làm hồ sơ; không thực thi.
 
 # YÊU CẦU COMPILER TEAM #11 — bỏ serialize GEMM giữa các worker: `attention_bwd` 4116 → ~1200 ms/12 block
 
-**Ngày:** 2026-11-05 · **Nguồn:** HANDOFF §0.68 + probe `tv/tests/_bd1024.tkv`, `_mb1024.tkv`
+**Ngày:** 2026-11-05 · **Nguồn:** HANDOFF §0.68 + probe `src/tests/_bd1024.tkv`, `_mb1024.tkv`
 **Đối tượng:** Compiler team (native runtime, `tkv_simd_native.c`) · **Ưu tiên:** cao — lever lớn nhất từng đo được
 **KHÁC #10:** #10 là thêm builtin fused. Lần này **không cần builtin mới** (nếu chọn cách a), và
 **không đổi một dòng `.tkv` nào**. Vấn đề là **thread-safety của dispatcher GEMM**.
@@ -11,7 +11,7 @@
 
 ## 1. Triệu chứng đo được
 
-Cùng binary, cùng dữ liệu, chỉ đổi số luồng (`tv/tests/_bd1024.tkv`, production `gflat` + saves):
+Cùng binary, cùng dữ liệu, chỉ đổi số luồng (`src/tests/_bd1024.tkv`, production `gflat` + saves):
 
 | vùng / block | 1 luồng | 14 luồng | scale |
 |---|---:|---:|---:|
@@ -46,7 +46,7 @@ Hai nguyên nhân, cả hai đều trong `tkv_simd_native.c`:
    `WaitForMultipleObjects` + chia lưới 2D; `tkv_nthreads(1024)` trả 14 nên mỗi lời gọi lại
    đánh thức cả pool.
 
-Bằng chứng phụ (đo riêng, `tv/tests/_exp1024.tkv`): `exp()` = 22.2 ns ⇒ softmax causal 6.3M
+Bằng chứng phụ (đo riêng, `src/tests/_exp1024.tkv`): `exp()` = 22.2 ns ⇒ softmax causal 6.3M
 exp = 140 ms ở 1 luồng, và nó **đã** chạy song song trong 12 worker. Vòng cộng 6.3M phần tử
 **< 15.6 ms** (2.5 ns/ptu). Vậy **không phải** softmax, **không phải** loop `.tkv` chậm —
 đúng là chi phí mỗi lời gọi GEMM.
@@ -145,7 +145,7 @@ Kết quả `ATTENTION_BWD` (seq1024, 14 luồng): **328 → 312 ms**. Trong nhi
 
 ⇒ **Lock không phải nguyên nhân.** (Đã revert source + rebuild về nguyên trạng.)
 
-### 8.2 Thí nghiệm 2 — quét `k` ở `n = 1024` (`tv/tests/_g64.tkv`, 14 luồng)
+### 8.2 Thí nghiệm 2 — quét `k` ở `n = 1024` (`src/tests/_g64.tkv`, 14 luồng)
 
 Cùng `smm_dot(a[n,k], b[n,k], n, n, k)` ⇒ `[n,n]`:
 

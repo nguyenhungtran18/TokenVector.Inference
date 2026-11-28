@@ -1,12 +1,12 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Sinh fixture TOKEN ID cho G3 (tokenizer parity GPT-2 BPE).
 
-Dung chinh vocab.json/merges.txt da tai ve tv\\tests\\data\\ (ban goc tu
+Dung chinh vocab.json/merges.txt da tai ve src\\tests\\data\\ (ban goc tu
 HuggingFace openai-community/gpt2) de mo GPT2TokenizerFast OFFLINE — khong
 can mang luc chay.
 
-Moi ca: 2 dong trong tv\\tests\\fixtures\\tok_cases.txt
+Moi ca: 2 dong trong src\\tests\\fixtures\\tok_cases.txt
     dong le:   text da escape (\\n, \\t, \\r, \\\\)
     dong chan: cac token id cach nhau boi dau cach
 Dong dau file la comment '# ...'.

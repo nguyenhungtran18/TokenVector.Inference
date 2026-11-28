@@ -1,6 +1,6 @@
-# SPEC FUSED SDPA BACKWARD — C kernel AVX2 cho attention bwd (production fallback + future bake-off)
+﻿# SPEC FUSED SDPA BACKWARD — C kernel AVX2 cho attention bwd (production fallback + future bake-off)
 
-**Ngày lập:** 2026-11-09. **Nguồn:** PLAN_BEAT_PYTORCH §6 + HANDOFF §0.115-§0.128 + profile `tv/tests/_glue.tkv` & `tv/tests/_glue_seq.tkv` (2026-11-09).
+**Ngày lập:** 2026-11-09. **Nguồn:** PLAN_BEAT_PYTORCH §6 + HANDOFF §0.115-§0.128 + profile `src/tests/_glue.tkv` & `src/tests/_glue_seq.tkv` (2026-11-09).
 **Đối tượng:** native/SIMD kernel team (hoặc chính code Release/tools/simd_native/tkv_flash_attn.c tác giả).
 
 ---
@@ -9,7 +9,7 @@
 
 Mục tiêu: **đạt parity rồi nhanh hơn PyTorch** (1.0× → ≤ 0.8×) trên full step GPT-2 124M, gate fp32 giữ nguyên (AGENTS s0.96 waiver cho attention path). Trạng thái hiện tại:
 
-- **Attention backward** chiếm lớn nhất trong bwd; dùng `.tkv` production route qua ATen `at::scaled_dot_product_attention(is_causal=true)` = **~94 ms/layer** (đo `tv/tests/_glue.tkv` mode 0 seq1024); **native flash path** (tkv_flash_attn.c) = **~177-215 ms/layer** sau Phase 1 + Phase 2 — vẫn ~2× chậm hơn.
+- **Attention backward** chiếm lớn nhất trong bwd; dùng `.tkv` production route qua ATen `at::scaled_dot_product_attention(is_causal=true)` = **~94 ms/layer** (đo `src/tests/_glue.tkv` mode 0 seq1024); **native flash path** (tkv_flash_attn.c) = **~177-215 ms/layer** sau Phase 1 + Phase 2 — vẫn ~2× chậm hơn.
 - **PyTorch** có một kernel flash-attention AVX2/AVX512 fused C++ được JIT-built cho từng CPU — đó là lý do gap.
 - **Đã xác nhận**: 12.6M expf/layer @ seq1024; expf chiếm ~50-60% cấu trúc giá thành của backward; wrapper ATen chiếm ~0.43 ms dispatch + memcpy.
 - **Phase 3 waiver** (s0.124/s0.126) đã relax bit-exact cho attention bwd — cộng dồn cho dự án này.
@@ -406,7 +406,7 @@ trên số thật. Đừng mở production sang flash cho tới khi flash ≤ 80
 - PLAN_BEAT_PYTORCH.md §0-6 (overall plan)
 - PLAN_BEAT_PYTORCH.md §6 (fused SDPA project specific plan)
 - Release/tools/simd_native/tkv_flash_attn.c (current C source)
-- tv/tests/_glue.tkv + _glue_seq.tkv (probes)
+- src/tests/_glue.tkv + _glue_seq.tkv (probes)
 
 ---
 
@@ -479,9 +479,9 @@ còn là ngưỡng đúng — đã vượt xa. Điều kiện tiên quyết củ
 §4.8 dự đoán bwd 18.4 ms/layer (5.5x so với ATen 101). **Đo end-to-end trong production
 thì không được như vậy.** Ghi lại số thật để không ai đọc §4.8 rồi tưởng đã xong.
 
-**Bẫy đã dính: hai bản module trùng tên.** Compiler resolve `import tv.training.gpt2_ref124`
-theo thư mục của file đang dịch. `tv/tests/simd_bench_124m_seq.tkv` -> nó nạp
-`tv/tests/tv.training.gpt2_ref124.tkv`, KHÔNG phải `tv/training/...`. Sửa bản
+**Bẫy đã dính: hai bản module trùng tên.** Compiler resolve `import src.training.gpt2_ref124`
+theo thư mục của file đang dịch. `src/tests/simd_bench_124m_seq.tkv` -> nó nạp
+`src/tests/src.training.gpt2_ref124.tkv`, KHÔNG phải `src/training/...`. Sửa bản
 `training` rồi build bench = build bản cũ, im lặng, không báo lỗi. Đã đồng bộ hai bản.
 
 **Số đo end-to-end (Xeon E5-2695 v3, 28 logical, AVX2, seq1024, glue probe #8):**
@@ -516,7 +516,7 @@ dctx smm_dot, linear_bwd, dw_proj) — đó mới là chỗ có tiền. Không p
 ### 4.10 PROFILE LAI TU DAU (2026-11-10) — so that, va mot phat hien lam doi uu tien
 
 Truoc khi sua bat cu thu gi, do lai toan bo bang probe moi
-(`tv/tests/_attn_split.tkv`, `_block_split.tkv`, `_bwd_outer.tkv`).
+(`src/tests/_attn_split.tkv`, `_block_split.tkv`, `_bwd_outer.tkv`).
 Ket qua **khong khop** voi cac so dang ghi trong HANDOFF §0.130 va §4.9.
 
 #### 4.10.1 So do lai (seq1024, Xeon E5-2695 v3, .NET 10, best-of-N)

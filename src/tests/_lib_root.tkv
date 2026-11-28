@@ -1,0 +1,50 @@
+﻿# TKV library root for the NuGet package (compiled to TokenVector.Inference.dll).
+# Compile from src/tests/ (import resolution needs mirrors next to the entry).
+import src.runtime.session
+import src.runtime.backend
+import src.runtime.kv_cache
+import src.runtime.paged_kv
+import src.runtime.prefix_skip
+import src.runtime.string_tensor
+import src.runtime.dynamic_shapes
+import src.runtime.hal
+import src.runtime.simt
+import src.runtime.f32_bits
+import src.optimization.kernels
+import src.quantization.engine
+import src.quantization.int4
+import src.quantization.matmul
+import src.quantization.types
+import src.numerics.tensor
+import src.onnx.models
+import src.onnx.parser
+import src.onnx.protobuf_reader
+import src.onnx.safetensors
+import src.onnx.string_ops
+import src.onnx.translator
+import src.onnx.writer
+import src.text.beam
+import src.text.chat_template
+import src.text.generate
+import src.text.grammar
+import src.text.sampling
+import src.text.speculative
+import src.text.tokenizer
+import src.text.tools
+import src.text.tree_speculative
+import src.vision.preprocess
+import src.vision.vit
+import src.vision.vit_weights
+import src.server.batcher
+import src.training.autograd
+import src.training.gpt2_ref124
+import src.training.kernels_reg
+import src.training.simd_matmul
+import src.training.trainer
+import src.training.backend
+import src.format.gguf
+import src.data.dataset
+
+def main() -> "i32":
+    print("TokenVector.Inference library (1.0.1)")
+    return 0

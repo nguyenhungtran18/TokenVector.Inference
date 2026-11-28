@@ -1,26 +1,26 @@
 ﻿# Đặc tả cú pháp ngôn ngữ TokenVector: Module Inference
 
 Tài liệu này mô tả cú pháp mà `TokenVector.Inference` thực sự dùng. Bản trước
-trình bày một API không tồn tại (`tv.inference.load_onnx`, `tensor.zeros`, `NDArray`)
+trình bày một API không tồn tại (`src.inference.load_onnx`, `tensor.zeros`, `NDArray`)
 và đã bị ghi đè thành toàn khoảng trắng do nhầm lẫn.
 
 ## 1. Import
 ```tokenvector
-import tv.runtime.session
-import tv.onnx.parser
-import tv.onnx.translator
+import src.runtime.session
+import src.onnx.parser
+import src.onnx.translator
 ```
 
 **Hai luật gây khó nhất:**
 
 - **Hằng số cấp module KHÔNG import được.** Chỉ hàm và record mới đi qua được ranh
   giới module. Phải khai báo lại `OperatorType_*` và `ActivationFunction_*` trong mọi
-  file dùng tới; lấy giá trị từ `tv/runtime/session.tkv` và
-  `tv/optimization/kernels.tkv`.
+  file dùng tới; lấy giá trị từ `src/runtime/session.tkv` và
+  `src/optimization/kernels.tkv`.
 - **`__init__` của record bị BỎ QUA lúc biên dịch.** Dựng record bằng tham số
   positional theo thứ tự field, mỗi tham số cho một field không phải container, rồi
   hoàn tất khởi tạo trong factory bằng cách gán tay các field container (xem
-  `new_embedded_server` trong `tv/server/embedded_server.tkv`).
+  `new_embedded_server` trong `src/server/embedded_server.tkv`).
 
 ## 2. Buffer tensor
 Không có `NDArray` và không có `tensor.zeros`. Một tensor là `list[f32]` phẳng.
@@ -68,4 +68,4 @@ def scale(a: "list[f32]", n: "i64") -> "f32":
 Trong biểu thức, chuỗi chỉ nhận dấu nháy kép. `len()` trả về `TkvInt`, nên phải ép kiểu
 trước khi dùng làm biên của `while`, nếu không sẽ lặp vô hạn.
 
-Ví dụ chạy được: `tv/examples/quickstart.tkv`.
+Ví dụ chạy được: `src/examples/quickstart.tkv`.

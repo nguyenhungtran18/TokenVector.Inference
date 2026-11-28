@@ -1,4 +1,4 @@
-# WORK ORDER — `_norm_groups` dùng builtin `f32_grad_norm` (1 group)
+﻿# WORK ORDER — `_norm_groups` dùng builtin `f32_grad_norm` (1 group)
 
 **Ngày:** 2026-11-10
 **Nguồn:** §0.136 (điều tra `opt.step`), đính chính sau khi đo lại
@@ -75,10 +75,10 @@ biệt sau khi cắt f32 — đã kiểm chứng bằng 0.0.
 
 Bốn mirror đều có `_norm_groups`:
 
-- `tv/training/trainer.tkv`
-- `tv/training/tv.training.trainer.tkv`
-- `tv/tests/tv.training.trainer.tkv`
-- `tv/tools/tv.training.trainer.tkv`
+- `src/training/trainer.tkv`
+- `src/training/src.training.trainer.tkv`
+- `src/tests/src.training.trainer.tkv`
+- `src/tools/src.training.trainer.tkv`
 
 Sửa **cả bốn**, cùng một nội dung.
 
@@ -165,7 +165,7 @@ làm thêm 438 ms `grad_norm`. Đừng dùng bench để verify work order này.
 
 ### 5.1 Bit-exact (bắt buộc)
 
-Probe `tv/tests/_gn_final.tkv` (đã có, chạy được):
+Probe `src/tests/_gn_final.tkv` (đã có, chạy được):
 
 ```
 A) _norm_groups      ms=437  r=11.15526008605957

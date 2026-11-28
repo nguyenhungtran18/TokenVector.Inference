@@ -1,4 +1,4 @@
-# TokenVector.Inference - Pure TokenVector Build, Test & Benchmark Pipeline
+﻿# TokenVector.Inference - Pure TokenVector Build, Test & Benchmark Pipeline
 #
 # Repo thuan TokenVector: khong con C#, khong dotnet. Mọi build/test chay
 # qua tkvc + tools\run_cases.ps1.
@@ -28,9 +28,9 @@ Write-Host "====================================================================
 # sau). Chi build entry points da tai lieu hoa.
 Write-Host "`n[1/3] Building entry points (inference_tests, gap_tests, compare_rivals)..." -ForegroundColor Yellow
 $entries = @(
-    @{ Src = "tv\tests\inference_tests.tkv"; Out = "inference_tests.exe" },
-    @{ Src = "tv\tests\gap_tests.tkv"; Out = "gap_tests.exe" },
-    @{ Src = "tv\benchmarks\compare_rivals.tkv"; Out = "compare_rivals.exe" }
+    @{ Src = "src\tests\inference_tests.tkv"; Out = "inference_tests.exe" },
+    @{ Src = "src\tests\gap_tests.tkv"; Out = "gap_tests.exe" },
+    @{ Src = "src\benchmarks\compare_rivals.tkv"; Out = "compare_rivals.exe" }
 )
 foreach ($e in $entries) {
     $src = Join-Path $root $e.Src

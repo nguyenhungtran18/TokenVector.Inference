@@ -1,4 +1,4 @@
-**TRẠNG THÁI 2026-11-11: ĐÃ DELIVERED** — compiler sửa IL của `ZeroListF32`; xem `benchmark/BENCHMARKS.md` §9.14 và §9.21 (opt 781 → 438–469 ms/bước).
+﻿**TRẠNG THÁI 2026-11-11: ĐÃ DELIVERED** — compiler sửa IL của `ZeroListF32`; xem `benchmark/BENCHMARKS.md` §9.14 và §9.21 (opt 781 → 438–469 ms/bước).
 
 # YÊU CẦU COMPILER TEAM #13 — `ZeroListF32` cấp phát 2 lần + vòng scalar thừa
 
@@ -177,16 +177,16 @@ cd out\zltest
 dotnet run -c Release
 
 # 2) do tren .tkv that: zeros_list o 5 kich thuoc
-D:\TokenVector\Release\dist\tkvc-tv.exe tv/tests/_zeros_scale.tkv out/zeroscale.exe
+D:\TokenVector\Release\dist\tkvc-tv.exe src/tests/_zeros_scale.tkv out/zeroscale.exe
 .\out\zeroscale.exe
 
 # 3) do tren duong production
-#    tv/tests/_seq_cfg.txt = "1024 / 1 / 1 / 1"
-D:\TokenVector\Release\dist\tkvc-tv.exe tv/tests/simd_bench_124m_seq.tkv out/bseq.exe
+#    src/tests/_seq_cfg.txt = "1024 / 1 / 1 / 1"
+D:\TokenVector\Release\dist\tkvc-tv.exe src/tests/simd_bench_124m_seq.tkv out/bseq.exe
 .\out\bseq.exe
 
 # 4) parity
-D:\TokenVector\Release\dist\tkvc-tv.exe tv/tests/gpt2_full_tests.tkv out/gft.exe
+D:\TokenVector\Release\dist\tkvc-tv.exe src/tests/gpt2_full_tests.tkv out/gft.exe
 ```
 
 **Tiêu chí đạt:**

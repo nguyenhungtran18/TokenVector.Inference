@@ -21,9 +21,9 @@ Cong bang thoi gian: worker repo dat `CUDA_LAUNCH_BLOCKING=1`; worker torch goi
 
 - Notebook: `demo/KAGGLE_ILGPT2_TRAIN_N_CLEAN_2026-11-26.ipynb` (xem `benchmark/README.md`).
 
-- Cau hinh `tv/tests/_seq_cfg.txt`, 4 dong: `seq`, `mode`, `steps`, `co_fullstep`.
+- Cau hinh `src/tests/_seq_cfg.txt`, 4 dong: `seq`, `mode`, `steps`, `co_fullstep`.
   Dong 4 = `1` de mode 2 di qua `_step124_gpu()` -> mot lan goi `TkvFullStep124m`.
-- Ma nguon bench: `tv/tests/simd_bench_124m_seq.tkv`.
+- Ma nguon bench: `src/tests/simd_bench_124m_seq.tkv`.
 - Cau noi native: `Release/tools/simd_native/torch_fused.cpp`, `tkv_simd_native.c`.
 
 ## 3. Cac buoc
