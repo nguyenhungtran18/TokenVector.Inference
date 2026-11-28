@@ -33,9 +33,18 @@ a GPT-2 124M training engine whose GPU full-step is now **faster than PyTorch**
 | Area | State |
 |---|---|
 | Inference runtime (graph, PTQ INT8/FP8, ONNX reader, batcher) | Working, tested; see `docs/TEST_REPORT.md` |
-| GPT-2 124M training (fwd/bwd/AdamW/clip/checkpoint) | Working; see `benchmark/BENCHMARKS.md` §9 |
+| GPT-2 124M training (fwd/bwd/AdamW/clip/checkpoint) | Working; see `benchmark/BENCHMARKS.md` |
 | Native SIMD kernels (GEMM, fused bwd, AdamW) | Shipped via compiler repo (`tkv_simd_native.dll`) |
 | GPU full-step (T4) | **7.2x faster than eager torch @seq1024** (40.0 vs 289.1 ms); native CPU path unchanged |
+| GPT2-medium real-weight trainer (16-head, CUDA/cuBLAS + PTX, no C++/torch) | 2.09x vs eager torch @12 updates; self-saves weights; see `benchmark/README.md` |
+
+> **Latest verified (Kaggle T4, HEAD `f68a206`, 2026-11-28):**
+> - GPT2-medium, 12 updates mỗi bên: PyTorch eager `465.2 ms/step`, loss `0.1457`;
+>   TokenVector `.tkv` `222.4 ms/step` (**2.09x**), loss `0.1693`, 0 bước tăng.
+>   **Loss TKV vẫn cao hơn 0.0236 nat** — chưa đạt yêu cầu `TKV <= PyTorch`.
+> - TKV tự lưu trọng số (`fwrite` qua P/Invoke) rồi load lại để đo CE / sinh text:
+>   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorize batch lặp,
+>   không phải học ngôn ngữ thật.
 
 ## Requirements
 
@@ -49,7 +58,7 @@ a GPT-2 124M training engine whose GPU full-step is now **faster than PyTorch**
   {"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}
   ```
 
-  (or run via `dotnet <app>.exe` with the file present, cf. `benchmark/BENCHMARKS.md` §9.17).
+  (or run via `dotnet <app>.exe` with the file present, cf. `benchmark/README.md`).
 
 ## Repository layout
 

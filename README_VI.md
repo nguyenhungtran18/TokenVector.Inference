@@ -27,7 +27,7 @@ engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đ
 > - Full train step GPT-2 124M @seq1024: **4016 ms** so với PyTorch
 >   2.14.0+cpu (cùng phiên, 14 luồng) **4061.1 ms** → **0.989×**, loss
 >   **EXACT** (`10.760399`), `gate_f32.sh` **135/135**, `trainer_tests`
->   **15/15**, `gpt2_full_tests` **33/33**. Chi tiết: `benchmark/BENCHMARKS.md` §9.21–§9.22.
+>   **15/15**, `gpt2_full_tests` **33/33**. Chi tiết: `benchmark/BENCHMARKS.md`.
 > - Nguồn là `.tkv`; pipeline tối ưu sinh IL P/Invoke thư viện native SIMD
 >   (`tkv_simd_native.dll`, build bởi repo compiler) cho các kernel nóng.
 >   Đường CPU là đường được hỗ trợ.
@@ -43,9 +43,18 @@ engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đ
 | Hạng mục | Trạng thái |
 |---|---|
 | Inference runtime (graph, PTQ INT8/FP8, ONNX reader, batcher) | Chạy được, có test; xem `docs/TEST_REPORT_VI.md` |
-| Huấn luyện GPT-2 124M (fwd/bwd/AdamW/clip/checkpoint) | Chạy được; xem `benchmark/BENCHMARKS.md` §9 |
+| Huấn luyện GPT-2 124M (fwd/bwd/AdamW/clip/checkpoint) | Chạy được; xem `benchmark/BENCHMARKS.md` |
 | Kernel native SIMD (GEMM, fused bwd, AdamW) | Ship qua repo compiler (`tkv_simd_native.dll`) |
-| GPU / NPU | **Không có** — chỉ CPU |
+| GPU full-step (T4) | **7.2× nhanh hơn eager torch @seq1024** (40.0 vs 289.1 ms); đường CPU giữ nguyên |
+| Trainer GPT2-medium trọng số thật (16-head, CUDA/cuBLAS + PTX, không C++/torch) | 2.09× so với eager torch sau 12 update; tự lưu trọng số; xem `benchmark/README.md` |
+
+> **Xác minh mới nhất (Kaggle T4, HEAD `f68a206`, 2026-11-28):**
+> - GPT2-medium, 12 update mỗi bên: PyTorch eager `465.2 ms/step`, loss `0.1457`;
+>   TokenVector `.tkv` `222.4 ms/step` (**2.09×**), loss `0.1693`, 0 bước tăng.
+>   **Loss TKV vẫn cao hơn 0.0236 nat** — chưa đạt yêu cầu `TKV ≤ PyTorch`.
+> - TKV tự lưu trọng số (`fwrite` qua P/Invoke) rồi load lại để đo CE / sinh text:
+>   train `0.1275`, held-out `8.1774` (baseline `4.0695`) → memorize batch lặp,
+>   không phải học ngôn ngữ thật.
 
 ## Yêu cầu
 
@@ -59,7 +68,7 @@ engine huấn luyện GPT-2 124M có thời gian một bước ngang PyTorch (đ
   {"runtimeOptions":{"tfm":"net10.0","framework":{"name":"Microsoft.NETCore.App","version":"10.0.0"}}}
   ```
 
-  (chi tiết: `benchmark/BENCHMARKS.md` §9.17).
+  (chi tiết: `benchmark/README.md`).
 
 ## Bố cục repo
 
@@ -76,7 +85,7 @@ docs/          user-facing docs; docs/internal/ = dev logs
 packaging/     Đóng gói NuGet (TokenVector.Inference.nuspec, pack.ps1) — build bằng packaging/pack.ps1
 demo/          2 notebook Kaggle: benchmark + train/test TKV doc lap (xem benchmark/README.md)
 benchmark/README.md  huong dan benchmark (EN/VI)
-benchmark/BENCHMARKS.md  Nhật ký benchmark chính (hiện tại: §9.22)
+benchmark/BENCHMARKS.md  Nhật ký benchmark chính 
 docs/internal/HANDOFF.md     Nhật ký kỹ thuật (append-only)
 ```
 
