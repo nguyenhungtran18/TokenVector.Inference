@@ -1881,7 +1881,7 @@ def run() -> "i32":
         print("TKV SAVE OPEN FAIL")
         return 1
     print("SAVE WRITE START")
-    wh = c_memcpy(stg, hg, qb + 2 * hb)
+    wh = copy_buf(stg, hg, (qb + 2 * hb) // 4)
     nw: "i64" = c_fwrite(stg, 1, qb + 2 * hb, fh2)
     totw = totw + nw
     ll = 0
@@ -1923,7 +1923,7 @@ def run() -> "i32":
         bo: "i64" = so + 4 * whb + w1b + w2b
         if ll == 0:
             print("S L0 H", bo, whb, w1b, w2b)
-        wh = c_memcpy(stg, hg + bo, 4 * hb)
+        wh = copy_buf(stg, hg + bo, hb)
         if ll == 0:
             print("S L0 I")
         nw = c_fwrite(stg, 1, 4 * hb, fh2)
@@ -1960,8 +1960,7 @@ def run() -> "i32":
         hn: "i64" = 8388608
         if hleft < 8388608:
             hn = hleft
-        wh = c_memcpy(stg, hg + hoff, hn)
-        nw = c_fwrite(stg, 1, hn, fh2)
+        nw = c_fwrite(hg + hoff, 1, hn, fh2)
         totw = totw + nw
         hoff = hoff + hn
         hleft = hleft - hn
