@@ -64,7 +64,7 @@ tools/         host-side verification: gate_f32.sh (135/135), run_cases.ps1,
 benchmark/     final benchmark: scripts + notebooks + README.md guide
 docs/          engineering docs;  docs/archive/ = completed/superseded plans
 packaging/     NuGet packaging (TokenVector.Inference.nuspec, pack.ps1) — build via packaging/pack.ps1
-demo/          Colab demo: colab_train_ai.ipynb (train AI on Google Colab, CPU/AVX2)
+demo/          2 Kaggle notebooks: benchmark + independent TKV train/test (see benchmark/README.md)
 reports/       dated parity & benchmark reports
 benchmark/README.md  huong dan benchmark (EN/VI)
 docs/HANDOFF.md     engineering journal (append-only)
@@ -118,7 +118,7 @@ python benchmark/test_tkv_trained.py         # test weight do TKV luu
 ## Docs map
 
 - `docs/BENCHMARK_GUIDE.md` - how to reproduce GPU/CPU benchmarks (Colab T4)
-- `demo/colab_train_gpt2medium.ipynb` - fine-tune GPT2-medium 355M on Tiny Shakespeare (Colab T4)
+- `demo/KAGGLE_TKV_INDEPENDENT_2026-11-28.ipynb` - train AI with TKV only + self-saved weights
 - `docs/HANDOFF.md` — engineering journal, every investigation and wrong turn
 - `USER_GUIDE.md` / `USER_GUIDE_VI.md` — API user guide
 - `TOKENVECTOR_SYNTAX_SPEC(_VI).md` — language syntax rules

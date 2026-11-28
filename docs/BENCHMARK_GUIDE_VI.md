@@ -1,4 +1,4 @@
-# Huong dan benchmark — GPT-2 124M full training step
+﻿# Huong dan benchmark — GPT-2 124M full training step
 
 Tai lieu nay huong dan tai hien cac so lieu trong `README.md`, do ngay
 **2026-11-20** tren Colab **Tesla T4 16 GB**, Python 3.13, torch `2.14.1+cu130`.
@@ -19,7 +19,8 @@ Cong bang thoi gian: worker repo dat `CUDA_LAUNCH_BLOCKING=1`; worker torch goi
 
 ## 2. File lien quan
 
-- Notebook: `demo/colab_bench_ai_gpu.ipynb`.
+- Notebook: `demo/KAGGLE_ILGPT2_TRAIN_N_CLEAN_2026-11-26.ipynb` (xem `benchmark/README.md`).
+
 - Cau hinh `tv/tests/_seq_cfg.txt`, 4 dong: `seq`, `mode`, `steps`, `co_fullstep`.
   Dong 4 = `1` de mode 2 di qua `_step124_gpu()` -> mot lan goi `TkvFullStep124m`.
 - Ma nguon bench: `tv/tests/simd_bench_124m_seq.tkv`.

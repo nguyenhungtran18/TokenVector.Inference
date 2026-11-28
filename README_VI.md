@@ -73,7 +73,7 @@ tools/         Công cụ kiểm chứng phía host: gate_f32.sh (135/135), run_
 benchmark/     final benchmark: scripts + notebooks + README.md guide
 docs/          Tài liệu kỹ thuật;  docs/archive/ = kế hoạch đã xong/hết hiệu lực
 packaging/     Đóng gói NuGet (TokenVector.Inference.nuspec, pack.ps1) — build bằng packaging/pack.ps1
-demo/          Demo Colab: colab_train_ai.ipynb (train AI trên Google Colab, CPU/AVX2)
+demo/          2 notebook Kaggle: benchmark + train/test TKV doc lap (xem benchmark/README.md)
 reports/       Báo cáo parity & benchmark theo ngày
 benchmark/README.md  huong dan benchmark (EN/VI)
 benchmark/BENCHMARKS.md  Nhật ký benchmark chính (hiện tại: §9.22)

@@ -1,4 +1,4 @@
-# Benchmark Guide — GPT-2 124M full training step
+﻿# Benchmark Guide — GPT-2 124M full training step
 
 This guide reproduces the numbers quoted in `README.md` for TokenVector.Inference.
 All numbers below were measured **2026-11-20** on a Colab **Tesla T4 16 GB**,
@@ -20,9 +20,8 @@ enqueue-time-only.
 
 ## 2. Files involved
 
-- Notebook: `demo/colab_bench_ai_gpu.ipynb` (or the dated copies
-  `colab_bench_fullstep_FIXED_2026-11-20.ipynb` /
-  `colab_bench_fullstep_DIAG_2026-11-20.ipynb`).
+- Notebook: `demo/KAGGLE_ILGPT2_TRAIN_N_CLEAN_2026-11-26.ipynb` (xem `benchmark/README.md`).
+
 - Config: `tv/tests/_seq_cfg.txt`, four lines: `seq`, `mode`, `steps`, `fullstep_flag`.
   Line 4 = `1` routes mode 2 to `_step124_gpu()` -> one `TkvFullStep124m` call.
 - Bench source: `tv/tests/simd_bench_124m_seq.tkv`.
