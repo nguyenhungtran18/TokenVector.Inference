@@ -4,13 +4,14 @@ Doc /kaggle/working/tkv_trained_weights.bin do ilgpt2_real10.tkv ghi ra,
 nap vao model HF de do CE va sinh text. PyTorch chi lam "trinh doc" - khong
 tham gia train. wte/wpe duoc lay lai tu pretrained vi TKV frozen chung.
 """
+import sys
 import numpy as np
 import torch
 import torch.nn.functional as tnf
 from transformers import AutoModelForCausalLM, GPT2Config
 
 NL, H, NH, V, T, F = 24, 1024, 16, 50257, 512, 4096
-BLOB = "/kaggle/working/tkv_trained_weights.bin"
+BLOB = sys.argv[1] if len(sys.argv) > 1 else "/kaggle/working/tkv_trained_weights.bin"
 cfg = GPT2Config(n_layer=NL, n_head=NH, n_embd=H, n_positions=1024,
                  vocab_size=V, layer_norm_epsilon=1e-6,
                  resid_pdrop=0.0, attn_pdrop=0.0, embd_pdrop=0.0)
@@ -79,6 +80,11 @@ yte = torch.from_numpy(yt.astype(np.int64)).unsqueeze(0).cuda()
 
 
 def loss_of(x, y):
+    with torch.no_grad():
+        return float(tnf.cross_entropy(model(input_ids=x).logits[0], y[0]))
+
+
+def ce_of(x, y):
     with torch.no_grad():
         return float(tnf.cross_entropy(model(input_ids=x).logits[0], y[0]))
 
