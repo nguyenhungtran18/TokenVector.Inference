@@ -72,7 +72,7 @@ ref = model.state_dict()
 diffs = []
 for k in sd:
     if k in ref and sd[k].shape == ref[k].shape:
-        e = float((sd[k].float() - ref[k].float()).abs().max())
+        e = float((sd[k].float().cpu() - ref[k].float().cpu()).abs().max())
         diffs.append((e, k))
 diffs.sort(reverse=True)
 print("TOP DIFF vs pretrained: " + ", ".join("%s=%.2e" % (k, e) for e, k in diffs[:12]), flush=True)
